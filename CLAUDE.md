@@ -29,17 +29,47 @@ Plano completo, fases e divisão de subagents: **`docs/PLANO.md`** (ler antes de
 
 ## Mapa
 - `migration/source/content.json` — 64 artigos + 13 áreas extraídos do bundle original.
-- `migration/tools/extract-bundle.js` — extrator do bundle.
+- `migration/tools/extract-bundle.cjs` — extrator do bundle.
 - `migration/reports/parity.md` — resultado da comparação antigo × novo (gerado na fase 3).
 - `docs/PLANO.md` — plano mestre, schemas, checklist de SEO, pendências.
 
+## Decisões técnicas (Fase 1)
+- Next.js **16.4.6** com `cacheComponents: true` e **`partialPrefetching: false`** (de propósito: com ele
+  ligado, slug inexistente devolvia 200 + shell na 1ª visita = soft 404. Desligado → 404 real e HTML completo).
+- Rotas `[slug]`: `generateStaticParams` + `await params` no topo + `notFound()`. Nada de `dynamicParams`.
+- Conteúdo via `lib/content` (`'use cache'` + `cacheTag`). Sem env do Sanity → fonte local
+  `content/seed/content.json`; com `NEXT_PUBLIC_SANITY_PROJECT_ID` → `lib/sanity/source.ts`.
+- Imagens fixas do layout em `public/images/` servidas por `next/image` (AVIF/WebP automático).
+- Porta 3123 está ocupada por outro projeto local; use outra (ex.: 4800) para `next start`.
+- O site original usa **™** (não ®) em "Responsividade Biológica™".
+- Briefing dos subagents: `docs/AGENT-BRIEF.md`.
+
 ## Status
 - [x] Fase 0 — Inventário e snapshot do site atual (27/11/2026)
-- [ ] Fase 1 — Fundação (Next.js, tokens, layout, Sanity, helpers SEO)
-- [ ] Fase 2 — Construção paralela (subagents A–F)
-- [ ] Fase 3 — Verificação de paridade, Lighthouse, JSON-LD
+- [x] Fase 1 — Fundação (Next.js, tokens, layout, camada de conteúdo, helpers SEO) — commit `2a7292f`
+- [x] Fase 2 — Construção paralela (subagents A–G) — todas as 88 URLs + 404 + Studio + webhook
+- [x] Fase 3 — Verificação (27/11/2026):
+  - Paridade (`node migration/tools/parity-check.mjs --base http://localhost:4800`): 89/89 páginas,
+    **0 ❌**, texto 100% idêntico, title/description/canonical/H1-H3/JSON-LD 100%.
+    3 ⚠️ intencionais: og:image da home (corrigida p/ OG 1200×630), logo Relive .jpg, 404 com header/footer.
+  - Baseline do original contra ele mesmo: `migration/reports/parity-baseline-lovable.md` (89/89 ✅).
+  - Lighthouse mobile (local, simulado): home 93, área 90+, artigo 95; SEO 100, Best Practices 100,
+    A11y 98–100, CLS 0. LCP ~3 s simulado em localhost → **remedir na Vercel** (meta < 2,5 s).
+  - Screenshots desktop/mobile da home e de um artigo: visualmente idênticos ao original.
 - [ ] Fase 4 — Publicação (Vercel, domínio, Search Console, despublicar Lovable)
 - [ ] Comparação com o código-fonte Lovable quando a cliente liberar acesso (PLANO §7)
+
+## Pontos em aberto (para discutir com a cliente)
+- **50 de 64 artigos estão `pendente`**: o original (e o clone, fielmente) não exibe datas nem
+  `datePublished` no JSON-LD desses artigos → enfraquece SEO. Ao revisá-los no Sanity (status `revisado`
+  + data de revisão), as datas passam a aparecer automaticamente.
+- og:image de /sobre usa a foto vertical (1086×1448) como no original; trocar por OG 1200×630 se quiserem
+  card de compartilhamento sem corte.
+- `siteSettings`, `seo.ogImage`, `seo.noindex`, `reviewedBy` existem no Studio, mas ainda não estão no
+  contrato `lib/content/types.ts` (as páginas usam `lib/site.ts`). Ligar quando a cliente quiser editar isso.
+- Webhook usa `revalidateTag(tag, "max")` (stale-while-revalidate): a 1ª visita após publicar ainda vê a
+  versão antiga. Trocar para `{ expire: 0 }` se quiserem atualização imediata.
+- Sanity ainda não configurado: seguir `docs/SANITY.md` (login, projeto, `.env.local`, importação, webhook).
 
 ## Comparação futura com o código-fonte original
 Quando o código do Lovable chegar: colocar em `migration/lovable-src/`, seguir `docs/PLANO.md` §7 e

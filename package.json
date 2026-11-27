@@ -6,16 +6,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sanity:import": "tsx migration/tools/import-to-sanity.ts",
+    "sanity:import:dry": "tsx migration/tools/import-to-sanity.ts --dry-run"
   },
   "dependencies": {
     "@portabletext/react": "^8.0.2",
     "@portabletext/types": "^4.0.3",
+    "@sanity/client": "^8.17.0",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/locale-pt-br": "^1.1.37",
+    "@sanity/vision": "^6.25.0",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "next-sanity": "^13.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "^6.25.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -25,6 +35,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

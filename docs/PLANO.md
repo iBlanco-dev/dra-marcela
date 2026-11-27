@@ -22,7 +22,7 @@ Snapshot salvo em `migration/source/`:
 | `urls.txt` / `sitemap.xml` | Lista oficial de URLs (todas devem existir no site novo, mesmo caminho) |
 | `assets/` | Imagens originais (retrato, stool, office, logo Relive, OG) + favicon |
 | `css/styles.css` | CSS compilado — tokens de cor/fonte (ver §3) |
-| `migration/tools/extract-bundle.js` | Script que gerou o `content.json` |
+| `migration/tools/extract-bundle.cjs` | Script que gerou o `content.json` |
 
 ### Rotas (14 templates, 88 URLs)
 `/`, `/sobre`, `/abordagem`, `/responsividade-biologica`, `/areas-de-atuacao`, `/areas/[slug]` (13),
@@ -92,7 +92,7 @@ Snapshot salvo em `migration/source/`:
 │  └─ env.ts
 ├─ migration/
 │  ├─ source/           snapshot do site antigo (NÃO editar)
-│  ├─ tools/            extract-bundle.js, import-to-sanity.ts, parity-check.ts
+│  ├─ tools/            extract-bundle.cjs, import-to-sanity.ts, parity-check.ts
 │  └─ reports/          saídas dos checks de paridade
 ├─ public/              favicon, imagens fixas do layout (se não forem para o Sanity)
 ├─ docs/PLANO.md        este arquivo
@@ -252,5 +252,5 @@ Quando a cliente liberar o acesso ao projeto Lovable (GitHub/ZIP):
 - [ ] Acesso ao código Lovable (para a etapa §7).
 - [ ] Texto da mensagem pré-preenchida do WhatsApp.
 - [ ] Decisão sobre Analytics + banner de cookies.
-- [ ] Confirmar se "Responsividade Biológica®" é marca **registrada** no INPI (senão usar ™ ou nada).
+- [x] ~~Confirmar ® no INPI~~ — o site já usa **™** (verificado em 27/11/2026). Se registrarem a marca, trocar para ®.
 - [ ] CEP da clínica e horário de atendimento (para o JSON-LD e SEO local).

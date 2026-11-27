@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Snapshot do site original (JS minificado de terceiros) e relatórios gerados.
+    "migration/source/**",
+    "migration/reports/**",
   ]),
 ]);
 

@@ -42,3 +42,5 @@ next-env.d.ts
 
 # migração: código-fonte do Lovable (pode conter segredos)
 /migration/lovable-src/
+
+!.env.example

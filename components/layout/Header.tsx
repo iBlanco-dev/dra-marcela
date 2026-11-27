@@ -19,10 +19,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   return (
     <header
       className={`sticky top-0 z-40 transition-colors ${
@@ -30,7 +26,7 @@ export function Header() {
       }`}
     >
       <div className="container-editorial flex items-center justify-between py-5">
-        <Link href="/" className="group flex flex-col leading-none">
+        <Link href="/" onClick={() => setOpen(false)} className="group flex flex-col leading-none">
           <span className="font-serif text-2xl tracking-tight text-foreground">
             Marcela <span className="italic">Verbena</span>
           </span>
@@ -38,7 +34,11 @@ export function Header() {
         </Link>
         <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
           {mainNav.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname === item.href;
+            // Como o TanStack Link original: ativo também em subpáginas (ex.: /artigos/<slug>).
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}

@@ -4,7 +4,12 @@
  * mas estes continuam sendo o fallback.
  */
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Ordem: domínio explícito → domínio de produção que a Vercel injeta → localhost (dev).
+// Evita canonical/sitemap apontando para localhost se alguém esquecer a env na Vercel.
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  "http://localhost:3000";
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 

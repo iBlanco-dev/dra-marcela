@@ -3,18 +3,18 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
+// Fontes variáveis (um arquivo cobre todos os pesos). Subset "latin" já inclui os acentos do
+// português (Latin-1). Menos arquivos = LCP menor no mobile.
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: site.locale,
     type: "website",
+    // Fallback para páginas sem buildMetadata (ex.: 404).
+    images: [{ url: site.defaultOgImage, width: 1200, height: 630, alt: site.name }],
   },
   twitter: { card: "summary_large_image" },
 };

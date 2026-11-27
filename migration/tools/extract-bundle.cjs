@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- script CommonJS de migração */
 // Extrai os arrays de dados (areas, articles) do bundle Vite do site Lovable.
 // Uso: node extract-bundle.js <bundle.js> <saida.json>
 const fs = require('fs');

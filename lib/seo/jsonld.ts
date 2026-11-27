@@ -162,6 +162,7 @@ export function articleNodes(a: {
     ...(a.datePublished ? { datePublished: a.datePublished } : {}),
     ...(a.dateModified ? { dateModified: a.dateModified } : {}),
     ...(a.section ? { articleSection: a.section } : {}),
+    ...(a.conditionName ? { about: { "@type": "MedicalCondition", name: a.conditionName } } : {}),
     ...(a.reviewed ? { reviewedBy: reviewerPerson() } : {}),
   };
   return [medicalPage, article];
