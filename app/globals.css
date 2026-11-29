@@ -3,60 +3,73 @@
 @import "./v2.css";
 
 /*
- * REDESIGN v2 — "Clínica de longevidade" (branch `redesign`).
- * Verde-musgo profundo + creme + terracota + sálvia. Os nomes antigos (bone, graphite, gold…)
- * continuam existindo, remapeados para a nova paleta, para nada ficar com a cara antiga.
- * Nomes novos (use estes): cream, paper, moss, forest, clay, clay-soft, sage, sage-soft, blush, mist.
+ * REDESIGN v3 — identidade da família Relive (referência: black.reliveclinic.com.br e
+ * reliveclinic.com.br; prints em docs/redesign/ref/). Carvão quente + creme + taupe,
+ * Playfair Display (títulos, romano forte + itálico) e Jost (texto e rótulos espaçados).
+ * Nomes v2 (forest, moss, clay, sage…) continuam válidos, remapeados para a paleta Relive.
+ * Nomes v3 (prefira): carvao, carvao-2, grafite-quente, cinza, taupe, taupe-claro, creme, creme-2, linho, papel.
  */
 :root {
   --radius: 1rem;
 
-  /* Paleta v2 */
-  --cream: oklch(97% 0.012 85);
-  --paper: oklch(99.2% 0.004 85);
-  --moss: oklch(29% 0.045 160);
-  --forest: oklch(21% 0.035 162);
-  --clay: oklch(62% 0.14 42);
-  --clay-soft: oklch(86% 0.06 45);
-  --sage: oklch(74% 0.045 145);
-  --sage-soft: oklch(91% 0.025 140);
-  --blush: oklch(90% 0.035 40);
-  --mist: oklch(94% 0.012 150);
+  /* Paleta Relive (valores do site Black November) */
+  --carvao: #22211e;
+  --carvao-2: #2e2d29;
+  --grafite-quente: #353430;
+  --cinza: #4a463f;
+  --taupe: #8b7f71;
+  --taupe-claro: #b7a896;
+  --creme: #f3ece4;
+  --creme-2: #f7f2ec;
+  --linho: #e9e1d7;
+  --papel: #faf7f3;
 
-  /* Nomes legados → nova paleta */
-  --bone: var(--cream);
-  --sand: var(--mist);
-  --champagne: var(--sage-soft);
-  --graphite: var(--forest);
-  --olive: oklch(48% 0.05 150);
-  --cocoa: var(--moss);
-  --gold: var(--clay);
+  /* v2 → v3 */
+  --cream: var(--creme);
+  --paper: var(--papel);
+  --moss: var(--carvao-2);
+  --forest: var(--carvao);
+  --clay: var(--taupe);
+  --clay-soft: var(--taupe-claro);
+  --sage: var(--taupe-claro);
+  --sage-soft: var(--linho);
+  --blush: var(--creme-2);
+  --mist: var(--linho);
 
-  --background: var(--cream);
-  --foreground: var(--forest);
-  --card: var(--paper);
-  --card-foreground: var(--forest);
-  --popover: var(--paper);
-  --popover-foreground: var(--forest);
-  --primary: var(--moss);
-  --primary-foreground: var(--cream);
-  --secondary: var(--sage-soft);
-  --secondary-foreground: var(--forest);
-  --muted: var(--mist);
-  --muted-foreground: oklch(43% 0.025 160);
-  --accent: var(--clay);
-  --accent-foreground: var(--cream);
+  /* legado v1 → v3 */
+  --bone: var(--creme);
+  --sand: var(--linho);
+  --champagne: var(--linho);
+  --graphite: var(--carvao);
+  --olive: var(--taupe);
+  --cocoa: var(--cinza);
+  --gold: var(--taupe-claro);
+
+  --background: var(--creme);
+  --foreground: var(--carvao-2);
+  --card: var(--papel);
+  --card-foreground: var(--carvao-2);
+  --popover: var(--papel);
+  --popover-foreground: var(--carvao-2);
+  --primary: var(--carvao-2);
+  --primary-foreground: var(--creme-2);
+  --secondary: var(--linho);
+  --secondary-foreground: var(--carvao-2);
+  --muted: var(--linho);
+  --muted-foreground: #5e574e;
+  --accent: var(--taupe);
+  --accent-foreground: var(--creme-2);
   --destructive: oklch(55% 0.2 27);
-  --destructive-foreground: var(--cream);
-  --border: oklch(87% 0.018 140);
-  --input: oklch(87% 0.018 140);
-  --ring: var(--clay);
+  --destructive-foreground: var(--creme-2);
+  --border: #d9cfc2;
+  --input: #d9cfc2;
+  --ring: var(--taupe);
 }
 
 @theme inline {
-  --font-sans: var(--font-body), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-accent: var(--font-instrument-serif), "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  --font-accent: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
   --font-serif: var(--font-display); /* legado: "serif" agora é a grotesca display */
 
   --color-background: var(--background);
@@ -96,6 +109,16 @@
   --color-sage-soft: var(--sage-soft);
   --color-blush: var(--blush);
   --color-mist: var(--mist);
+  --color-carvao: var(--carvao);
+  --color-carvao-2: var(--carvao-2);
+  --color-grafite-quente: var(--grafite-quente);
+  --color-cinza: var(--cinza);
+  --color-taupe: var(--taupe);
+  --color-taupe-claro: var(--taupe-claro);
+  --color-creme: var(--creme);
+  --color-creme-2: var(--creme-2);
+  --color-linho: var(--linho);
+  --color-papel: var(--papel);
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -118,7 +141,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
+    font-weight: 300;
+    font-feature-settings: "lnum";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -129,8 +153,8 @@
   .font-serif,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    font-weight: 500;
+    letter-spacing: -0.015em;
+    font-weight: 600;
     font-optical-sizing: auto;
   }
   /* Itálico de acento: <em> dentro de títulos vira Instrument Serif itálico em terracota. */
@@ -154,23 +178,24 @@
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 3vw, 2.5rem);
   }
-  /* v2: rótulo curto com ponto terracota (não mais o "eyebrow" espaçado do site antigo). */
+  /* v3 (Relive): fio curto + caixa alta bem espaçada em taupe. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
-    color: var(--muted-foreground);
-    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--taupe);
+    font-size: 0.72rem;
     font-weight: 500;
   }
   .eyebrow::before {
     content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--clay);
+    width: 2.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
     flex-shrink: 0;
   }
   .gold-underline {

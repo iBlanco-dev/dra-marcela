@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
+import { Jost, Playfair_Display } from "next/font/google";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
-// Redesign v2: Bricolage Grotesque (títulos), Geist (texto), Instrument Serif (itálicos de acento).
-// Todas variáveis/leves e com subset latin (inclui acentos do pt-BR).
-const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
-const body = Geist({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const accent = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Redesign v3 (identidade Relive): Playfair Display nos títulos (romano + itálico) e Jost no texto.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
+  style: ["normal", "italic"],
   display: "swap",
 });
+const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.lang} className={`${display.variable} ${body.variable} ${accent.variable}`} suppressHydrationWarning>
+    <html lang={site.lang} className={`${playfair.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
         {/* Marca que há JS antes do 1º paint: só então as animações de revelação escondem conteúdo. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
