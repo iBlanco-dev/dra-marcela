@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { TypedObject } from "@portabletext/types";
+import { blockText, isH2, isQuickAnswer, sectionAnchors } from "./reading";
 
 /**
  * Corpo do artigo em Portable Text.
@@ -12,6 +13,10 @@ import type { TypedObject } from "@portabletext/types";
  * Blocos antes do primeiro h2 (conteúdo futuro) formam um grupo sem título.
  *
  * Também suporta h3, listas, links, strong/em e imagens do Sanity para conteúdo novo.
+ *
+ * Redesign: cada h2 ganha um `id` (âncora do sumário — ver reading.ts), a seção
+ * "Resposta rápida" vira um destaque, a primeira seção comum recebe capitular e
+ * os h2 são numerados via contador CSS (sem texto extra no HTML). CSS em app/motion.css.
  */
 
 type Block = TypedObject & { style?: string };
@@ -114,22 +119,61 @@ function SanityImage({ value }: { value: SanityImageValue }) {
 function groupByH2(blocks: Block[]): Block[][] {
   const groups: Block[][] = [];
   for (const b of blocks) {
-    const isH2 = b._type === "block" && b.style === "h2";
-    if (isH2 || groups.length === 0) groups.push([b]);
+    if (isH2(b) || groups.length === 0) groups.push([b]);
     else groups[groups.length - 1].push(b);
   }
   return groups;
 }
 
+/** Mesmos componentes, mas o h2 recebe a âncora da seção. */
+function withAnchor(id: string, quick: boolean): PortableTextComponents {
+  return {
+    ...components,
+    block: {
+      ...(components.block as object),
+      h2: ({ children }) =>
+        quick ? (
+          <h2 id={id} className="quick-answer__title eyebrow scroll-mt-32 text-cocoa">
+            {children}
+          </h2>
+        ) : (
+          <h2 id={id} className="scroll-mt-32 font-serif text-3xl md:text-4xl text-foreground leading-tight text-balance">
+            {children}
+          </h2>
+        ),
+    },
+  };
+}
+
 export function ArticleBody({ value }: { value: TypedObject[] }) {
-  const groups = groupByH2((value ?? []) as Block[]);
+  const blocks = (value ?? []) as Block[];
+  const groups = groupByH2(blocks);
+  const anchors = sectionAnchors(blocks);
+
+  // Metadados de cada grupo calculados antes do JSX (âncora, destaque, capitular).
+  const sections: { group: Block[]; anchorId: string | null; cls: string; quick: boolean }[] = [];
+  let h2Index = 0;
+  let dropCapDone = false;
+  for (const group of groups) {
+    const head = group[0];
+    const anchor = isH2(head) ? anchors[h2Index++] : null;
+    const quick = Boolean(anchor && isQuickAnswer(blockText(head)));
+    const hasParagraph = group.some((b) => b._type === "block" && (b.style ?? "normal") === "normal");
+    const dropCap = !quick && !dropCapDone && hasParagraph;
+    if (dropCap) dropCapDone = true;
+    const cls = quick
+      ? "quick-answer grain space-y-4"
+      : `article-section space-y-4${anchor ? " is-numbered" : ""}${dropCap ? " has-dropcap" : ""}`;
+    sections.push({ group, anchorId: anchor?.id ?? null, cls, quick });
+  }
+
   return (
-    <>
-      {groups.map((group, i) => (
-        <div key={group[0]._key ?? i} className="space-y-4">
-          <PortableText value={group} components={components} />
+    <div className="article-body space-y-12">
+      {sections.map(({ group, anchorId, cls, quick }, i) => (
+        <div key={group[0]._key ?? i} className={cls}>
+          <PortableText value={group} components={anchorId ? withAnchor(anchorId, quick) : components} />
         </div>
       ))}
-    </>
+    </div>
   );
 }

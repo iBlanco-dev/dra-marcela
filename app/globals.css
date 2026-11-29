@@ -80,6 +80,11 @@
   html {
     scroll-behavior: smooth;
   }
+  html,
+  body {
+    /* Rede de segurança contra vazamento horizontal de elementos decorativos (clip não quebra sticky). */
+    overflow-x: clip;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

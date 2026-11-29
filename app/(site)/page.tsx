@@ -1,17 +1,20 @@
+import { BlogSection, pickLatestReviewed } from "@/components/home/BlogSection";
 import { ClinicSection } from "@/components/home/ClinicSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import {
   AboutSection,
   AreasSection,
   ConceptSection,
-  CtaSection,
+  ConsultationSection,
   EvaluationSection,
   NewLookSection,
   SymptomsSection,
+  ThemesMarquee,
   ThoughtsSection,
 } from "@/components/home/HomeSections";
+import { CtaBand } from "@/components/ui/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getAreas } from "@/lib/content";
+import { getArticleSummaries, getAreas } from "@/lib/content";
 import { site } from "@/lib/site";
 import { graph, physicianNode, clinicNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -27,7 +30,9 @@ export const metadata = buildMetadata({
 });
 
 export default async function HomePage() {
-  const areas = (await getAreas()).filter((a) => a.showOnHome);
+  const [allAreas, articles] = await Promise.all([getAreas(), getArticleSummaries()]);
+  const areas = allAreas.filter((a) => a.showOnHome);
+  const latest = pickLatestReviewed(articles);
 
   return (
     <>
@@ -40,15 +45,18 @@ export default async function HomePage() {
         )}
       />
       <HomeHero />
+      <ThemesMarquee />
       <NewLookSection />
       <SymptomsSection />
       <ConceptSection />
       <EvaluationSection />
+      <ConsultationSection />
       <AreasSection areas={areas} />
-      <AboutSection />
+      <AboutSection areaCount={allAreas.length} articleCount={articles.length} />
+      <BlogSection articles={latest} areas={allAreas} />
       <ThoughtsSection />
       <ClinicSection />
-      <CtaSection />
+      <CtaBand />
     </>
   );
 }

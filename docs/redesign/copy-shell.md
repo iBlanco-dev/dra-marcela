@@ -1,0 +1,21 @@
+# Textos novos — Agente Shell (header, rodapé, hero interno, 404, documentos)
+
+Todo texto abaixo é **novo** (não existia no site original) e precisa de aprovação da cliente.
+Textos existentes (navegação, rodapé, aviso médico, documentos jurídicos, 404) foram mantidos verbatim.
+
+| Local | Texto novo | Observação |
+|---|---|---|
+| Todas as páginas — link de acessibilidade (aparece só ao navegar por teclado) | "Pular para o conteúdo" | Acessibilidade |
+| Header — botão WhatsApp (só leitor de tela) | "WhatsApp da Relive Med Clinic: (19) 99966-2334 (abre em nova aba)" | aria-label |
+| Menu mobile — rodapé do menu | "Relive Med Clinic" + endereço + "WhatsApp (19) 99966-2334" + "@relivemedclinic" + "Dra. Marcela Verbena — Médica, CRM-SP 121036" | Dados já existentes, reapresentados |
+| WhatsApp flutuante (todas as páginas) | Rótulo "WhatsApp"; aria-label "Conversar no WhatsApp com a Relive Med Clinic (abre em nova aba)" | |
+| Rodapé — eyebrow | "Próximo passo" | |
+| Rodapé — chamada grande | "Agende sua avaliação" (link para /agendar) | |
+| Rodapé — linha abaixo da chamada | "Atendimento presencial na Relive Med Clinic, em Campinas. O agendamento é feito pela equipe da clínica, via WhatsApp." | Baseado no texto de /agendar |
+| Rodapé — coluna | Título "Contato" (WhatsApp e Instagram migraram da coluna "Atendimento" para cá) | |
+| Rodapé — link de mapa | "Ver no mapa" (abre Google Maps; leitor de tela: "abre o Google Maps em nova aba") | |
+| Rodapé — barra inferior | "Voltar ao topo" | |
+| Rodapé — assinatura gigante decorativa | "Marcela *Verbena*" (via CSS, não entra no texto da página) | |
+| 404 — legendas da curva | "Desvio" · "De volta ao caminho" | Decorativo (aria-hidden) |
+| 404 — frase sob a curva | "Todo percurso admite desvios. Daqui, há bons caminhos de volta." | |
+| Documentos institucionais — sumário | "Neste documento" / mobile: "Neste documento · N seções" | |

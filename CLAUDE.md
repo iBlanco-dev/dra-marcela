@@ -59,6 +59,12 @@ Plano completo, fases e divisão de subagents: **`docs/PLANO.md`** (ler antes de
 - [ ] Fase 4 — Publicação (Vercel, domínio, Search Console, despublicar Lovable)
 - [ ] Comparação com o código-fonte Lovable quando a cliente liberar acesso (PLANO §7)
 
+## Branch `redesign` (proposta visual, 29/11/2026)
+Versão mais rica (animações, fotos sugeridas, seções novas) sobre o mesmo conteúdo/SEO. Na `redesign`
+a regra "fidelidade primeiro" é substituída por `docs/REDESIGN-BRIEF.md`; o resumo para aprovação está
+em `docs/redesign/README.md`. Primitivas: `components/ui/*`, `app/motion.css`, `RevealObserver`.
+Fonte do corpo: Instrument Sans (master segue com Inter). `master` continua sendo o clone 1:1.
+
 ## Pontos em aberto (para discutir com a cliente)
 - **50 de 64 artigos estão `pendente`**: o original (e o clone, fielmente) não exibe datas nem
   `datePublished` no JSON-LD desses artigos → enfraquece SEO. Ao revisá-los no Sanity (status `revisado`

@@ -9,22 +9,23 @@ import { breadcrumbJsonLd, type Crumb } from "@/lib/seo/jsonld";
 export function Breadcrumb({ items, withJsonLd = true }: { items: Crumb[]; withJsonLd?: boolean }) {
   return (
     <div className="pt-8">
-      <nav aria-label="Trilha de navegação" className="container-editorial">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+      <nav aria-label="Trilha de navegação" className="container-editorial intro-fade">
+        <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground">
           {items.map((item, i) => (
-            <li key={item.path} className="flex items-center gap-x-2">
+            <li key={item.path} className="flex items-center gap-x-3">
               {i === items.length - 1 ? (
-                <span aria-current="page" className="text-foreground/80 normal-case tracking-normal text-sm">
+                <span
+                  aria-current="page"
+                  className="max-w-[28ch] truncate text-foreground/80 normal-case tracking-normal text-sm sm:max-w-none"
+                >
                   {item.name}
                 </span>
               ) : (
                 <>
-                  <Link href={item.path} className="hover:text-foreground transition-colors">
+                  <Link href={item.path} className="link-grow transition-colors hover:text-foreground">
                     {item.name}
                   </Link>
-                  <span aria-hidden="true" className="text-border">
-                    /
-                  </span>
+                  <span aria-hidden="true" className="h-px w-4 bg-gold/60" />
                 </>
               )}
             </li>

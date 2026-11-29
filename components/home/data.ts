@@ -54,3 +54,65 @@ export const thoughts = [
 export function pad2(i: number) {
   return String(i + 1).padStart(2, "0");
 }
+
+/**
+ * Redesign: os 12 sintomas originais agrupados por tema (todos os textos originais preservados).
+ * Os títulos dos grupos são texto novo (ver docs/redesign/copy-home.md).
+ */
+export const symptomGroups = [
+  {
+    key: "metabolismo",
+    title: "Peso e metabolismo",
+    items: [
+      "Dificuldade para emagrecer",
+      "Resistência insulínica",
+      "Dificuldade em manter resultados",
+      "Composição corporal",
+    ],
+  },
+  {
+    key: "musculo",
+    title: "Músculo e recuperação",
+    items: ["Perda de massa muscular", "Recuperação lenta"],
+  },
+  {
+    key: "hormonios",
+    title: "Hormônios",
+    items: ["Alterações da menopausa", "Alterações na tireoide", "Mudanças na libido"],
+  },
+  {
+    key: "energia",
+    title: "Energia, sono e tempo",
+    items: ["Baixa energia", "Sono não reparador", "Envelhecimento e prevenção"],
+  },
+] as const satisfies readonly { key: string; title: string; items: readonly (typeof symptoms)[number][] }[];
+
+/** Temas do marquee (vêm do subtítulo do hero). */
+export const marqueeThemes = [
+  "Metabolismo",
+  "Composição corporal",
+  "Saúde hormonal",
+  "Energia",
+  "Sono",
+  "Envelhecimento",
+] as const;
+
+/** Etapas da primeira consulta — texto novo, sóbrio, sem promessa de resultado. */
+export const consultationSteps = [
+  {
+    title: "Escuta",
+    text: "Começamos pela sua história: o que mudou, quando mudou e o que você já tentou até aqui.",
+  },
+  {
+    title: "Avaliação integrada",
+    text: "Sintomas, exames anteriores, medicamentos, rotina, sono, alimentação e exercício são analisados em conjunto — não como peças isoladas.",
+  },
+  {
+    title: "Prioridades",
+    text: "Com o quadro completo, definimos o que precisa ser investigado, ajustado ou tratado primeiro.",
+  },
+  {
+    title: "Acompanhamento",
+    text: "O plano é revisto ao longo do tempo, de acordo com a forma como o seu organismo responde.",
+  },
+] as const;
