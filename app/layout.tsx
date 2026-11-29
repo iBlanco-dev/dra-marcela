@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
@@ -12,8 +13,9 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Redesign: Instrument Sans no corpo (mais caráter que Inter, ótima leitura em pt-BR).
+const body = Instrument_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
@@ -46,8 +48,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.lang} className={`${cormorant.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang={site.lang} className={`${cormorant.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marca que há JS antes do 1º paint: só então as animações de revelação escondem conteúdo. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        {children}
+        <RevealObserver />
+      </body>
     </html>
   );
 }
