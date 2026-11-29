@@ -9,7 +9,7 @@ export function Marquee({
   duration = 48,
   className = "",
   separator = (
-    <span aria-hidden="true" className="mx-7 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-clay md:mx-10" />
+    <span aria-hidden="true" className="mx-7 inline-block h-px w-10 shrink-0 bg-taupe md:mx-10" />
   ),
 }: {
   items: ReactNode[];

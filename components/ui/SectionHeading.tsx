@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 
 /**
- * Cabeçalho padrão de seção (v2): eyebrow em `.tag` (com índice opcional em bolinha),
- * título `.display-lg` e `.lead`. Já vem com revelação ao rolar.
+ * Cabeçalho padrão de seção (v3, família Relive): rótulo "—— TEXTO" em caixa alta espaçada
+ * (com índice opcional "01 ·"), título Playfair `.display-lg` (use <em> para a linha em itálico,
+ * ex.: "30 dias, <em>muitos cuidados.</em>") e `.lead` em Jost light. Já vem com revelação ao rolar.
  */
 export function SectionHeading({
   index,
@@ -27,15 +28,20 @@ export function SectionHeading({
   return (
     <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
       {(eyebrow || index) && (
-        <p data-reveal="fade" className={`tag ${dark ? "tag-dark" : ""} ${index ? "" : "tag-dot"}`}>
+        <p
+          data-reveal="fade"
+          className={`eyebrow ${center ? "eyebrow--both justify-center" : ""} ${
+            dark ? "text-taupe-claro" : "text-[#5e574e]"
+          }`}
+        >
           {index && (
-            <span
-              aria-hidden="true"
-              className={`-ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.68rem] tabular-nums ${
-                dark ? "bg-clay text-cream" : "bg-moss text-cream"
-              }`}
-            >
+            <span aria-hidden="true" className="tabular-nums">
               {index}
+            </span>
+          )}
+          {index && eyebrow && (
+            <span aria-hidden="true" className="-mx-1">
+              ·
             </span>
           )}
           {eyebrow && <span>{eyebrow}</span>}
@@ -44,7 +50,7 @@ export function SectionHeading({
       <Tag
         data-reveal
         style={{ ["--d" as string]: "80ms" }}
-        className={`display-lg mt-6 text-balance ${dark ? "text-cream" : "text-forest"}`}
+        className={`display-lg mt-7 text-balance ${dark ? "text-creme" : "text-carvao"}`}
       >
         {title}
       </Tag>
@@ -52,7 +58,7 @@ export function SectionHeading({
         <p
           data-reveal
           style={{ ["--d" as string]: "160ms" }}
-          className={`lead mt-6 text-pretty ${center ? "mx-auto" : ""} max-w-2xl ${dark ? "text-cream/70" : ""}`}
+          className={`lead mt-6 text-pretty ${center ? "mx-auto" : ""} max-w-2xl ${dark ? "text-creme/70" : ""}`}
         >
           {lead}
         </p>

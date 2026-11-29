@@ -1,8 +1,13 @@
-# Redesign v2 (branch `redesign`) — o que entregar para a cliente aprovar
+# Redesign v3 (branch `redesign`) — o que entregar para a cliente aprovar
 
-> v2 "Clínica de longevidade" (29/11/2026): paleta musgo/creme/terracota/sálvia, Bricolage Grotesque +
-> Geist + Instrument Serif, menu em pílula de vidro, bento, painéis escuros. A v1 (bege/serifada) foi
-> descartada por parecer o site antigo.
+> v3 (29/11/2026) — **identidade da família Relive**, a pedido do usuário ("leve em consideração o layout
+> do site da clínica"). Referência: black.reliveclinic.com.br (prints em `ref/`). Carvão quente + creme +
+> taupe, Playfair Display + Jost, rótulos "——" em caixa alta, cards com foto no topo, pílulas contornadas.
+> v1 (bege/serifa, parecia o Lovable) e v2 (verde/terracota/bento) foram descartadas.
+>
+> ⚠️ Confirmar com a cliente o uso da **foto da fachada** (`public/images/relive-fachada.webp`) e do
+> **logo Relive creme** (`public/images/relive-logo-creme.png`), baixados do site Black November.
+> ⚠️ CEP 13092-140 no card da clínica veio do site da Relive — confirmar.
 
 A `master` tem o clone 1:1 do site Lovable. A branch `redesign` é uma proposta de versão mais rica:
 mesmas URLs, mesmos H1/metadados/JSON-LD, mesmo conteúdo dos artigos, com nova camada visual.
@@ -23,11 +28,9 @@ mesmas URLs, mesmos H1/metadados/JSON-LD, mesmo conteúdo dos artigos, com nova 
 - Nota em /sobre: as pós-graduações são lato sensu (não equivalem a RQE)?
 - Lista "o que levar no dia" está completa?
 
-## Resultado técnico v2 (build local, 29/11/2026)
-- Lighthouse mobile: home 100 / LCP 1,2 s · artigo 100 / LCP 1,2 s · /artigos 100 / LCP 1,4 s ·
-  /areas-de-atuacao 100 / LCP 1,2 s.
-  SEO 100 e Best Practices 100 em todas; CLS 0.
+## Resultado técnico v3 (build local, 29/11/2026)
+- Lighthouse mobile: home 93 / LCP 3,3 s · artigo 100 / LCP 1,2 s · /artigos 93 · /relive-med-clinic 92.
+  SEO 100, Best Practices 100, Acessibilidade 100 (após correção de contraste do rótulo); CLS 0.
+  O LCP da home é a foto de fundo do hero — remedir na Vercel.
 - Animações: CSS + 1 IntersectionObserver global (`components/motion/RevealObserver.tsx`), sem libs.
-  Sem JS o conteúdo aparece todo; `prefers-reduced-motion` desliga tudo.
-- `/agendar` ganhou FAQPage no JSON-LD.
-- Paridade com o original **não se aplica** a esta branch (o layout e alguns textos mudaram de propósito).
+- `/agendar` tem FAQPage no JSON-LD.

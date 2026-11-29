@@ -1,32 +1,31 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, type Crumb } from "@/lib/seo/jsonld";
 
 /**
- * Trilha de navegação v2 (pílula discreta) + JSON-LD BreadcrumbList.
- * Mantém o wrapper `<div>` com respiro superior usado por todas as páginas.
+ * Trilha de navegação v3 (Relive): linha discreta em caixa alta espaçada, separada por fios curtos,
+ * + JSON-LD BreadcrumbList.
+ * Quando vem logo antes de um hero escuro (`.page-hero--dark` ou qualquer elemento com
+ * `data-hero="dark"`), o CSS (`.crumbs:has(+ …)` em app/v2.css) pinta a faixa de carvão para que
+ * header + trilha + hero formem um bloco escuro contínuo.
  */
 export function Breadcrumb({ items, withJsonLd = true }: { items: Crumb[]; withJsonLd?: boolean }) {
   return (
-    <div className="pt-6 md:pt-8">
+    <div className="crumbs pt-6 md:pt-8">
       <nav aria-label="Trilha de navegação" className="container-editorial intro-fade">
-        <ol className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 rounded-full bg-moss/[0.06] px-2 py-1.5 text-[0.8rem] text-muted-foreground">
+        <ol className="crumbs__list flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 text-[0.66rem] font-medium uppercase tracking-[0.22em]">
           {items.map((item, i) => (
-            <li key={item.path} className="flex min-w-0 items-center gap-x-1.5">
+            <li key={item.path} className="flex min-w-0 items-center gap-x-3">
               {i === items.length - 1 ? (
-                <span
-                  aria-current="page"
-                  className="block max-w-[26ch] truncate rounded-full bg-paper px-3 py-1 font-medium text-forest shadow-[0_1px_0_oklch(21%_0.035_162/0.05)] sm:max-w-[48ch]"
-                >
+                <span aria-current="page" className="crumbs__current block max-w-[28ch] truncate sm:max-w-[56ch]">
                   {item.name}
                 </span>
               ) : (
                 <>
-                  <Link href={item.path} className="rounded-full px-2.5 py-1 transition-colors hover:bg-moss/10 hover:text-forest">
+                  <Link href={item.path} className="crumbs__link transition-colors">
                     {item.name}
                   </Link>
-                  <ChevronRight size={13} aria-hidden="true" className="shrink-0 text-clay" />
+                  <span aria-hidden="true" className="crumbs__sep h-px w-5 shrink-0" />
                 </>
               )}
             </li>

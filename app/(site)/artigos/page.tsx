@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { ArticleLibrary, type LibraryFilter, type LibraryItem } from "@/components/articles/ArticleLibrary";
 import { readingMinutes } from "@/components/articles/reading";
 import { normalizeSearch } from "@/components/articles/search";
-import { AreaPanel } from "@/components/areas/AreaMotif";
-import { areaTheme, TONE_INK } from "@/components/areas/theme";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -60,12 +58,6 @@ export default async function ArticlesPage() {
 
   // Destaque: o primeiro texto da ordem editorial (pilar da biblioteca).
   const featured = summaries[0];
-  // O hero já é escuro: um destaque de tom escuro vira terracota para alternar as superfícies.
-  const baseFeaturedTheme = areaTheme(featured?.areaSlug);
-  const featuredTheme = TONE_INK[baseFeaturedTheme.tone].dark
-    ? { ...baseFeaturedTheme, tone: "clay" as const }
-    : baseFeaturedTheme;
-  const featuredInk = TONE_INK[featuredTheme.tone];
 
   const items: LibraryItem[] = summaries.map((s, i) => {
     const full = articles[i];
@@ -89,8 +81,6 @@ export default async function ArticlesPage() {
           headingLevel="h2"
           showCta
           minutes={minutesOf.get(s.slug)}
-          // Ritmo visual: 1 em cada 7 cards vira um tile inteiro no tom da área.
-          variant={i % 7 === 3 ? "tone" : "soft"}
         />
       ),
     };
@@ -127,92 +117,58 @@ export default async function ArticlesPage() {
   ];
 
   const hero = (
-    <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-      <div className="lg:col-span-8">
-        <p className="tag tag-dark tag-dot intro-fade">Caderno de Responsividade</p>
-        <h1 className="display-xl mt-6 max-w-4xl text-balance">
-          <span className="intro-line">
-            <span style={{ ["--d" as string]: "60ms" }}>
-              Artigos da <em className="text-clay-soft">Dra. Marcela</em>
-            </span>
+    <>
+      <p className="label-lines intro-fade">Caderno de Responsividade</p>
+      <h1 className="display-xl mx-auto mt-7 max-w-4xl text-balance text-creme">
+        <span className="intro-line">
+          <span style={{ ["--d" as string]: "60ms" }}>Artigos da</span>
+        </span>{" "}
+        <span className="intro-line">
+          <span style={{ ["--d" as string]: "140ms" }}>
+            <em>Dra. Marcela</em>
           </span>
-        </h1>
-        <p
-          className="intro-fade mt-6 max-w-2xl text-lg leading-relaxed text-cream/75 md:text-xl"
-          style={{ ["--d" as string]: "180ms" }}
-        >
-          Ciência, metabolismo e vida real. Uma biblioteca em construção — cada texto é revisado clinicamente antes da
-          publicação.
-        </p>
-      </div>
-      <dl className="intro-fade flex flex-wrap gap-2 lg:col-span-4 lg:justify-end" style={{ ["--d" as string]: "240ms" }}>
+        </span>
+      </h1>
+      <p
+        className="intro-fade mx-auto mt-7 max-w-xl text-lg leading-relaxed text-creme/80 text-pretty md:text-xl"
+        style={{ ["--d" as string]: "200ms" }}
+      >
+        Ciência, metabolismo e vida real. Uma biblioteca em construção — cada texto é revisado clinicamente antes da
+        publicação.
+      </p>
+      <dl
+        className="intro-fade mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-creme/75"
+        style={{ ["--d" as string]: "260ms" }}
+      >
         {stats.map((s) => (
-          <div key={s.label} className="glass-dark flex flex-col-reverse rounded-[1.25rem] px-4 py-3">
-            <dt className="mt-1 text-xs text-cream/70">{s.label}</dt>
-            <dd className="font-display text-3xl leading-none tabular-nums">{s.n}</dd>
+          <div key={s.label} className="flex flex-row-reverse items-baseline gap-2">
+            <dt>{s.label}</dt>
+            <dd className="font-display text-xl font-semibold tracking-normal text-creme tabular-nums">{s.n}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </>
   );
 
   const featuredBlock = featured ? (
-    <section aria-labelledby="destaque" className="container-editorial mt-6 md:mt-8">
-      <div className="bento">
-        <Link href={`/artigos/${featured.slug}`} className="group lift block rounded-[1.75rem] md:col-span-6 lg:col-span-4">
-          <AreaPanel
-            theme={featuredTheme}
-            aspect={null}
-            className="flex h-full min-h-[26rem] flex-col md:min-h-[32rem]"
-            motifClassName="opacity-70 [mask-image:linear-gradient(to_right,transparent_35%,#000_80%)]"
-          >
-            <div className="flex h-full flex-col p-7 md:p-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={featuredInk.dark ? "tag tag-dark" : "tag glass text-forest"}>Comece por aqui</span>
-                <span className={`inline-flex items-center gap-1.5 text-sm ${featuredInk.muted}`}>
-                  <Clock size={13} aria-hidden="true" />
-                  {minutesOf.get(featured.slug)} min de leitura
-                </span>
-              </div>
-              <div className="mt-auto max-w-2xl pt-16">
-                <p className={`text-sm font-medium ${featuredInk.muted}`}>
-                  {featured.areaSlug ? areaTitle.get(featured.areaSlug) : RB}
-                </p>
-                <h2 id="destaque" className="display-lg mt-3 text-balance">
-                  {featured.title}
-                </h2>
-                <p className={`mt-5 max-w-xl text-lg leading-relaxed text-pretty ${featuredInk.muted}`}>{featured.excerpt}</p>
-                <span className="mt-8 inline-flex items-center gap-3 font-medium">
-                  Ler o texto de abertura
-                  <span aria-hidden="true" className="arrow-dot">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </span>
-              </div>
-            </div>
-          </AreaPanel>
-        </Link>
-        <aside className="card-sage relative isolate flex flex-col justify-between overflow-hidden p-7 md:col-span-6 md:p-10 lg:col-span-2">
-          <div aria-hidden="true" className="orb orb-clay -bottom-24 -right-20 -z-10 size-64 opacity-40" />
-          <p className="tag self-start">O fio condutor</p>
-          <p className="mt-10 font-display text-2xl leading-[1.15] tracking-[-0.03em] text-forest text-balance md:text-[1.75rem]">
-            Um fio conecta todos os textos: a capacidade do organismo de responder, adaptar-se, recuperar-se e
-            encontrar o caminho de volta ao equilíbrio.
-          </p>
-          <Link href="/responsividade-biologica" className="btn btn-primary mt-10 self-start">
-            Entender o conceito
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </aside>
-      </div>
-    </section>
+    <div className="mt-8">
+      <p className="caps-label mb-4">Comece por aqui</p>
+      <ArticleCard
+        article={featured}
+        areaTitle={featured.areaSlug ? areaTitle.get(featured.areaSlug) : RB}
+        headingLevel="h2"
+        showCta
+        minutes={minutesOf.get(featured.slug)}
+        variant="wide"
+      />
+    </div>
   ) : null;
 
   return (
     <>
       <JsonLd data={jsonLd} />
       <Breadcrumb items={crumbs} />
-      <div className="mt-6">
+      <div data-hero="dark">
         <ArticleLibrary
           items={items}
           filters={filters}
@@ -222,40 +178,58 @@ export default async function ArticlesPage() {
         />
       </div>
 
+      <section className="container-editorial mt-20 md:mt-28">
+        <div className="flex flex-col gap-8 rounded-2xl border border-[#cfc4b6] px-7 py-9 md:flex-row md:items-center md:justify-between md:px-12 md:py-12">
+          <div className="max-w-2xl">
+            <p className="caps-label">O fio condutor</p>
+            <p className="mt-4 font-display text-[1.45rem] italic leading-snug text-carvao text-balance md:text-[1.8rem]">
+              Um fio conecta todos os textos: a capacidade do organismo de responder, adaptar-se, recuperar-se e
+              encontrar o caminho de volta ao equilíbrio.
+            </p>
+          </div>
+          <Link href="/responsividade-biologica" className="btn btn-primary shrink-0 self-start md:self-center">
+            Entender o conceito
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       {planned.length > 0 && (
-        <section aria-labelledby="em-preparacao" className="panel-bleed mt-24 bg-blush/70 md:mt-32">
-          <div className="container-editorial grid gap-12 py-16 md:py-24 lg:grid-cols-12">
+        <section aria-labelledby="em-preparacao" className="container-editorial mt-20 md:mt-28">
+          <div className="grid gap-10 border-t border-border pt-14 md:pt-20 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="tag tag-clay">Em preparação</p>
-              <h2 id="em-preparacao" className="display-lg mt-6 text-forest text-balance">
-                Próximas pautas do <em className="text-[oklch(48%_0.13_40)]">caderno</em>.
+              <p className="eyebrow">Em preparação</p>
+              <h2 id="em-preparacao" className="display-lg mt-6 text-carvao text-balance">
+                Próximas pautas do <em>caderno.</em>
               </h2>
-              <p className="mt-5 max-w-md text-forest/75">
+              <p className="mt-5 max-w-md leading-relaxed text-cinza">
                 Pautas do planejamento editorial ainda em desenvolvimento. Cada texto passa por revisão médica antes da
                 publicação.
               </p>
             </div>
-            <ul data-stagger className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+            <ol className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
               {planned.map((title, i) => (
-                <li
-                  key={title}
-                  style={{ ["--i" as string]: i }}
-                  className="planned-card flex items-start gap-4 rounded-[1.5rem] bg-paper/75 p-5"
-                >
-                  <span aria-hidden="true" className="planned-card__dot mt-1.5 size-3 shrink-0 rounded-full" />
+                <li key={title} className="flex gap-4 border-b border-border py-4">
+                  <span aria-hidden="true" className="w-6 shrink-0 pt-0.5 text-sm font-medium tabular-nums text-cinza">
+                    {i + 1}.
+                  </span>
                   <div>
-                    <h3 className="text-lg leading-snug text-forest">{title}</h3>
-                    <p className="mt-1 text-sm text-forest/70">Em revisão médica.</p>
+                    <h3 className="font-sans text-[1.05rem] font-normal leading-snug tracking-normal text-carvao">
+                      {title}
+                    </h3>
+                    <p className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-cinza">
+                      Em revisão médica.
+                    </p>
                   </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
       )}
 
       <section className="container-editorial mt-16">
-        <p className="card-soft max-w-3xl p-6 text-sm leading-relaxed text-muted-foreground md:p-8">
+        <p className="max-w-3xl rounded-2xl border border-border p-6 text-sm leading-relaxed text-muted-foreground md:p-8">
           Todos os artigos são assinados por Dra. Marcela Verbena — Médica CRM-SP 121036, com data de publicação,
           revisão e referências científicas quando aplicável. O conteúdo tem finalidade informativa e educativa e não
           substitui consulta médica.

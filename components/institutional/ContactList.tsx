@@ -1,36 +1,33 @@
-import { MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
-import { ClinicAddress } from "./ClinicAddress";
 import { clinic, whatsappUrl } from "@/lib/site";
 
-/** Endereço + WhatsApp + Instagram da Relive (usado em /relive-med-clinic e /agendar). */
-export function ContactList({ dark = false, whatsappText }: { dark?: boolean; whatsappText?: string }) {
-  const muted = dark ? "text-cream/80" : "text-forest/80";
-  const strong = dark ? "text-cream" : "text-forest";
-  const icon = `grid h-9 w-9 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-clay/15 text-[oklch(48%_0.13_40)]"}`;
+/** WhatsApp + Instagram da Relive em linhas finas (usado no cartão da clínica). */
+export function ContactList({ whatsappText }: { whatsappText?: string }) {
   return (
-    <ul className="space-y-4 text-base">
-      <li className={`flex items-center gap-4 ${muted}`}>
-        <span className={icon}>
-          <MapPin size={16} aria-hidden="true" />
-        </span>
-        <ClinicAddress />
-      </li>
-      <li className="flex items-center gap-4">
-        <span className={icon}>
-          <WhatsAppGlyph size={16} />
-        </span>
-        <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
-          WhatsApp {clinic.phone}
+    <ul className="divide-y divide-[#d9cfc2] border-y border-[#d9cfc2] text-[0.95rem]">
+      <li>
+        <a
+          href={whatsappUrl(whatsappText)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 py-3 text-carvao-2 transition-colors hover:text-taupe"
+        >
+          <WhatsAppGlyph size={15} />
+          <span className="inst-label !tracking-[0.2em]">WhatsApp</span>
+          <span className="ml-auto font-normal">{clinic.phone}</span>
         </a>
       </li>
-      <li className="flex items-center gap-4">
-        <span className={icon}>
-          <InstagramIcon size={16} />
-        </span>
-        <a href={clinic.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
-          @{clinic.instagram}
+      <li>
+        <a
+          href={clinic.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 py-3 text-carvao-2 transition-colors hover:text-taupe"
+        >
+          <InstagramIcon size={15} />
+          <span className="inst-label !tracking-[0.2em]">Instagram</span>
+          <span className="ml-auto font-normal">@{clinic.instagram}</span>
         </a>
       </li>
     </ul>

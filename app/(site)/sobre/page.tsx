@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb, simpleCrumbs } from "@/components/layout/Breadcrumb";
 import { PageHero } from "@/components/layout/PageHero";
-import { ChapterRail, type Chapter } from "@/components/institutional/ChapterRail";
-import { GlassChip } from "@/components/institutional/GlassChip";
-import { PortraitCard } from "@/components/institutional/PortraitCard";
+import { InstHeading } from "@/components/institutional/InstHeading";
+import { ButtonLink } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ImageSlot } from "@/components/ui/ImageSlot";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { clinicNode, graph, ids, physicianNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -27,46 +25,38 @@ export const metadata = buildMetadata({
   image: { url: "/images/marcela-stool.png", width: 1086, height: 1448, alt: "Retrato da Dra. Marcela Verbena" },
 });
 
-const chapters: Chapter[] = [
+const chapters: { title: string; body: string; marker?: string }[] = [
   {
     title: "Formação médica",
     marker: String(doctor.graduationYear),
-    tone: "clay",
     body: "Formada em Medicina em 2005 pela Universidade Metropolitana de Santos — UNIMES. Inscrita no CRM-SP sob o número 121036.",
   },
   {
     title: "Início da carreira",
-    tone: "paper",
     body: "Os primeiros anos foram marcados pela escuta de pacientes com sintomas persistentes, dificuldade de emagrecimento, perda de energia e queda de vitalidade — sinais que não se explicavam por um único exame.",
   },
   {
     title: "Evolução da visão clínica",
-    tone: "sage",
     body: "A prática clínica levou Marcela a integrar áreas antes tratadas de forma isolada: metabolismo, hormônios, sono, composição corporal, recuperação, comportamento e ambiente.",
   },
   {
     title: "Fundação da Relive",
-    tone: "moss",
     body: "A Relive Med Clinic nasceu como o lugar onde essa forma de olhar para o paciente pôde ganhar estrutura, tecnologia e continuidade.",
   },
   {
     title: "Construção da Responsividade Biológica™",
-    tone: "blush",
     body: "A pergunta que orientou toda a trajetória — o que determina a capacidade do organismo de responder? — deu origem a uma estrutura conceitual autoral que hoje organiza sua leitura clínica.",
   },
   {
     title: "Atuação atual",
-    tone: "paper",
     body: "Realiza atendimentos presenciais na Relive Med Clinic, em Campinas, com foco em avaliação médica individualizada, saúde metabólica, composição corporal, saúde hormonal e longevidade.",
   },
   {
     title: "Visão de futuro",
-    tone: "sage",
     body: "Ampliar a Responsividade Biológica™ como referência de linguagem em saúde, longevidade e recuperação funcional.",
   },
   {
     title: "Compromisso com ciência e individualização",
-    tone: "clay",
     body: "Cada paciente é uma história. Nenhum protocolo substitui a escuta, o raciocínio clínico e o acompanhamento contínuo.",
   },
 ];
@@ -99,248 +89,291 @@ export default function SobrePage() {
       <Breadcrumb items={simpleCrumbs("Sobre", PATH)} />
       <PageHero
         variant="dark"
+        image={{ src: "/images/marcela-office.jpg", alt: "Dra. Marcela Verbena em atividade clínica no consultório" }}
         eyebrow="Sobre Marcela Verbena"
         title={
           <>
-            Mais do que tratar doenças, quero <em>compreender</em> como o corpo responde.
+            Mais do que tratar doenças, <em>quero compreender como o corpo responde.</em>
           </>
         }
         lead="Médica — CRM-SP 121036 · Fundadora e diretora médica da Relive Med Clinic."
         asideCard={false}
         aside={
-          <PortraitCard
-            src="/images/marcela-stool.png"
-            alt="Retrato da Dra. Marcela Verbena"
-            width={1086}
-            height={1448}
-            preload
-            objectPosition="50% 15%"
-            sizes="(min-width: 1024px) 460px, 92vw"
-            topChip={
-              <GlassChip dark dot>
-                CRM-SP 121036
-              </GlassChip>
-            }
-            chips={
-              <>
-                <GlassChip>Medicina · UNIMES · 2005</GlassChip>
-                <GlassChip>Relive Med Clinic · Campinas</GlassChip>
-              </>
-            }
-          />
-        }
-      />
-
-      {/* Biografia em bento: texto + retrato + fatos */}
-      <section aria-labelledby="sobre-bio" className="container-editorial mt-16 md:mt-24">
-        <div className="bento">
-          <div data-reveal className="card-soft flex flex-col p-8 md:col-span-4 md:p-12">
-            <span className="tag tag-dot self-start">Biografia</span>
-            <h2 id="sobre-bio" className="display-lg mt-6 text-balance text-forest">
-              Uma médica que aprendeu a olhar para o que os exames isolados <em className="text-clay">não explicam</em>.
-            </h2>
-            <div className="mt-8 grid gap-5 text-lg leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-8">
-              <p>
-                A Dra. Marcela Verbena é médica, formada em Medicina em 2005 pela Universidade Metropolitana de Santos — UNIMES, inscrita no
-                CRM-SP sob o número 121036.
-              </p>
-              <div className="space-y-5">
-                <p>É fundadora e diretora médica da Relive Med Clinic, localizada em Campinas.</p>
-                <p>
-                  Sua trajetória clínica foi marcada pelo acompanhamento de pacientes que apresentavam sintomas persistentes, dificuldade de
-                  emagrecimento, perda de energia, alterações hormonais e redução de qualidade de vida, mesmo após diferentes tentativas de
-                  tratamento.
-                </p>
-              </div>
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-[0_50px_100px_-50px_rgba(0,0,0,0.8)] ring-1 ring-creme/15">
+              <Image
+                src="/images/marcela-stool.png"
+                alt="Retrato da Dra. Marcela Verbena"
+                width={1086}
+                height={1448}
+                sizes="(min-width: 1024px) 384px, 92vw"
+                loading="eager"
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: "50% 15%" }}
+              />
             </div>
-          </div>
-          <div data-reveal="scale" style={{ ["--d" as string]: "120ms" }} className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] md:col-span-2 md:aspect-auto md:min-h-[28rem]">
-            <Image
-              src="/images/marcela-portrait.jpg"
-              alt="Retrato editorial da Dra. Marcela Verbena"
-              width={1280}
-              height={1920}
-              sizes="(min-width: 1240px) 420px, (min-width: 768px) 33vw, 100vw"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: "50% 18%" }}
-            />
-            <GlassChip className="absolute bottom-4 left-4">Escuta antes de prescrever</GlassChip>
-          </div>
-        </div>
-
-        <dl aria-label="Fatos institucionais" data-stagger className="bento mt-[clamp(0.75rem,1.4vw,1.25rem)]">
-          <div style={{ ["--i" as string]: 0 }} className="card-sage p-7 md:col-span-2 md:p-9">
-            <dt className="text-sm font-medium text-forest/75">Formada em Medicina</dt>
-            <dd className="display-xl mt-6 text-forest">
-              <CountUp to={doctor.graduationYear} />
-            </dd>
-          </div>
-          <div style={{ ["--i" as string]: 1 }} className="card-blush p-7 md:col-span-1 md:p-9">
-            <dt className="text-sm font-medium text-forest/75">Pós-graduações</dt>
-            <dd className="display-xl mt-6 text-forest">
-              <CountUp to={doctor.credentials.length} duration={900} />
-            </dd>
-          </div>
-          <div style={{ ["--i" as string]: 2 }} className="card-moss p-7 md:col-span-1 md:p-9">
-            <dt className="text-sm font-medium text-cream/75">Áreas de atuação</dt>
-            <dd className="display-xl mt-6">
-              <CountUp to={13} duration={1200} />
-            </dd>
-          </div>
-          <div style={{ ["--i" as string]: 3 }} className="relative overflow-hidden rounded-[1.75rem] bg-forest p-7 text-cream md:col-span-2 md:p-9">
-            <span aria-hidden="true" className="ring absolute -right-10 -top-10 h-44 w-44 opacity-70" style={{ ["--p" as string]: 72, ["--w" as string]: "5px" }} />
-            <dt className="relative text-sm font-medium text-cream/75">Registro</dt>
-            <dd className="display-lg relative mt-6">CRM-SP 121036</dd>
-          </div>
-        </dl>
-      </section>
-
-      {/* A pergunta — statement em terracota + a lente */}
-      <section aria-label="A pergunta que orienta a trajetória" className="container-editorial mt-24 md:mt-32">
-        <div className="bento">
-          <figure data-reveal className="card-clay relative overflow-hidden p-8 md:col-span-4 md:p-14">
-            <span aria-hidden="true" className="orb orb-blush -right-24 -top-24 h-72 w-72" />
-            <blockquote className="relative">
-              <p className="display-lg text-balance">
-                Essa experiência a levou a formular uma pergunta: o que determina a capacidade do organismo de responder?
-              </p>
-            </blockquote>
-            <figcaption className="tag relative mt-10 bg-forest text-cream">A pergunta que orienta a trajetória</figcaption>
-          </figure>
-          <div data-reveal style={{ ["--d" as string]: "120ms" }} className="card-moss flex flex-col p-8 md:col-span-2 md:p-10">
-            <p className="text-lg leading-relaxed text-cream/85">
-              A partir dessa investigação, desenvolveu o conceito de{" "}
-              <Link href="/responsividade-biologica" className="font-medium text-cream underline decoration-clay-soft decoration-2 underline-offset-4">
-                Responsividade Biológica™
-              </Link>
-              , utilizado como uma lente para observar a interação entre metabolismo, recuperação, sono, saúde hormonal, músculos,
-              comportamento e ambiente.
-            </p>
-            <ul className="mt-auto flex flex-wrap gap-2 pt-8" aria-label="Dimensões observadas">
-              {dimensions.map((t) => (
-                <li key={t} className="tag tag-dark">
-                  {t}
-                </li>
-              ))}
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Credenciais">
+              <li className="inst-tag inst-tag--dark">CRM-SP 121036</li>
+              <li className="inst-tag inst-tag--dark">Medicina · UNIMES · 2005</li>
+              <li className="inst-tag inst-tag--dark">Relive Med Clinic · Campinas</li>
             </ul>
           </div>
+        }
+      >
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/agendar" variant="light">
+            Agendar consulta
+          </ButtonLink>
+          <ButtonLink href="/abordagem" variant="ghost-light" arrow={false}>
+            Minha abordagem
+          </ButtonLink>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Trajetória — rail de capítulos num painel escuro */}
-      <section className="panel-bleed section-dark relative mt-24 md:mt-32">
-        <span aria-hidden="true" className="orb orb-sage left-[-10%] top-[-20%] h-[28rem] w-[28rem] opacity-30" />
-        <div className="container-editorial relative py-20 md:py-28">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div className="inst-page pb-4">
+        {/* Biografia */}
+        <section aria-labelledby="sobre-bio" className="container-editorial pt-20 md:pt-28">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <SectionHeading
-                dark
-                eyebrow="Trajetória"
+              <InstHeading
+                id="sobre-bio"
+                eyebrow="Biografia"
                 title={
                   <>
-                    Capítulos que constroem uma <em className="text-clay-soft">médica</em>.
+                    Uma médica que aprendeu a olhar para <em>o que os exames isolados não explicam.</em>
                   </>
                 }
               />
+              <div data-reveal className="inst-body mt-10 grid gap-6 text-lg md:grid-cols-2 md:gap-10">
+                <p>
+                  A Dra. Marcela Verbena é médica, formada em Medicina em 2005 pela Universidade Metropolitana de Santos — UNIMES, inscrita
+                  no CRM-SP sob o número 121036.
+                </p>
+                <div className="space-y-6">
+                  <p>É fundadora e diretora médica da Relive Med Clinic, localizada em Campinas.</p>
+                  <p>
+                    Sua trajetória clínica foi marcada pelo acompanhamento de pacientes que apresentavam sintomas persistentes, dificuldade
+                    de emagrecimento, perda de energia, alterações hormonais e redução de qualidade de vida, mesmo após diferentes
+                    tentativas de tratamento.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div data-reveal="scale" className="relative overflow-hidden rounded-[1.75rem] lg:col-span-5">
-              <Image
-                src="/images/marcela-office.jpg"
-                alt="Dra. Marcela em atividade clínica"
-                width={1080}
-                height={1920}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="aspect-[16/10] h-auto w-full object-cover"
-                style={{ objectPosition: "50% 35%" }}
-              />
-              <p className="glass absolute inset-x-3 bottom-3 rounded-[1.25rem] px-5 py-3 text-sm leading-snug text-forest">
-                Estudo, escuta e raciocínio clínico: a rotina por trás de cada avaliação.
-              </p>
-            </div>
+            <figure data-reveal="scale" style={{ ["--d" as string]: "120ms" }} className="lg:col-span-5">
+              <div className="inst-photo aspect-[4/5]">
+                <Image
+                  src="/images/marcela-portrait.jpg"
+                  alt="Retrato editorial da Dra. Marcela Verbena"
+                  width={1280}
+                  height={1920}
+                  sizes="(min-width: 1320px) 480px, (min-width: 1024px) 38vw, 100vw"
+                  className="h-full w-full object-cover"
+                  style={{ objectPosition: "50% 18%" }}
+                />
+              </div>
+              <figcaption className="inst-label mt-4">Escuta antes de prescrever</figcaption>
+            </figure>
           </div>
-          <div className="mt-12">
-            <ChapterRail items={chapters} label="Capítulos da trajetória (role para o lado)" />
-            <p aria-hidden="true" className="mt-5 text-sm text-cream/60 md:hidden">
-              Deslize para o lado →
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Formação e credenciais em pílulas */}
-      <section className="container-editorial mt-24 md:mt-32">
-        <div className="bento">
-          <div className="card-sage flex flex-col p-8 md:col-span-2 md:p-10">
-            <SectionHeading
-              eyebrow="Formação e registro"
-              title={
-                <>
-                  Credenciais, com <em>transparência</em>.
-                </>
-              }
-            />
-            <p data-reveal className="mt-auto pt-8 text-sm leading-relaxed text-forest/80">
-              Pós-graduações lato sensu são formação complementar e não equivalem a título de especialista (RQE).
-            </p>
-          </div>
-          <dl data-stagger className="card-soft flex flex-wrap content-start gap-3 p-6 md:col-span-4 md:p-10">
-            {credentials.map((c, i) => (
-              <div key={c.v} style={{ ["--i" as string]: i }} className="rounded-[1.5rem] bg-mist px-6 py-4">
-                <dt className="text-xs font-medium text-[oklch(48%_0.13_40)]">{c.k}</dt>
-                <dd className="mt-1 text-lg font-medium leading-snug text-forest md:text-xl">{c.v}</dd>
+          {/* Fatos institucionais */}
+          <dl
+            aria-label="Fatos institucionais"
+            data-stagger
+            className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-[#d9cfc2] py-10 md:grid-cols-4 md:py-12"
+          >
+            {[
+              { k: "Formada em Medicina", v: <CountUp to={doctor.graduationYear} /> },
+              { k: "Pós-graduações", v: <CountUp to={doctor.credentials.length} duration={900} /> },
+              { k: "Áreas de atuação", v: <CountUp to={13} duration={1200} /> },
+              { k: "Registro", v: "CRM-SP 121036" },
+            ].map((f, i) => (
+              <div
+                key={f.k}
+                style={{ ["--i" as string]: i }}
+                className="flex flex-col-reverse gap-3"
+              >
+                <dt className="inst-label">{f.k}</dt>
+                <dd className="font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-bold leading-none text-carvao">{f.v}</dd>
               </div>
             ))}
           </dl>
-        </div>
-      </section>
+        </section>
 
-      {/* Bastidores — bento de fotos */}
-      <section aria-labelledby="sobre-bastidores" className="container-editorial mt-24 md:mt-32">
-        <div className="bento">
-          <div className="card-blush flex flex-col justify-between p-8 md:col-span-2 md:p-10">
-            <span className="tag self-start">Bastidores</span>
-            <h2 id="sobre-bastidores" className="display-md mt-10 text-balance text-forest">
-              Entre o consultório, o estudo e a <em>escuta</em>.
-            </h2>
+        {/* A pergunta — bloco escuro intermediário */}
+        <section aria-labelledby="sobre-pergunta" className="inst-dark mt-24 md:mt-32">
+          <div className="container-editorial grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p data-reveal="fade" className="eyebrow !text-taupe-claro">
+                A pergunta que orienta a trajetória
+              </p>
+              <h2
+                id="sobre-pergunta"
+                data-reveal
+                className="mt-8 font-sans text-[clamp(1.9rem,3.6vw,3.2rem)] font-light leading-[1.15] tracking-[-0.01em] text-creme"
+              >
+                Essa experiência a levou a formular uma pergunta: o que determina a capacidade do organismo de responder?
+              </h2>
+            </div>
+            <div className="lg:col-span-5 lg:pt-16">
+              <p data-reveal style={{ ["--d" as string]: "120ms" }} className="inst-italic text-[clamp(1.25rem,1.8vw,1.55rem)] leading-snug text-taupe-claro">
+                A partir dessa investigação, desenvolveu o conceito de{" "}
+                <Link
+                  href="/responsividade-biologica"
+                  className="text-creme underline decoration-taupe decoration-1 underline-offset-[5px] transition-colors hover:decoration-creme"
+                >
+                  Responsividade Biológica™
+                </Link>
+                , utilizado como uma lente para observar a interação entre metabolismo, recuperação, sono, saúde hormonal, músculos,
+                comportamento e ambiente.
+              </p>
+              <ul data-stagger className="mt-10 flex flex-wrap gap-2" aria-label="Dimensões observadas">
+                {dimensions.map((t, i) => (
+                  <li key={t} style={{ ["--i" as string]: i }} className="inst-tag">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div data-reveal="scale" className="md:col-span-4">
-            <ImageSlot
-              id="sobre-conversa-consulta"
-              suggestion="Dra. Marcela conversando com paciente na mesa do consultório da Relive, paciente de costas e não identificável; plano médio horizontal, luz natural, clima de escuta atenta."
-              alt="Dra. Marcela Verbena conversando com uma paciente durante consulta na Relive Med Clinic"
-              aspect="16/9"
-              tone="moss"
-              sizes="(min-width: 768px) 66vw, 100vw"
-            />
-          </div>
-          <div data-reveal="scale" className="md:col-span-3">
-            <ImageSlot
-              id="sobre-estudo-mesa"
-              suggestion="Close das mãos da Dra. Marcela anotando em caderno sobre a mesa do consultório, com artigos científicos ao lado; luz natural lateral, lente 50 mm, fundo desfocado."
-              alt="Mãos da Dra. Marcela Verbena fazendo anotações clínicas sobre a mesa do consultório"
-              aspect="4/3"
-              tone="cream"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div data-reveal="scale" style={{ ["--d" as string]: "120ms" }} className="md:col-span-3">
-            <ImageSlot
-              id="sobre-detalhe-jaleco"
-              suggestion="Detalhe do jaleco branco com bordado do nome e estetoscópio apoiado na cadeira; tons neutros, luz suave da janela, enquadramento horizontal fechado."
-              alt="Detalhe do jaleco da Dra. Marcela Verbena com estetoscópio"
-              aspect="4/3"
-              tone="sage"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <CtaBand
-        eyebrow="Próximo passo"
-        title="Uma consulta pensada para escutar sua história — não apenas seus exames."
-        primaryLabel="Agendar consulta"
-      />
+        {/* Trajetória — lista numerada fina + foto */}
+        <section aria-labelledby="sobre-trajetoria" className="container-editorial mt-24 md:mt-32">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <InstHeading
+                  id="sobre-trajetoria"
+                  eyebrow="Trajetória"
+                  title={
+                    <>
+                      Capítulos que constroem <em>uma médica.</em>
+                    </>
+                  }
+                />
+                <figure data-reveal="scale" className="mt-10">
+                  <div className="inst-photo aspect-[4/3]">
+                    <Image
+                      src="/images/marcela-office.jpg"
+                      alt="Dra. Marcela em atividade clínica"
+                      width={1080}
+                      height={1920}
+                      sizes="(min-width: 1024px) 36vw, 100vw"
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: "50% 35%" }}
+                    />
+                  </div>
+                  <figcaption className="inst-body mt-4 text-[0.95rem]">
+                    Estudo, escuta e raciocínio clínico: a rotina por trás de cada avaliação.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <ol data-stagger className="inst-numlist inst-numlist--lined lg:col-span-7" aria-label="Capítulos da trajetória">
+              {chapters.map((c, i) => (
+                <li key={c.title} style={{ ["--i" as string]: i }}>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <h3 className="inst-card-title">{c.title}</h3>
+                      {c.marker && <span className="inst-tag">{c.marker}</span>}
+                    </div>
+                    <p className="inst-body mt-3">{c.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Formação e credenciais */}
+        <section aria-labelledby="sobre-credenciais" className="container-editorial mt-24 md:mt-32">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <InstHeading
+                id="sobre-credenciais"
+                eyebrow="Formação e registro"
+                size="md"
+                title={
+                  <>
+                    Credenciais, <em>com transparência.</em>
+                  </>
+                }
+              />
+              <p data-reveal className="inst-box inst-box--fill mt-8 text-[0.95rem] leading-relaxed text-cinza">
+                Pós-graduações lato sensu são formação complementar e não equivalem a título de especialista (RQE).
+              </p>
+            </div>
+            <dl data-stagger className="inst-card grid gap-0 p-2 sm:grid-cols-2 lg:col-span-7">
+              {credentials.map((c, i) => (
+                <div
+                  key={c.v}
+                  style={{ ["--i" as string]: i }}
+                  className={`flex flex-col items-start gap-3 p-5 md:p-6 ${i === credentials.length - 1 && credentials.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+                >
+                  <dt className="inst-tag">{c.k}</dt>
+                  <dd className="font-display text-[1.15rem] font-semibold leading-snug text-carvao">{c.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* Bastidores */}
+        <section aria-labelledby="sobre-bastidores" className="container-editorial mt-24 md:mt-32">
+          <InstHeading
+            id="sobre-bastidores"
+            eyebrow="Bastidores"
+            size="md"
+            title={
+              <>
+                Entre o consultório, o estudo <em>e a escuta.</em>
+              </>
+            }
+          />
+          <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+            <div data-reveal="scale">
+              <ImageSlot
+                id="sobre-conversa-consulta"
+                suggestion="Dra. Marcela conversando com paciente na mesa do consultório da Relive, paciente de costas e não identificável; plano médio horizontal, luz natural, clima de escuta atenta."
+                alt="Dra. Marcela Verbena conversando com uma paciente durante consulta na Relive Med Clinic"
+                aspect="4/3"
+                tone="cream"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                frameClassName="inst-photo"
+              />
+            </div>
+            <div data-reveal="scale" style={{ ["--d" as string]: "80ms" }}>
+              <ImageSlot
+                id="sobre-estudo-mesa"
+                suggestion="Close das mãos da Dra. Marcela anotando em caderno sobre a mesa do consultório, com artigos científicos ao lado; luz natural lateral, lente 50 mm, fundo desfocado."
+                alt="Mãos da Dra. Marcela Verbena fazendo anotações clínicas sobre a mesa do consultório"
+                aspect="4/3"
+                tone="sand"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                frameClassName="inst-photo"
+              />
+            </div>
+            <div data-reveal="scale" style={{ ["--d" as string]: "160ms" }}>
+              <ImageSlot
+                id="sobre-detalhe-jaleco"
+                suggestion="Detalhe do jaleco branco com bordado do nome e estetoscópio apoiado na cadeira; tons neutros, luz suave da janela, enquadramento horizontal fechado."
+                alt="Detalhe do jaleco da Dra. Marcela Verbena com estetoscópio"
+                aspect="4/3"
+                tone="cream"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                frameClassName="inst-photo"
+              />
+            </div>
+          </div>
+        </section>
+
+        <CtaBand
+          eyebrow="Próximo passo"
+          title="Uma consulta pensada para escutar sua história — não apenas seus exames."
+          primaryLabel="Agendar consulta"
+        />
+      </div>
     </>
   );
 }

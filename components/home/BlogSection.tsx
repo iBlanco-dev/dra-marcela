@@ -26,16 +26,16 @@ export function BlogSection({
   const areaTitle = (slug: string | null) => areas.find((a) => a.slug === slug)?.title ?? "Saúde e metabolismo";
 
   return (
-    <section aria-labelledby="blog-title" className="container-editorial mt-24 md:mt-32">
+    <section aria-labelledby="blog-title" className="container-editorial pt-24 md:pt-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p data-reveal="fade" className="tag tag-dot">
+          <p data-reveal="fade" className="eyebrow">
             Do blog
           </p>
-          <h2 id="blog-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="display-lg mt-6 text-balance">
-            Leituras para compreender o próprio <em className="text-clay">corpo</em>.
+          <h2 id="blog-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="home-title mt-8 text-balance">
+            Leituras para compreender o próprio <em>corpo</em>.
           </h2>
-          <p data-reveal style={{ ["--d" as string]: "160ms" }} className="lead mt-6">
+          <p data-reveal style={{ ["--d" as string]: "160ms" }} className="mt-6 max-w-xl text-lg font-light leading-relaxed text-cinza">
             Artigos de educação em saúde, com revisão médica, sobre metabolismo, músculo, sono, menopausa e longevidade.
           </p>
         </div>
@@ -44,7 +44,7 @@ export function BlogSection({
         </ButtonLink>
       </div>
 
-      <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
+      <ul data-stagger className="mt-12 grid gap-5 border-t border-border pt-10 md:grid-cols-3">
         {articles.map((a, i) => (
           <li key={a.slug} style={{ ["--i" as string]: i }}>
             <ArticleCard article={a} areaTitle={areaTitle(a.areaSlug)} headingLevel="h3" showCta index={i + 1} />

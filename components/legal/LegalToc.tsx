@@ -28,10 +28,10 @@ export function LegalToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="Neste documento" className="legal-toc card-sage p-3">
-      <p className="flex items-center justify-between px-3 pb-3 pt-2 text-sm font-medium text-forest">
+    <nav aria-label="Neste documento" className="legal-toc rounded-2xl border border-[#d9cfc2] bg-papel p-3">
+      <p className="flex items-center justify-between px-3 pb-3 pt-2 text-[0.66rem] font-medium uppercase tracking-[0.24em] text-[#5e574e]">
         Neste documento
-        <span aria-hidden="true" className="rounded-full bg-paper px-2.5 py-1 text-[0.7rem] tabular-nums text-moss">
+        <span aria-hidden="true" className="rounded-full border border-[#cbbfb0] px-2.5 py-1 text-[0.66rem] tabular-nums tracking-normal">
           {items.length}
         </span>
       </p>
@@ -43,19 +43,19 @@ export function LegalToc({ items }: { items: TocItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`legal-toc__link flex items-start gap-3 rounded-2xl px-3 py-2.5 text-sm leading-snug transition-colors duration-300 ${
-                  isActive ? "bg-forest text-cream" : "text-forest/75 hover:bg-paper hover:text-forest"
+                className={`legal-toc__link flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm leading-snug transition-colors duration-300 ${
+                  isActive ? "bg-carvao text-creme" : "text-carvao/75 hover:bg-linho hover:text-carvao"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full text-[0.7rem] tabular-nums transition-colors duration-300 ${
-                    isActive ? "bg-clay text-cream" : "bg-paper text-moss"
+                  className={`w-6 shrink-0 pt-0.5 text-[0.7rem] font-medium tabular-nums transition-colors duration-300 ${
+                    isActive ? "text-taupe-claro" : "text-[#5e574e]"
                   }`}
                 >
-                  {it.num || "•"}
+                  {it.num ? it.num.padStart(2, "0") : "—"}
                 </span>
-                <span className="pt-0.5">{it.label}</span>
+                <span>{it.label}</span>
               </a>
             </li>
           );

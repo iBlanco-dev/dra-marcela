@@ -132,6 +132,11 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Grids sem colunas explícitas no mobile: 1 coluna que pode encolher (evita vazamento lateral
+     por conteúdo longo). Fica em base, então qualquer grid-cols-* / .bento / .rail sobrescreve. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   html,
   body {
     /* Rede de segurança contra vazamento horizontal de elementos decorativos (clip não quebra sticky). */
@@ -186,7 +191,8 @@
     font-family: var(--font-sans);
     text-transform: uppercase;
     letter-spacing: 0.28em;
-    color: var(--taupe);
+    /* taupe escurecido: AA (≥4.5:1) sobre creme; em fundos escuros os componentes sobrescrevem. */
+    color: #6b6156;
     font-size: 0.72rem;
     font-weight: 500;
   }

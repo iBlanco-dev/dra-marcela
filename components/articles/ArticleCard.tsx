@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ArticleSummary } from "@/lib/content";
 import { AreaPanel } from "@/components/areas/AreaMotif";
-import { areaTheme, TONE_INK } from "@/components/areas/theme";
+import { areaTheme } from "@/components/areas/theme";
 
 /**
- * Card de artigo (redesign v2). API compatível com a v1 (`article`, `areaTitle`, `headingLevel`,
- * `showCta`, `minutes`, `index`, `visual`, `className`) — usado também pela home.
+ * Card de artigo (redesign v3 — modelo: cards do catálogo Relive). API compatível com v1/v2
+ * (`article`, `areaTitle`, `headingLevel`, `showCta`, `minutes`, `index`, `visual`, `variant`,
+ * `className`) — usado também pela home.
  *
- * - `variant="soft"` (padrão): card claro arredondado com "capa" no tom + composição da área.
- * - `variant="tone"`: o card inteiro no tom da área (para tiles de destaque em bento grids).
- * - `visual={false}`: sem capa (listas densas).
+ * Estrutura: "visual" no topo (superfície neutra da área + desenho de linha, no lugar da foto) →
+ * rótulo em caixa alta (tema) + tag em pílula contornada (tempo de leitura) → título Playfair bold →
+ * resumo Jost light → botão carvão largo "Ler artigo →" (`showCta`) ou link discreto.
  *
- * Container queries: em células largas (≥ 42rem) a capa vai para a esquerda e o título cresce,
- * então a mesma marcação serve para todos os tamanhos do bento. Marcação enxuta: /artigos tem 64.
+ * - `variant="wide"` (ou o legado `"tone"`): visual à esquerda e título maior (destaque de /artigos).
+ * - `visual={false}`: sem o visual (listas densas).
+ * Marcação enxuta: /artigos tem 64 cards.
  */
 export function ArticleCard({
   article,
@@ -33,82 +35,71 @@ export function ArticleCard({
   minutes?: number | null;
   index?: number;
   visual?: boolean;
-  variant?: "soft" | "tone";
+  variant?: "soft" | "tone" | "wide";
   className?: string;
 }) {
   const Heading = headingLevel;
   const theme = areaTheme(article.areaSlug);
   const label = areaTitle ?? "Responsividade Biológica™";
-  const tone = variant === "tone";
-  const ink = TONE_INK[theme.tone];
-
-  const body = (
-    <div className="flex flex-1 flex-col p-4 pt-5 @md:p-6 @2xl:justify-center @2xl:p-8">
-      <p className={`flex flex-wrap items-center gap-2 text-[0.8rem] ${tone ? ink.muted : "text-muted-foreground"}`}>
-        {(!visual || tone) && (
-          <span className={tone ? (ink.dark ? "tag tag-dark" : "tag glass text-forest") : "tag"}>{label}</span>
-        )}
-        {minutes ? (
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={13} aria-hidden="true" />
-            {minutes} min de leitura
-          </span>
-        ) : null}
-      </p>
-      <Heading className="mt-3 text-[1.4rem] leading-[1.12] text-balance @md:text-[1.6rem] @2xl:text-[2.2rem] @4xl:text-[2.6rem]">
-        {article.title}
-      </Heading>
-      <p className={`mt-3 line-clamp-3 leading-relaxed text-pretty @2xl:line-clamp-4 ${tone ? ink.muted : "text-muted-foreground"}`}>
-        {article.excerpt}
-      </p>
-      <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-        <span className="text-sm font-medium">{showCta ? "Ler artigo" : ""}</span>
-        <span aria-hidden="true" className="arrow-dot shrink-0">
-          <ArrowUpRight size={18} />
-        </span>
-      </div>
-    </div>
-  );
-
-  if (tone) {
-    return (
-      <div className={`@container h-full ${className}`}>
-        <Link href={`/artigos/${article.slug}`} className="group lift block h-full rounded-[1.75rem]">
-          <AreaPanel theme={theme} aspect={null} className="flex h-full min-h-[22rem] flex-col" motifClassName="opacity-60 [mask-image:linear-gradient(to_bottom,#000_25%,transparent_65%)]">
-            <div className="flex h-full flex-col">{body}</div>
-          </AreaPanel>
-        </Link>
-      </div>
-    );
-  }
+  const wide = variant === "wide" || variant === "tone";
 
   return (
-    <div className={`@container h-full ${className}`}>
-      <Link
-        href={`/artigos/${article.slug}`}
-        className={`group card-soft lift flex h-full flex-col overflow-hidden text-forest ${visual ? "p-2 @2xl:grid @2xl:grid-cols-[1fr_1.1fr] @2xl:items-stretch" : ""}`}
-      >
-        {visual && (
-          <AreaPanel
-            theme={theme}
-            aspect={null}
-            frameClassName="rounded-[1.4rem]"
-            className="aspect-[16/10] shrink-0 @2xl:aspect-auto @2xl:min-h-[18rem]"
-          >
-            <div className="flex h-full items-start justify-between gap-3 p-3">
-              <span className="tag glass min-w-0 max-w-[85%] text-forest">
-                <span className="truncate">{label}</span>
-              </span>
-              {index != null && (
-                <span aria-hidden="true" className="tag glass tabular-nums text-forest">
-                  {String(index).padStart(2, "0")}
-                </span>
-              )}
-            </div>
-          </AreaPanel>
-        )}
-        {body}
-      </Link>
-    </div>
+    <Link
+      href={`/artigos/${article.slug}`}
+      className={`rcard group lift flex h-full flex-col overflow-hidden text-carvao ${
+        wide && visual ? "md:grid md:grid-cols-[1.05fr_1fr]" : ""
+      } ${className}`}
+    >
+      {visual && (
+        <AreaPanel
+          theme={theme}
+          aspect={null}
+          frameClassName="rounded-none"
+          className={`img-zoom shrink-0 ${wide ? "aspect-[16/10] md:aspect-auto md:min-h-[24rem]" : "aspect-[16/10]"}`}
+        >
+          {index != null && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-3 left-4 font-display text-4xl italic leading-none opacity-80"
+            >
+              {String(index).padStart(2, "0")}
+            </span>
+          )}
+        </AreaPanel>
+      )}
+      <div className={`flex flex-1 flex-col p-5 md:p-6 ${wide ? "md:justify-center md:p-10 lg:p-12" : ""}`}>
+        <div className="flex items-start justify-between gap-3">
+          <p className="caps-label min-w-0 truncate pt-1">{label}</p>
+          {minutes ? <span className="pill-outline shrink-0">{minutes} min</span> : null}
+        </div>
+        <Heading
+          className={`mt-4 font-bold leading-[1.15] text-balance ${
+            wide ? "text-[1.6rem] md:text-[2.2rem] lg:text-[2.5rem]" : "text-[1.35rem] md:text-[1.45rem]"
+          }`}
+        >
+          {article.title}
+        </Heading>
+        <p
+          className={`mt-3 text-[0.95rem] leading-relaxed text-cinza text-pretty ${
+            wide ? "line-clamp-4 md:text-[1.05rem]" : "line-clamp-3"
+          }`}
+        >
+          {article.excerpt}
+        </p>
+        <div className={`mt-auto pt-6 ${wide ? "md:mt-8" : ""}`}>
+          {showCta ? (
+            <span className={`rcard__btn ${wide ? "md:w-auto md:px-10" : ""}`}>
+              Ler artigo
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+          ) : (
+            <span className="caps-link">
+              Ler artigo
+              <ArrowRight size={13} aria-hidden="true" />
+            </span>
+          )}
+        </div>
+      </div>
+    </Link>
   );
 }

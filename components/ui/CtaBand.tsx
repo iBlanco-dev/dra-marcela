@@ -3,8 +3,10 @@ import { ButtonLink } from "./Button";
 import { whatsappUrl } from "@/lib/site";
 
 /**
- * CTA final unificado (v2): grande painel verde-musgo quase sangrando na tela, com orbes,
- * anéis decorativos (sem dados), título gigante e botões terracota + vidro.
+ * CTA final unificado (v3, família Relive — caixa "Não encontrou a oportunidade que deseja?"
+ * de docs/redesign/ref/relive-black-3-unidades.jpg): caixa de contorno fino e cantos arredondados
+ * sobre o creme, título Playfair, texto Jost light e botões carvão (preenchido) + contorno.
+ * Fica claro de propósito: o rodapé logo abaixo é carvão.
  */
 export function CtaBand({
   eyebrow = "Solicite uma avaliação",
@@ -22,44 +24,40 @@ export function CtaBand({
   showWhatsapp?: boolean;
 }) {
   return (
-    <section className="mt-24 md:mt-36">
-      <div className="cta-band panel-bleed section-moss relative isolate">
-        <div aria-hidden="true" className="orb orb-clay -bottom-40 -right-24 h-[32rem] w-[32rem] opacity-50" />
-        <div aria-hidden="true" className="orb orb-sage -left-40 -top-40 h-[28rem] w-[28rem] opacity-25" />
-
-        {/* Anéis decorativos ("biomarcador" abstrato — nunca com números). */}
-        <div aria-hidden="true" className="cta-band__rings pointer-events-none absolute z-0">
-          <span className="ring absolute inset-0" style={{ ["--p" as string]: 74, ["--w" as string]: "2px" }} />
-          <span className="ring absolute inset-[12%]" style={{ ["--p" as string]: 48, ["--w" as string]: "12px" }} />
-          <span className="ring absolute inset-[26%]" style={{ ["--p" as string]: 86, ["--w" as string]: "2px" }} />
-          <span className="absolute inset-[36%] rounded-full bg-cream/[0.05]" />
-        </div>
-
-        <div className="container-editorial relative z-[2] py-20 md:py-28 lg:py-32">
-          <div className="max-w-4xl">
-            <p data-reveal="fade" className="tag tag-dark tag-dot">
+    <section className="container-editorial mt-24 md:mt-36">
+      <div className="cta-box relative rounded-[1.25rem] border border-[#cbbfb0] px-7 py-12 md:px-14 md:py-16 lg:px-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+          <div className="lg:col-span-8">
+            <p data-reveal="fade" className="eyebrow text-[#5e574e]">
               {eyebrow}
             </p>
-            <h2 data-reveal className="display-xl mt-7 text-balance text-cream">
+            <h2
+              data-reveal
+              className="mt-7 max-w-[24ch] text-balance font-display text-[clamp(2rem,3.9vw,3.3rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-carvao"
+            >
               {title}
             </h2>
             <p
               data-reveal
               style={{ ["--d" as string]: "120ms" }}
-              className="lead mt-7 max-w-2xl text-pretty text-cream/75"
+              className="mt-6 max-w-2xl text-pretty text-[1.05rem] leading-relaxed text-[#5e574e] md:text-lg"
             >
               {lead}
             </p>
-            <div data-reveal style={{ ["--d" as string]: "220ms" }} className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href={primaryHref} variant="clay">
-                {primaryLabel}
+          </div>
+          <div
+            data-reveal
+            style={{ ["--d" as string]: "220ms" }}
+            className="flex flex-wrap gap-3 lg:col-span-4 lg:flex-col lg:items-end"
+          >
+            <ButtonLink href={primaryHref} variant="primary">
+              {primaryLabel}
+            </ButtonLink>
+            {showWhatsapp && (
+              <ButtonLink href={whatsappUrl()} variant="outline" external>
+                Conversar no WhatsApp
               </ButtonLink>
-              {showWhatsapp && (
-                <ButtonLink href={whatsappUrl()} variant="ghost-light" external className="btn-glass">
-                  Conversar no WhatsApp
-                </ButtonLink>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </div>

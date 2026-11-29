@@ -1,248 +1,160 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Activity,
-  ArrowUpRight,
-  BadgeCheck,
-  BatteryLow,
-  Dumbbell,
-  Flower2,
-  Footprints,
-  Info,
-  Layers,
-  RefreshCcw,
-  Scale,
-  Waypoints,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Area } from "@/lib/content";
 import { AreaMotif } from "@/components/areas/AreaMotif";
-import { areaTheme } from "@/components/areas/theme";
+import { areaTheme, GROUP_TITLE } from "@/components/areas/theme";
 import { ButtonLink } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { ImageSlot } from "@/components/ui/ImageSlot";
-import { Marquee } from "@/components/ui/Marquee";
-import { ResponseCurve } from "@/components/ui/ResponseCurve";
-import {
-  consultationSteps,
-  evaluationItems,
-  pad2,
-  responsivenessVerbs,
-  symptomGroups,
-  thoughts,
-} from "./data";
+import { AreasFilter } from "./AreasFilter";
+import { consultationSteps, evaluationItems, pad2, responsivenessVerbs, symptoms, thoughts } from "./data";
 
 const d = (ms: number): CSSProperties => ({ ["--d" as string]: `${ms}ms` });
 const idx = (i: number): CSSProperties => ({ ["--i" as string]: i });
 
 /* -------------------------------------------------------------------------- */
-/* Um novo olhar + O que mudou no seu corpo? (bento de sintomas)               */
+/* Bloco escuro: "Um novo olhar" + sintomas circulados à mão                  */
+/* (eco do calendário de círculos desenhados do Relive Black November)         */
 /* -------------------------------------------------------------------------- */
-const symptomTiles = {
-  metabolismo: { Icon: Scale, card: "card-sage", span: "md:col-span-3 md:row-span-2", big: true },
-  musculo: { Icon: Dumbbell, card: "card-blush", span: "md:col-span-3", big: false },
-  hormonios: { Icon: Flower2, card: "card-moss", span: "md:col-span-3", big: false },
-  energia: { Icon: BatteryLow, card: "card-soft", span: "md:col-span-2", big: false },
-} as const;
+
+/** Três traçados "à mão" (laço que passa do ponto inicial), alternados entre os sintomas. */
+const circlePaths = [
+  "M24 14 C 70 2, 150 4, 184 20 C 204 32, 196 62, 160 72 C 116 82, 52 80, 20 66 C -2 56, 4 24, 34 12 C 48 7, 60 6, 74 6",
+  "M168 12 C 120 0, 50 4, 18 22 C -4 36, 6 64, 46 73 C 96 82, 158 78, 186 62 C 204 50, 198 22, 160 12 C 150 10, 140 9, 126 9",
+  "M40 10 C 90 0, 164 6, 190 30 C 204 46, 186 70, 140 76 C 92 82, 30 78, 10 56 C -4 40, 12 16, 52 9 C 60 8, 68 7, 78 7",
+];
 
 export function NewLookSection() {
   return (
-    <section id="novo-olhar" className="container-editorial mt-24 scroll-mt-28 md:mt-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <div className="lg:col-span-7">
-          <p data-reveal="fade" className="tag tag-dot">
+    <section
+      id="novo-olhar"
+      aria-labelledby="novo-olhar-title"
+      className="home-dark grain grain-dark relative isolate scroll-mt-28 bg-carvao text-creme"
+    >
+      <div className="container-editorial relative z-[2] grid gap-16 border-t border-creme/10 py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <p data-reveal="fade" className="eyebrow !text-taupe-claro">
             Um novo olhar
           </p>
-          <h2 data-reveal style={d(80)} className="display-lg mt-6 text-balance">
-            Talvez você não esteja fazendo tudo <em className="text-clay">errado</em>.
+          <h2
+            id="novo-olhar-title"
+            data-reveal
+            style={d(80)}
+            className="mt-8 font-sans text-[clamp(2.3rem,4.4vw,3.6rem)] !font-light leading-[1.12] !tracking-[-0.01em] text-balance text-creme"
+          >
+            Talvez você não esteja fazendo tudo errado.
           </h2>
-        </div>
-        <div className="lg:col-span-5">
-          <p data-reveal style={d(160)} className="lead text-pretty">
+          <p data-reveal style={d(160)} className="mt-8 max-w-md text-base font-light leading-relaxed text-creme/70 md:text-lg">
             Você pode estar seguindo a dieta, treinando, usando medicamentos e tentando melhorar seu sono. Ainda assim, o
             peso não muda, a energia não volta e o corpo parece cada vez menos responsivo.
           </p>
-        </div>
-      </div>
-
-      <p
-        data-reveal
-        style={d(200)}
-        className="card-clay home-statement mt-12 px-7 py-8 font-display text-2xl leading-snug tracking-[-0.03em] text-balance md:mt-16 md:px-12 md:py-12 md:text-4xl"
-      >
-        Meu trabalho começa pela investigação daquilo que pode estar interferindo nessa resposta.
-      </p>
-    </section>
-  );
-}
-
-export function SymptomsSection() {
-  const [metabolismo, musculo, hormonios, energia] = symptomGroups;
-  const tile = (g: (typeof symptomGroups)[number], i: number) => {
-    const t = symptomTiles[g.key];
-    const dark = t.card === "card-moss";
-    return (
-      <li
-        key={g.key}
-        style={idx(i)}
-        className={`${t.card} ${t.span} lift flex flex-col justify-between gap-8 p-7 md:p-9`}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <h3 className={t.big ? "display-md" : "text-2xl"}>{g.title}</h3>
-          <span
-            aria-hidden="true"
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-forest/[0.06] text-moss"}`}
+          <p
+            data-reveal
+            style={d(240)}
+            className="mt-8 max-w-md font-accent text-2xl italic leading-snug text-taupe-claro md:text-[1.75rem]"
           >
-            <t.Icon size={22} strokeWidth={1.6} />
-          </span>
-        </div>
-        <ul className={t.big ? "space-y-3" : "flex flex-wrap gap-2"}>
-          {g.items.map((s) =>
-            t.big ? (
-              <li key={s} className="flex items-center gap-3 font-display text-xl tracking-[-0.02em] md:text-3xl">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-clay" />
-                {s}
-              </li>
-            ) : (
-              <li
-                key={s}
-                className={`rounded-full px-4 py-2 text-sm font-medium ${dark ? "bg-cream/10 text-cream" : "bg-paper/70 text-forest"}`}
-              >
-                {s}
-              </li>
-            ),
-          )}
-        </ul>
-      </li>
-    );
-  };
-
-  return (
-    <section aria-labelledby="sintomas-title" className="container-editorial mt-24 md:mt-32">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p data-reveal="fade" className="tag tag-dot">
-            Sintomas que se acumulam
+            Meu trabalho começa pela investigação daquilo que pode estar interferindo nessa resposta.
           </p>
-          <h2 id="sintomas-title" data-reveal style={d(80)} className="display-xl mt-6 text-balance">
-            O que mudou no seu <em className="text-clay">corpo</em>?
-          </h2>
         </div>
-        <p data-reveal style={d(160)} className="max-w-md text-base leading-relaxed text-muted-foreground">
-          Sinais que parecem isolados costumam caminhar juntos. Reconhecer quais deles fazem parte da sua rotina já é um
-          ponto de partida para a consulta.
-        </p>
-      </div>
 
-      <ul data-stagger className="bento mt-12 md:mt-16">
-        {tile(metabolismo, 0)}
-        {tile(musculo, 1)}
-        {tile(hormonios, 2)}
-        {tile(energia, 3)}
-        <li style={idx(4)} className="md:col-span-2">
-          <ImageSlot
-            id="home-novo-olhar"
-            tone="sage"
-            aspect="4/5"
-            className="h-full md:aspect-auto! md:min-h-full"
-            sizes="(min-width: 768px) 33vw, 100vw"
-            suggestion="Mulher de 45–55 anos, de perfil junto a uma janela ampla, luz natural lateral da manhã, roupa clara; olhar pensativo, sem pose."
-            alt="Mulher madura de perfil junto à janela, em luz natural da manhã, em um momento de reflexão sobre a própria saúde"
-          />
-        </li>
-        <li style={idx(5)} className="md:col-span-2">
-          <Link
-            href="/agendar"
-            className="card-clay group flex h-full min-h-[16rem] flex-col justify-between gap-8 p-7 md:p-9"
-          >
-            <span className="font-display text-2xl leading-tight tracking-[-0.03em] text-balance md:text-3xl">
-              Reconhece algum destes sinais?
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="flex items-end justify-between gap-6 border-b border-creme/15 pb-5">
+            <div>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-taupe-claro">
+                Sintomas que se acumulam
+              </p>
+              <h2 id="sintomas-title" className="mt-3 font-sans text-2xl !font-light uppercase !tracking-[0.28em] text-creme md:text-3xl">
+                O que mudou no seu <em className="normal-case !tracking-normal">corpo</em>?
+              </h2>
+            </div>
+            <span aria-hidden="true" className="shrink-0 font-sans text-xl font-light tracking-[0.12em] text-creme/50">
+              {symptoms.length}/{symptoms.length}
             </span>
-            <span className="flex items-center justify-between gap-4 text-sm font-medium">
-              Agendar uma avaliação
-              <span aria-hidden="true" className="arrow-dot bg-cream! text-forest!">
-                <ArrowUpRight size={16} />
-              </span>
-            </span>
-          </Link>
-        </li>
-      </ul>
+          </div>
+
+          <ul data-draw className="home-circles mt-8 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3">
+            {symptoms.map((s, i) => (
+              <li key={s} className="home-circle relative grid min-h-[5.25rem] place-items-center px-5 py-4 text-center">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 200 80"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                >
+                  <path
+                    d={circlePaths[i % circlePaths.length]}
+                    pathLength={1}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    style={d(120 + i * 90)}
+                  />
+                </svg>
+                <span className="relative text-[0.95rem] font-light leading-snug text-creme md:text-base">{s}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 max-w-lg text-sm font-light leading-relaxed text-creme/60">
+            Sinais que parecem isolados costumam caminhar juntos. Reconhecer quais deles fazem parte da sua rotina já é
+            um ponto de partida para a consulta.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Responsividade Biológica™ — afirmação fixa + verbos em cards empilhados      */
+/* Responsividade Biológica™ — título + lista numerada fina                    */
 /* -------------------------------------------------------------------------- */
-const verbIcons = [Activity, Waypoints, RefreshCcw, Layers, Scale, Footprints];
-const verbCards = [
-  "bg-paper text-forest",
-  "bg-sage-soft text-forest",
-  "bg-blush text-forest",
-  "bg-clay-soft text-forest",
-  "bg-sage text-forest",
-  "bg-clay text-cream",
-];
-
 export function ConceptSection() {
   return (
-    <section aria-labelledby="conceito-title" className="home-concept panel-bleed section-moss relative isolate mt-24 md:mt-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <span className="orb orb-clay -left-[10%] top-[30%] h-[26rem] w-[26rem] opacity-40" />
-      </div>
-      <div className="container-editorial grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+    <section aria-labelledby="conceito-title" className="container-editorial pt-24 md:pt-32">
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
-          <div className="lg:sticky lg:top-28">
-            <p data-reveal="fade" className="tag tag-dark tag-dot">
-              Conceito autoral
-            </p>
-            <h2 id="conceito-title" data-reveal style={d(80)} className="display-xl mt-6 text-balance">
-              Um corpo saudável é um corpo capaz de <em className="text-clay-soft">responder</em>.
-            </h2>
-            <p data-reveal style={d(160)} className="mt-8 max-w-xl text-lg leading-relaxed text-cream/75">
-              A <strong className="font-medium text-cream">Responsividade Biológica™</strong> é a capacidade do organismo
-              de responder aos desafios da vida, adaptar-se a eles, recuperar-se após eles e encontrar o caminho de volta
-              ao equilíbrio.
-            </p>
-            <ResponseCurve tone="light" className="mt-10 w-full max-w-xl opacity-80" />
-            <div data-reveal style={d(220)} className="mt-8">
-              <ButtonLink href="/responsividade-biologica" variant="light">
-                Entenda o conceito completo
-              </ButtonLink>
-            </div>
+          <p data-reveal="fade" className="eyebrow">
+            Conceito autoral
+          </p>
+          <h2 id="conceito-title" data-reveal style={d(80)} className="home-title mt-8 text-balance">
+            Um corpo saudável é um corpo capaz de <em>responder</em>.
+          </h2>
+          <p data-reveal style={d(160)} className="mt-8 max-w-xl text-lg font-light leading-relaxed text-cinza">
+            A <strong className="font-medium text-carvao">Responsividade Biológica™</strong> é a capacidade do organismo
+            de responder aos desafios da vida, adaptar-se a eles, recuperar-se após eles e encontrar o caminho de volta ao
+            equilíbrio.
+          </p>
+          <div data-reveal style={d(220)} className="mt-10">
+            <ButtonLink href="/responsividade-biologica">Entenda o conceito completo</ButtonLink>
           </div>
         </div>
 
         <div className="lg:col-span-6">
-          <ol aria-label="O que a Responsividade Biológica™ descreve" className="home-stack">
-            {responsivenessVerbs.map((v, i) => {
-              const Icon = verbIcons[i];
-              return (
-                <li
-                  key={v}
-                  style={idx(i)}
-                  className={`stack-card flex min-h-[13rem] flex-col justify-between gap-10 rounded-[1.75rem] p-7 shadow-[0_-20px_50px_-30px_rgba(0,0,0,0.55)] md:min-h-[15rem] md:p-9 ${verbCards[i]}`}
-                >
-                  <span className="flex items-center justify-between">
-                    <span aria-hidden="true" className="text-sm font-medium opacity-90">
-                      {pad2(i)} / {pad2(responsivenessVerbs.length - 1)}
-                    </span>
-                    <span aria-hidden="true" className="relative grid h-12 w-12 place-items-center">
-                      <span
-                        className="ring absolute inset-0"
-                        style={{ ["--p" as string]: Math.round(((i + 1) / responsivenessVerbs.length) * 100), ["--w" as string]: "3px" }}
-                      />
-                      <Icon size={18} strokeWidth={1.6} />
-                    </span>
-                  </span>
-                  <span className="display-lg block">{v}</span>
-                </li>
-              );
-            })}
+          <ol data-stagger aria-label="O que a Responsividade Biológica™ descreve" className="border-t border-border">
+            {responsivenessVerbs.map((v, i) => (
+              <li
+                key={v}
+                style={idx(i)}
+                className="flex items-baseline gap-6 border-b border-border py-5 md:gap-10 md:py-6"
+              >
+                <span aria-hidden="true" className="w-8 shrink-0 text-sm font-medium tabular-nums text-cinza">
+                  {pad2(i)}.
+                </span>
+                <span className="font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-semibold leading-tight text-carvao">
+                  {v}
+                </span>
+              </li>
+            ))}
           </ol>
 
-          <p className="mt-10 flex gap-3 rounded-[1.25rem] bg-cream/[0.07] p-5 text-sm leading-relaxed text-cream/70">
-            <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-clay-soft" />
+          <p className="mt-10 rounded-2xl border border-border p-6 text-sm font-light leading-relaxed text-cinza">
+            <span className="mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#5e574e]">
+              Nota
+            </span>
             A Responsividade Biológica™ é uma estrutura conceitual autoral de organização clínica e educação em saúde. Não
             representa uma especialidade médica, um diagnóstico oficial, um exame validado ou garantia de resultado.
           </p>
@@ -253,118 +165,101 @@ export function ConceptSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Avaliação — 12 dimensões em órbita (painel sálvia)                          */
+/* Avaliação — card creme com caixas internas (contorno / linho)               */
 /* -------------------------------------------------------------------------- */
-function orbitPos(i: number, total: number, r = 38): CSSProperties {
-  const a = (i / total) * Math.PI * 2 - Math.PI / 2;
-  return {
-    ["--x" as string]: `${(50 + r * Math.cos(a)).toFixed(2)}%`,
-    ["--y" as string]: `${(50 + r * Math.sin(a)).toFixed(2)}%`,
-  };
-}
-
 export function EvaluationSection() {
-  const total = evaluationItems.length;
   return (
-    <section aria-labelledby="avaliacao-title" className="panel-bleed relative isolate mt-6 bg-sage-soft md:mt-8">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <span className="orb orb-blush -right-[8%] -top-[20%] h-[28rem] w-[28rem]" />
-      </div>
-      <div className="container-editorial grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p data-reveal="fade" className="tag tag-dot">
-            Avaliação
-          </p>
-          <h2 id="avaliacao-title" data-reveal style={d(80)} className="display-lg mt-6 text-balance">
-            A medicina não deve olhar apenas para o que você <em className="text-[oklch(48%_0.13_40)]">tem</em>.
-          </h2>
-          <p data-reveal style={d(160)} className="mt-6 font-accent text-3xl italic leading-tight text-moss md:text-4xl">
+    <section aria-labelledby="avaliacao-title" className="container-editorial pt-24 md:pt-32">
+      <div className="home-card p-6 md:p-12 lg:p-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p data-reveal="fade" className="eyebrow">
+              Avaliação
+            </p>
+            <h2 id="avaliacao-title" data-reveal style={d(80)} className="home-title mt-8 text-balance">
+              A medicina não deve olhar apenas para o que você <em>tem</em>.
+            </h2>
+          </div>
+          <p
+            data-reveal
+            style={d(160)}
+            className="font-accent text-2xl italic leading-snug text-cinza md:text-3xl lg:col-span-5"
+          >
             Ela também precisa compreender como seu corpo responde.
           </p>
-          <p data-reveal style={d(240)} className="mt-8 max-w-md text-base leading-relaxed text-muted-foreground">
-            Na avaliação, estas doze dimensões são lidas em conjunto — porque nenhuma delas, sozinha, explica como você
-            está.
-          </p>
         </div>
 
-        <div data-reveal="fade" className="lg:col-span-7">
-          <div className="home-orbit relative mx-auto w-full max-w-[640px]">
-            <div aria-hidden="true" className="home-orbit__center">
-              <span className="ring absolute inset-0" style={{ ["--p" as string]: 100, ["--w" as string]: "1.5px" }} />
-              <span className="ring absolute inset-[18%] opacity-60" style={{ ["--p" as string]: 100, ["--w" as string]: "1px" }} />
-              <span className="relative text-center">
-                <span className="block font-display text-5xl tracking-[-0.05em] text-forest">12 dimensões</span>
-                <span className="mt-1 block font-accent text-2xl italic text-moss">uma só pessoa</span>
+        <ol data-stagger aria-label="O que é considerado na avaliação" className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {evaluationItems.map((item, i) => (
+            <li
+              key={item}
+              style={idx(i % 8)}
+              className={`rounded-xl px-4 py-4 md:px-5 ${i % 2 ? "bg-linho" : "border border-border bg-papel"}`}
+            >
+              <span aria-hidden="true" className="block text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#5e574e]">
+                {pad2(i)}
               </span>
-            </div>
-            <ol className="home-orbit__list" aria-label="O que é considerado na avaliação">
-              {evaluationItems.map((item, i) => (
-                <li key={item} style={orbitPos(i, total)}>
-                  <span className="home-orbit__pill">
-                    <span className="home-orbit__num">{pad2(i)}</span>
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+              <span className="mt-1.5 block text-base font-normal text-carvao">{item}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-8 max-w-xl text-sm font-light leading-relaxed text-cinza">
+          Na avaliação, estas doze dimensões são lidas em conjunto — porque nenhuma delas, sozinha, explica como você está.
+        </p>
       </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Como funciona a primeira consulta                                           */
+/* Como funciona a primeira consulta — cards creme numerados                   */
 /* -------------------------------------------------------------------------- */
-const stepCards = ["card-soft", "card-sage", "card-blush", "card-moss"];
-
 export function ConsultationSection() {
   return (
-    <section aria-labelledby="consulta-title" className="container-editorial mt-24 md:mt-32">
+    <section aria-labelledby="consulta-title" className="container-editorial pt-24 md:pt-32">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <p data-reveal="fade" className="tag tag-dot">
+        <div className="lg:col-span-6">
+          <p data-reveal="fade" className="eyebrow">
             Primeira consulta
           </p>
-          <h2 id="consulta-title" data-reveal style={d(80)} className="display-lg mt-6 text-balance">
-            Como funciona a <em className="text-clay">primeira</em> consulta
+          <h2 id="consulta-title" data-reveal style={d(80)} className="home-title mt-8 text-balance">
+            Como funciona a <em>primeira consulta</em>
           </h2>
-          <p data-reveal style={d(160)} className="lead mt-6 max-w-xl">
+          <p data-reveal style={d(160)} className="mt-6 max-w-md text-lg font-light leading-relaxed text-cinza">
             Um encontro pensado para compreender o contexto antes de qualquer conduta.
           </p>
         </div>
-        <div data-reveal="mask" className="lg:col-span-5">
+        <div data-reveal="mask" className="lg:col-span-6">
           <ImageSlot
             id="home-consultorio"
-            tone="blush"
+            tone="sand"
             aspect="16/10"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            suggestion="Mesa do consultório na Relive: caderno aberto, caneta e exames impressos; duas cadeiras frente a frente; luz natural suave da janela, lente 35 mm, sem pessoas."
+            frameClassName="rounded-2xl shadow-[0_30px_60px_-35px_rgb(34_33_30/0.45)]"
+            sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
+            suggestion="Mesa do consultório na Relive: caderno aberto, caneta e exames impressos; duas cadeiras frente a frente; luz natural suave da janela, lente 35 mm, sem pessoas; tons neutros quentes."
             alt="Mesa do consultório da Relive Med Clinic preparada para uma consulta, com caderno, exames e duas cadeiras frente a frente"
           />
         </div>
       </div>
 
-      <ol data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {consultationSteps.map((s, i) => (
-          <li key={s.title} style={idx(i)} className={`${stepCards[i]} lift flex min-h-[18rem] flex-col p-7`}>
-            <span
-              aria-hidden="true"
-              className={`grid h-14 w-14 place-items-center rounded-full font-display text-xl ${i === 3 ? "bg-clay text-cream" : "bg-forest text-cream"}`}
-            >
-              {pad2(i)}
+          <li key={s.title} style={idx(i)} className="home-card flex flex-col p-6 md:p-7">
+            <span className="flex items-center justify-between gap-3">
+              <span className="text-[0.68rem] font-medium uppercase tracking-[0.26em] text-[#5e574e]">Etapa</span>
+              <span aria-hidden="true" className="home-pill">
+                {pad2(i)}
+              </span>
             </span>
-            <h3 className="mt-auto pt-10 text-2xl">{s.title}</h3>
-            <p className={`mt-3 text-sm leading-relaxed ${i === 3 ? "text-cream/75" : "text-muted-foreground"}`}>
-              {s.text}
-            </p>
+            <h3 className="mt-10 text-2xl font-bold text-carvao">{s.title}</h3>
+            <p className="mt-3 text-[0.95rem] font-light leading-relaxed text-cinza">{s.text}</p>
           </li>
         ))}
       </ol>
-      <p className="mt-8 text-sm text-muted-foreground">
+      <p className="mt-8 text-sm font-light text-cinza">
         A duração, os exames solicitados e o plano variam conforme cada caso.{" "}
-        <Link href="/agendar" className="font-medium text-forest underline decoration-clay underline-offset-4 hover:decoration-2">
+        <Link href="/agendar" className="font-normal text-carvao underline decoration-taupe underline-offset-4 hover:decoration-2">
           Veja como agendar
         </Link>
         .
@@ -374,49 +269,54 @@ export function ConsultationSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Áreas de interesse — trilho horizontal de cards altos                       */
+/* Áreas de interesse — catálogo com filtros em pílula ("30 dias, muitos cuidados") */
 /* -------------------------------------------------------------------------- */
 type AreaCard = Pick<Area, "slug" | "title" | "short">;
 
-const featuredAreas: Record<string, { tone: "sage" | "clay" | "blush"; suggestion: string; alt: string }> = {
+const featuredAreas: Record<string, { tone: "cream" | "sand" | "graphite"; suggestion: string; alt: string }> = {
   "emagrecimento-e-saude-metabolica": {
-    tone: "sage",
+    tone: "cream",
     suggestion:
-      "Prato equilibrado e colorido sobre mesa de linho clara, vista de cima, luz natural difusa; sem balança nem fita métrica.",
-    alt: "Refeição equilibrada e colorida sobre mesa de linho clara, em luz natural",
+      "Prato equilibrado sobre mesa de linho cru, vista de cima, luz natural difusa, paleta neutra (creme, bege, verde discreto do alimento); sem balança nem fita métrica.",
+    alt: "Refeição equilibrada sobre mesa de linho clara, em luz natural",
   },
   "menopausa-e-saude-da-mulher": {
-    tone: "clay",
+    tone: "graphite",
     suggestion:
-      "Mulher de 50 e poucos anos caminhando ao ar livre ao entardecer, plano médio, luz quente lateral, expressão serena.",
+      "Mulher de 50 e poucos anos caminhando ao ar livre ao entardecer, plano médio, luz quente lateral, expressão serena; tratamento de cor dessaturado e quente.",
     alt: "Mulher na faixa dos 50 anos caminhando ao ar livre ao entardecer, com expressão serena",
   },
   "composicao-corporal": {
-    tone: "blush",
+    tone: "sand",
     suggestion:
-      "Detalhe de mãos femininas segurando halteres leves em estúdio claro, luz suave, foco no movimento — sem exposição do corpo.",
+      "Detalhe de mãos femininas segurando halteres leves em estúdio claro de paredes bege, luz suave, foco no gesto — sem exposição do corpo.",
     alt: "Mãos femininas segurando halteres leves durante um exercício de força, em ambiente claro",
   },
 };
 
-const railTones = [
-  { card: "bg-paper", panel: "bg-sage-soft text-moss" },
-  { card: "bg-sage-soft", panel: "bg-moss text-sage" },
-  { card: "bg-blush", panel: "bg-paper text-clay" },
-  { card: "bg-paper", panel: "bg-clay-soft text-moss" },
-  { card: "bg-moss text-cream", panel: "bg-forest text-clay-soft" },
-];
+const neutralMotif = {
+  ["--m1" as string]: "var(--taupe-claro)",
+  ["--m2" as string]: "var(--creme-2)",
+  ["--m3" as string]: "var(--carvao-2)",
+} as CSSProperties;
 
 export function AreasSection({ areas }: { areas: AreaCard[] }) {
+  const items = areas.map((a) => ({ ...a, group: areaTheme(a.slug).group }));
+  const groups = [...new Set(items.map((a) => a.group))].map((g) => ({
+    id: g,
+    title: GROUP_TITLE[g],
+    count: items.filter((a) => a.group === g).length,
+  }));
+
   return (
-    <section aria-labelledby="areas-title" className="mt-24 md:mt-32">
-      <div className="container-editorial flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p data-reveal="fade" className="tag tag-dot">
+    <section aria-labelledby="areas-title" className="container-editorial pt-24 md:pt-32">
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="max-w-3xl">
+          <p data-reveal="fade" className="eyebrow">
             Áreas de interesse e acompanhamento
           </p>
-          <h2 id="areas-title" data-reveal style={d(80)} className="display-lg mt-6 text-balance">
-            Minhas principais áreas de interesse <em className="text-clay">clínico</em>.
+          <h2 id="areas-title" data-reveal style={d(80)} className="home-title mt-8 text-balance">
+            Minhas principais áreas de interesse <em>clínico</em>.
           </h2>
         </div>
         <ButtonLink href="/areas-de-atuacao" variant="outline">
@@ -424,47 +324,49 @@ export function AreasSection({ areas }: { areas: AreaCard[] }) {
         </ButtonLink>
       </div>
 
-      <div className="container-editorial mt-12">
-        <ul data-stagger className="rail home-rail">
-          {areas.map((a, i) => {
+      <AreasFilter total={items.length} groups={groups}>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((a, i) => {
             const f = featuredAreas[a.slug];
-            const tone = railTones[i % railTones.length];
-            const dark = tone.card.includes("text-cream");
             return (
-              <li key={a.slug} style={idx(Math.min(i, 5))}>
-                <Link
-                  href={`/areas/${a.slug}`}
-                  className={`group lift flex h-full flex-col rounded-[1.75rem] p-3 ${tone.card}`}
-                >
-                  <div className="img-zoom overflow-hidden rounded-[1.4rem]">
+              <li key={a.slug} data-group={a.group} className="min-w-0">
+                <Link href={`/areas/${a.slug}`} className="home-card group flex h-full flex-col overflow-hidden">
+                  <div className="img-zoom overflow-hidden">
                     {f ? (
                       <ImageSlot
                         id={`home-area-${a.slug}`}
                         tone={f.tone}
-                        aspect="4/5"
-                        frameClassName="rounded-[1.4rem]"
-                        sizes="(min-width: 768px) 32vw, 78vw"
+                        aspect="4/3"
+                        frameClassName="rounded-none"
+                        sizes="(min-width: 1320px) 420px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                         suggestion={f.suggestion}
                         alt={f.alt}
                       />
                     ) : (
-                      <div aria-hidden="true" className={`relative aspect-[4/5] ${tone.panel}`}>
+                      <div aria-hidden="true" className="relative aspect-[4/3] bg-linho" style={neutralMotif}>
                         <div data-slot-art className="absolute inset-0">
-                          <AreaMotif motif={areaTheme(a.slug).motif} className="absolute inset-0 h-full w-full opacity-80" />
+                          <AreaMotif motif={areaTheme(a.slug).motif} className="absolute inset-0 h-full w-full opacity-70" />
                         </div>
-                        <span className="absolute left-5 top-5 font-display text-6xl tracking-[-0.05em] opacity-90">
+                        <span className="absolute bottom-4 left-5 font-display text-5xl font-semibold text-carvao/80">
                           {pad2(i)}
                         </span>
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-3 px-3 pb-3 pt-6">
-                    <h3 className="text-2xl leading-tight">{a.title}</h3>
-                    <p className={`line-clamp-3 text-sm leading-relaxed ${dark ? "text-cream/70" : "text-muted-foreground"}`}>
-                      {a.short}
-                    </p>
-                    <span aria-hidden="true" className={`arrow-dot mt-auto self-end ${dark ? "bg-cream! text-forest!" : ""}`}>
-                      <ArrowUpRight size={16} />
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#5e574e]">
+                        {GROUP_TITLE[a.group]}
+                      </span>
+                      <span aria-hidden="true" className="home-pill">
+                        {pad2(i)}
+                      </span>
+                    </span>
+                    <h3 className="mt-5 text-[1.6rem] font-bold leading-tight text-carvao">{a.title}</h3>
+                    <p className="mb-7 mt-3 line-clamp-3 text-[0.95rem] font-light leading-relaxed text-cinza">{a.short}</p>
+                    <span className="home-wide-btn mt-auto">
+                      Conhecer a área
+                      <ArrowRight size={14} aria-hidden="true" />
                     </span>
                   </div>
                 </Link>
@@ -472,42 +374,50 @@ export function AreasSection({ areas }: { areas: AreaCard[] }) {
             );
           })}
         </ul>
-      </div>
+      </AreasFilter>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Sobre — foto grande + fatos em números                                      */
+/* Sobre — foto grande arredondada + texto + caixas de fatos                   */
 /* -------------------------------------------------------------------------- */
 export function AboutSection({ areaCount, articleCount }: { areaCount: number; articleCount: number }) {
+  const facts = [
+    { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", dur: 1800, filled: false },
+    { to: areaCount, label: "Áreas de interesse clínico", text: "Áreas de interesse clínico", dur: 1600, filled: true },
+    { to: articleCount, label: "Artigos publicados", text: "Artigos de educação em saúde", dur: 1600, filled: false },
+  ];
   return (
-    <section aria-labelledby="sobre-title" className="container-editorial mt-24 md:mt-32">
-      <div className="bento">
-        <div data-reveal="mask" className="relative min-h-[28rem] overflow-hidden rounded-[2rem] bg-moss md:col-span-3 md:row-span-2">
-          <Image
-            src="/images/marcela-office.jpg"
-            alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
-            width={1080}
-            height={1920}
-            sizes="(min-width: 1320px) 640px, (min-width: 768px) 50vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
-          />
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest/60 to-transparent" />
-          <span className="glass absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-forest">
-            <BadgeCheck size={14} aria-hidden="true" className="text-moss" />
+    <section aria-labelledby="sobre-title" className="container-editorial pt-24 md:pt-32">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <figure className="lg:col-span-5">
+          <div
+            data-reveal="mask"
+            className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-linho shadow-[0_40px_80px_-45px_rgb(34_33_30/0.55)]"
+          >
+            <Image
+              src="/images/marcela-office.jpg"
+              alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
+              width={1080}
+              height={1920}
+              sizes="(min-width: 1320px) 520px, (min-width: 1024px) 40vw, 100vw"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+            />
+          </div>
+          <figcaption className="mt-4 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#5e574e]">
             Médica · CRM-SP 121036
-          </span>
-        </div>
+          </figcaption>
+        </figure>
 
-        <div className="card-soft p-8 md:col-span-3 md:p-11">
-          <p data-reveal="fade" className="tag tag-dot">
+        <div className="lg:col-span-7">
+          <p data-reveal="fade" className="eyebrow">
             Conheça a Dra. Marcela
           </p>
-          <h2 id="sobre-title" data-reveal style={d(80)} className="display-md mt-6 text-balance md:text-[2.6rem]">
-            Uma médica com uma pergunta que orientou toda a sua <em className="text-clay">trajetória</em>.
+          <h2 id="sobre-title" data-reveal style={d(80)} className="home-title mt-8 text-balance">
+            Uma médica com uma pergunta que orientou toda a sua <em>trajetória</em>.
           </h2>
-          <div className="mt-7 space-y-4 text-base leading-relaxed text-muted-foreground">
+          <div className="mt-8 max-w-2xl space-y-4 text-[1.05rem] font-light leading-relaxed text-cinza">
             <p data-reveal style={d(150)}>
               A Dra. Marcela Verbena é médica, formada em 2005 pela Universidade Metropolitana de Santos — UNIMES,
               fundadora e diretora médica da Relive Med Clinic.
@@ -521,69 +431,55 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
               recuperação, saúde hormonal, sono, músculos, inflamação, comportamento e estilo de vida.
             </p>
           </div>
-          <div className="mt-8">
+
+          <dl data-stagger className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {facts.map((f, i) => (
+              <div
+                key={f.label}
+                style={idx(i)}
+                className={`rounded-xl px-5 py-5 ${f.filled ? "bg-linho" : "border border-border bg-papel"}`}
+              >
+                <dt className="sr-only">{f.label}</dt>
+                <dd className="font-display text-4xl font-semibold text-carvao">
+                  <CountUp to={f.to} duration={f.dur} />
+                </dd>
+                <dd className="mt-2 text-sm font-light leading-snug text-cinza">{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-10">
             <ButtonLink href="/sobre">Conheça minha história</ButtonLink>
           </div>
         </div>
-
-        <dl data-stagger className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:col-span-3 md:gap-5">
-          {[
-            { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", card: "card-sage", dur: 1800 },
-            { to: areaCount, label: "Áreas de interesse clínico", text: "Áreas de interesse clínico", card: "card-clay", dur: 1600 },
-            { to: articleCount, label: "Artigos publicados", text: "Artigos de educação em saúde", card: "card-moss", dur: 1600 },
-          ].map((f, i) => (
-            <div key={f.label} style={idx(i)} className={`${f.card} flex min-h-[11rem] flex-col justify-between p-6`}>
-              <dt className="sr-only">{f.label}</dt>
-              <dd className="font-display text-5xl tracking-[-0.05em]">
-                <CountUp to={f.to} duration={f.dur} />
-              </dd>
-              <dd className={`mt-4 text-sm leading-snug ${f.card === "card-sage" ? "text-forest/75" : "text-cream/80"}`}>
-                {f.text}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Meu pensamento — painel escuro com frases em letreiro                       */
+/* Meu pensamento — lista numerada fina, frases em Playfair itálico            */
 /* -------------------------------------------------------------------------- */
 export function ThoughtsSection() {
-  const rows = [thoughts.slice(0, 4), thoughts.slice(4)];
-  const sep = <span aria-hidden="true" className="mx-6 inline-block h-3 w-3 rounded-full bg-clay md:mx-10 md:h-4 md:w-4" />;
   return (
-    <section aria-labelledby="pensamento-title" className="home-thoughts panel-bleed section-dark relative isolate mt-24 md:mt-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <span className="orb orb-sage -bottom-[30%] right-[10%] h-[30rem] w-[30rem] opacity-30" />
-      </div>
-      <div className="container-editorial pb-10 pt-20 md:pt-28">
-        <p data-reveal="fade" className="tag tag-dark tag-dot">
+    <section aria-labelledby="pensamento-title" className="container-editorial pt-24 md:pt-32">
+      <div className="border-t border-border pt-16 md:pt-20">
+        <p data-reveal="fade" className="eyebrow">
           Meu pensamento
         </p>
-        <h2 id="pensamento-title" data-reveal style={d(80)} className="display-lg mt-6 max-w-3xl text-balance">
-          Ideias que orientam a forma como eu escuto, avalio e <em className="text-clay-soft">acompanho</em>.
+        <h2 id="pensamento-title" data-reveal style={d(80)} className="home-title mt-8 max-w-4xl text-balance">
+          Ideias que orientam a forma como eu escuto, avalio e <em>acompanho</em>.
         </h2>
-      </div>
-      <div className="space-y-4 pb-20 md:space-y-6 md:pb-28">
-        {rows.map((row, r) => (
-          <Marquee
-            key={r}
-            duration={r ? 60 : 52}
-            className={r ? "home-thoughts__row home-thoughts__row--reverse" : "home-thoughts__row"}
-            separator={sep}
-            items={row.map((t, i) => (
-              <span
-                key={t}
-                className={`font-display text-4xl tracking-[-0.045em] md:text-7xl ${(i + r) % 2 ? "text-sage" : "text-cream"}`}
-              >
-                {t}
+        <ol data-stagger className="mt-12 grid gap-x-16 md:grid-cols-2">
+          {thoughts.map((t, i) => (
+            <li key={t} style={idx(i)} className="flex items-baseline gap-5 border-b border-border py-5">
+              <span aria-hidden="true" className="w-7 shrink-0 text-sm font-medium tabular-nums text-cinza">
+                {i + 1}.
               </span>
-            ))}
-          />
-        ))}
+              <span className="font-accent text-[1.45rem] italic leading-snug text-carvao md:text-[1.7rem]">{t}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Area } from "@/lib/content";
 import { AreaPanel } from "./AreaMotif";
-import { areaTheme, GROUP_TITLE, TONE_INK } from "./theme";
+import { areaTheme, GROUP_TITLE } from "./theme";
 
 /**
- * Tile do atlas /areas-de-atuacao (v2): o tile inteiro no tom da área com a composição abstrata,
- * pílulas (eixo + nº de artigos), título e resumo. Em tiles pequenos (`size="sm"`) o resumo
- * aparece no hover/foco em dispositivos com mouse — continua no HTML do servidor.
+ * Card do catálogo /areas-de-atuacao (v3 — modelo: cards do catálogo Relive): visual no topo
+ * (superfície neutra + desenho de linha + número em Playfair itálico), rótulo do eixo em caixa alta +
+ * tag em pílula contornada com a contagem de artigos, título Playfair bold, resumo Jost light e
+ * botão carvão largo em caixa alta. `size` é aceito por compatibilidade (grade uniforme).
  */
 export function AreaIndexCard({
   area,
   number,
   articleCount = 0,
   headingLevel = "h2",
-  size = "sm",
 }: {
   area: Pick<Area, "slug" | "title" | "short">;
   /** Posição na ordem original (1-based). */
@@ -25,50 +25,32 @@ export function AreaIndexCard({
 }) {
   const Heading = headingLevel;
   const theme = areaTheme(area.slug);
-  const ink = TONE_INK[theme.tone];
-  const pill = ink.dark ? "tag tag-dark" : "tag glass text-forest";
-  const lg = size === "lg";
 
   return (
-    <Link href={`/areas/${area.slug}`} className="area-tile group lift block h-full rounded-[1.75rem]">
-      <AreaPanel
-        theme={theme}
-        aspect={null}
-        className={`flex h-full flex-col ${lg ? "min-h-[24rem] md:min-h-[26rem]" : "min-h-[19rem] md:min-h-[22rem]"}`}
-        // Motivo some em direção à base, onde fica o texto (legibilidade).
-        motifClassName="opacity-80 [mask-image:linear-gradient(to_bottom,#000_30%,transparent_72%)]"
-      >
-        <div className="flex h-full flex-col p-6 md:p-7">
-          <div className="flex flex-wrap items-center gap-2">
-            {number != null && (
-              <span aria-hidden="true" className={`${pill} tabular-nums`}>
-                {String(number).padStart(2, "0")}
-              </span>
-            )}
-            <span className={pill}>{GROUP_TITLE[theme.group]}</span>
-          </div>
-          <div className="mt-auto pt-12">
-            <Heading className={`text-balance ${lg ? "display-md md:text-[2.6rem]" : "text-[1.6rem] leading-[1.08] md:text-[1.85rem]"}`}>
-              {area.title}
-            </Heading>
-            <div className={lg ? "" : "area-tile__reveal"}>
-              <div className="min-h-0 overflow-hidden">
-                <p className={`pt-3 leading-relaxed text-pretty ${ink.muted} ${lg ? "max-w-xl text-lg" : ""}`}>{area.short}</p>
-              </div>
-            </div>
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <span className={`text-sm font-medium ${ink.muted}`}>
-                {articleCount > 0
-                  ? `${articleCount} ${articleCount === 1 ? "artigo" : "artigos"} no tema`
-                  : "Área de acompanhamento"}
-              </span>
-              <span aria-hidden="true" className="arrow-dot shrink-0">
-                <ArrowUpRight size={18} />
-              </span>
-            </div>
-          </div>
-        </div>
+    <Link href={`/areas/${area.slug}`} className="rcard group lift flex h-full flex-col overflow-hidden text-carvao">
+      <AreaPanel theme={theme} aspect="16/10" frameClassName="rounded-none" className="img-zoom shrink-0">
+        {number != null && (
+          <span aria-hidden="true" className="absolute bottom-3 left-4 font-display text-4xl italic leading-none opacity-80">
+            {String(number).padStart(2, "0")}
+          </span>
+        )}
       </AreaPanel>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <p className="caps-label min-w-0 truncate pt-1">{GROUP_TITLE[theme.group]}</p>
+          <span className="pill-outline shrink-0">
+            {articleCount > 0 ? `${articleCount} ${articleCount === 1 ? "artigo" : "artigos"}` : "Acompanhamento"}
+          </span>
+        </div>
+        <Heading className="mt-4 text-[1.45rem] font-bold leading-[1.15] text-balance md:text-[1.6rem]">{area.title}</Heading>
+        <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-cinza text-pretty">{area.short}</p>
+        <div className="mt-auto pt-6">
+          <span className="rcard__btn">
+            Conhecer a área
+            <ArrowRight size={14} aria-hidden="true" />
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }

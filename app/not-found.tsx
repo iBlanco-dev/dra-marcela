@@ -15,8 +15,8 @@ import { site } from "@/lib/site";
  * `app/(site)/layout.tsx`), este arquivo replica a casca do site por conta própria.
  * Next injeta `<meta name="robots" content="noindex">` e status 404; declaramos também aqui.
  *
- * v2: painel verde-floresta com um "4 ◯ 4" gigante — o zero é um anel que gira e não fecha
- * (o desvio), e um ponto terracota que encontra o caminho de volta.
+ * v3 (família Relive): hero carvão com vinheta + grão, "404" gigante em Playfair (romano + itálico)
+ * como marca d'água, título centralizado e, abaixo, os caminhos principais em cards creme de contorno fino.
  */
 
 export const metadata: Metadata = {
@@ -27,32 +27,13 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { to: "/artigos", label: "Artigos", hint: "Biblioteca da Responsividade Biológica™", tone: "card-moss", span: "md:col-span-3 lg:col-span-2" },
-  { to: "/areas-de-atuacao", label: "Áreas de atuação", hint: "Metabolismo, menopausa, sono, longevidade", tone: "card-sage", span: "md:col-span-3 lg:col-span-2" },
-  { to: "/responsividade-biologica", label: "Responsividade Biológica™", hint: "O conceito autoral", tone: "card-soft", span: "md:col-span-6 lg:col-span-2" },
-  { to: "/sobre", label: "Sobre Marcela", hint: "Trajetória e visão clínica", tone: "card-blush", span: "md:col-span-2" },
-  { to: "/relive-med-clinic", label: "Relive Med Clinic", hint: "Onde a Dra. Marcela atende", tone: "card-soft", span: "md:col-span-2" },
-  { to: "/agendar", label: "Agendar consulta", hint: "Atendimento presencial em Campinas", tone: "card-clay", span: "md:col-span-2" },
+  { to: "/artigos", label: "Artigos", hint: "Biblioteca da Responsividade Biológica™" },
+  { to: "/areas-de-atuacao", label: "Áreas de atuação", hint: "Metabolismo, menopausa, sono, longevidade" },
+  { to: "/responsividade-biologica", label: "Responsividade Biológica™", hint: "O conceito autoral" },
+  { to: "/sobre", label: "Sobre Marcela", hint: "Trajetória e visão clínica" },
+  { to: "/relive-med-clinic", label: "Relive Med Clinic", hint: "Onde a Dra. Marcela atende" },
+  { to: "/agendar", label: "Agendar consulta", hint: "Atendimento presencial em Campinas" },
 ] as const;
-
-const darkTones = new Set<string>(["card-moss"]);
-
-/** "4 ◯ 4": o zero é um anel aberto que gira devagar; decorativo. */
-function LostRing() {
-  return (
-    <div aria-hidden="true" className="nf-digits select-none font-display text-cream">
-      <span>4</span>
-      <span className="nf-zero relative inline-block">
-        <span className="ring nf-ring absolute inset-0" style={{ ["--p" as string]: 78, ["--w" as string]: "clamp(10px, 1.6vw, 22px)" }} />
-        <span className="ring nf-ring-inner absolute inset-[22%]" style={{ ["--p" as string]: 35, ["--w" as string]: "2px" }} />
-        <span className="glass-dark absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[0.7rem] font-medium tracking-normal md:text-xs">
-          Desvio
-        </span>
-      </span>
-      <span>4</span>
-    </div>
-  );
-}
 
 export default function NotFound() {
   return (
@@ -62,73 +43,77 @@ export default function NotFound() {
       </a>
       <Header />
       <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
-        <section className="mt-4">
-          <div className="panel-bleed section-dark relative isolate">
-            <div aria-hidden="true" className="orb orb-clay -right-32 -top-32 h-[34rem] w-[34rem] opacity-45" />
-            <div aria-hidden="true" className="orb orb-sage -bottom-48 -left-40 h-[30rem] w-[30rem] opacity-25" />
+        <section
+          data-hero="dark"
+          className="dark-vignette grain grain-dark relative isolate overflow-hidden bg-carvao text-creme"
+        >
+          {/* "404" gigante como marca d'água (decorativo). */}
+          <div aria-hidden="true" className="nf-digits pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none">
+            40<em>4</em>
+          </div>
 
-            <div className="container-editorial relative z-[2] grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:items-center lg:py-28">
-              <div className="lg:col-span-6">
-                <p className="tag tag-dark tag-dot intro-fade">Erro 404</p>
-                <h1 className="display-xl mt-7 max-w-[14ch] text-balance text-cream">
-                  <span className="intro-line">
-                    <span style={{ ["--d" as string]: "60ms" }}>Esta página não foi encontrada.</span>
-                  </span>
-                </h1>
-                <p className="lead mt-7 max-w-xl text-pretty text-cream/70 intro-fade" style={{ ["--d" as string]: "180ms" }}>
-                  O endereço acessado não existe, foi removido ou mudou de lugar. Abaixo estão os caminhos principais do site
-                  — ou você pode buscar diretamente na biblioteca de artigos.
-                </p>
-                <div className="mt-10 flex flex-wrap gap-3 intro-fade" style={{ ["--d" as string]: "280ms" }}>
-                  <ButtonLink href="/artigos" variant="clay">
-                    Buscar nos artigos
-                  </ButtonLink>
-                  <ButtonLink href="/" variant="ghost-light" arrow={false}>
-                    Voltar ao início
-                  </ButtonLink>
-                </div>
-              </div>
-              <div className="intro-fade lg:col-span-6" style={{ ["--d" as string]: "200ms" }}>
-                <LostRing />
-                <p className="mt-6 max-w-md font-accent text-2xl italic leading-snug text-cream/80 md:text-3xl lg:ml-auto lg:text-right">
-                  Todo percurso admite desvios. Daqui, há bons caminhos de volta.
-                </p>
-              </div>
+          <div className="container-editorial relative z-[2] flex min-h-[min(74svh,46rem)] flex-col items-center justify-center py-20 text-center md:py-28">
+            <p className="eyebrow eyebrow--both intro-fade text-taupe-claro">Erro 404</p>
+            <h1 className="display-xl mt-8 max-w-[16ch] text-balance text-creme">
+              <span className="intro-line">
+                <span style={{ ["--d" as string]: "60ms" }}>Esta página não foi encontrada.</span>
+              </span>
+            </h1>
+            <p
+              className="lead mx-auto mt-8 max-w-xl text-pretty text-creme/75 intro-fade"
+              style={{ ["--d" as string]: "180ms" }}
+            >
+              O endereço acessado não existe, foi removido ou mudou de lugar. Abaixo estão os caminhos principais do site
+              — ou você pode buscar diretamente na biblioteca de artigos.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3 intro-fade" style={{ ["--d" as string]: "280ms" }}>
+              <ButtonLink href="/artigos" variant="light">
+                Buscar nos artigos
+              </ButtonLink>
+              <ButtonLink href="/" variant="ghost-light" arrow={false}>
+                Voltar ao início
+              </ButtonLink>
             </div>
+            <p
+              className="mt-12 max-w-md font-accent text-xl italic leading-snug text-taupe-claro intro-fade md:text-2xl"
+              style={{ ["--d" as string]: "360ms" }}
+            >
+              Todo percurso admite desvios. Daqui, há bons caminhos de volta.
+            </p>
           </div>
         </section>
 
-        <section aria-label="Caminhos principais do site" className="container-editorial mt-6 pb-8">
-          <ol data-stagger className="bento">
-            {links.map((l, i) => {
-              const onDark = darkTones.has(l.tone);
-              return (
-                <li key={l.to} style={{ ["--i" as string]: i }} className={l.span}>
-                  <Link
-                    href={l.to}
-                    className={`${l.tone} lift group flex h-full min-h-[11rem] flex-col justify-between gap-8 p-7 md:p-8`}
-                  >
-                    <span className="flex items-start justify-between gap-4">
-                      <span
-                        aria-hidden="true"
-                        className={`tag ${onDark ? "tag-dark" : ""} tabular-nums`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span aria-hidden="true" className={`arrow-dot ${onDark ? "!bg-cream !text-forest group-hover:!bg-clay group-hover:!text-cream" : ""}`}>
-                        <ArrowRight size={18} />
-                      </span>
+        <section aria-label="Caminhos principais do site" className="container-editorial mt-16 pb-8 md:mt-24">
+          <ol data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {links.map((l, i) => (
+              <li key={l.to} style={{ ["--i" as string]: i }}>
+                <Link
+                  href={l.to}
+                  className="lift group flex h-full min-h-[11rem] flex-col justify-between gap-8 rounded-2xl border border-[#d9cfc2] bg-papel p-7 md:p-8"
+                >
+                  <span className="flex items-center justify-between gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="text-[0.66rem] font-medium uppercase tracking-[0.26em] text-[#5e574e] tabular-nums"
+                    >
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span>
-                      <span className={`block font-display text-[1.75rem] font-medium leading-[1.05] tracking-[-0.04em] ${onDark ? "text-cream" : "text-forest"}`}>
-                        {l.label}
-                      </span>
-                      <span className={`mt-2 block text-sm ${onDark ? "text-cream/75" : "text-muted-foreground"}`}>{l.hint}</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-carvao/25 text-carvao transition-colors duration-500 group-hover:border-carvao group-hover:bg-carvao group-hover:text-creme"
+                    >
+                      <ArrowRight size={16} strokeWidth={1.5} />
                     </span>
-                  </Link>
-                </li>
-              );
-            })}
+                  </span>
+                  <span>
+                    <span className="block font-display text-[1.7rem] font-semibold leading-[1.1] tracking-[-0.01em] text-carvao">
+                      {l.label}
+                    </span>
+                    <span className="mt-2 block text-sm text-muted-foreground">{l.hint}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ol>
         </section>
       </main>

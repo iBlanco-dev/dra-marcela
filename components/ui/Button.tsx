@@ -5,8 +5,16 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 type Variant = "primary" | "outline" | "light" | "ghost-light" | "clay";
 
 /**
- * Botão-pílula com preenchimento que sobe no hover (CSS em app/motion.css).
- * `external` abre em nova aba e troca a seta por ↗.
+ * Botão-pílula v3 (família Relive): caixa alta espaçada, preenchimento que sobe no hover.
+ * Variantes:
+ * - primary: carvão preenchido (fundos claros)
+ * - light: creme preenchido (fundos escuros)
+ * - outline: contorno fino carvão (fundos claros; vira creme dentro de blocos escuros)
+ * - ghost-light: contorno fino creme (fundos escuros)
+ * - clay (legado v2): adapta ao fundo — carvão em fundo claro, creme dentro de blocos escuros
+ *   (`.section-dark`, `.section-moss`, `.bg-carvao`, `[data-tone="dark"]`, `[data-hero="dark"]`).
+ * `external` abre em nova aba e troca a seta por ↗. `size="sm"` = pílula compacta.
+ * CSS: app/motion.css (base) + bloco "Agente Shell v3" em app/v2.css.
  */
 export function ButtonLink({
   href,
@@ -14,6 +22,7 @@ export function ButtonLink({
   variant = "primary",
   arrow = true,
   external = false,
+  size = "md",
   className = "",
   ...rest
 }: {
@@ -22,14 +31,15 @@ export function ButtonLink({
   variant?: Variant;
   arrow?: boolean;
   external?: boolean;
+  size?: "md" | "sm";
   className?: string;
 } & Omit<ComponentProps<"a">, "href" | "children" | "className">) {
-  const cls = `btn btn-${variant} ${className}`.trim();
+  const cls = `btn btn-${variant} ${size === "sm" ? "btn-sm" : ""} ${className}`.replace(/\s+/g, " ").trim();
   const icon = arrow ? (
     external ? (
-      <ArrowUpRight size={14} aria-hidden="true" />
+      <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
     ) : (
-      <ArrowRight size={14} aria-hidden="true" />
+      <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
     )
   ) : null;
 

@@ -47,14 +47,13 @@ export function LegalPage({
   return (
     <>
       <Breadcrumb items={crumbs} />
-      <PageHero eyebrow={eyebrow} title={title} lead={lead}>
-        <p className="tag bg-paper text-forest">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
+      <PageHero variant="light" eyebrow={eyebrow} title={title} lead={lead}>
+        <p className="inline-flex items-center gap-3 rounded-full border border-[#cbbfb0] px-4 py-2 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-[#5e574e]">
           Última atualização: {updatedAt}
         </p>
       </PageHero>
       <section className="container-editorial">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-8 border-t border-[#d9cfc2] pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-14">
           {toc.length > 0 && (
             <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
               <div className="sticky top-28">
@@ -65,30 +64,27 @@ export function LegalPage({
 
           <div className={`min-w-0 ${toc.length > 0 ? "lg:col-span-8 xl:col-span-9" : "lg:col-span-12"}`}>
             {toc.length > 0 && (
-              <details className="legal-details card-sage group overflow-hidden lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-sm font-medium text-forest">
+              <details className="legal-details group overflow-hidden rounded-2xl border border-[#d9cfc2] bg-papel lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-carvao">
                   <span>Neste documento · {toc.length} seções</span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-open:rotate-45"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-carvao/30 text-base text-carvao transition-transform duration-300 group-open:rotate-45"
                   >
                     +
                   </span>
                 </summary>
-                <ol className="grid gap-1 px-3 pb-4 text-sm">
+                <ol className="grid gap-0.5 border-t border-[#d9cfc2] px-3 py-3 text-sm">
                   {toc.map((it) => (
                     <li key={it.id}>
                       <a
                         href={`#${it.id}`}
-                        className="flex items-start gap-3 rounded-2xl px-3 py-2.5 text-forest/80 transition-colors hover:bg-paper hover:text-forest"
+                        className="flex items-start gap-3 rounded-xl px-3 py-2.5 text-carvao/80 transition-colors hover:bg-linho hover:text-carvao"
                       >
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-paper text-[0.7rem] tabular-nums text-moss"
-                        >
-                          {it.num || "•"}
+                        <span aria-hidden="true" className="w-6 shrink-0 pt-0.5 text-[0.7rem] font-medium tabular-nums text-[#5e574e]">
+                          {it.num ? it.num.padStart(2, "0") : "—"}
                         </span>
-                        <span className="pt-0.5">{it.label}</span>
+                        <span>{it.label}</span>
                       </a>
                     </li>
                   ))}
@@ -100,9 +96,9 @@ export function LegalPage({
               {children}
             </div>
 
-            <div className="card-blush mt-6 flex gap-4 p-7 text-sm leading-relaxed text-forest/80 md:p-9">
-              <span aria-hidden="true" className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-clay" />
-              <p>
+            <div className="mt-6 rounded-2xl border border-[#cbbfb0] p-7 text-sm leading-relaxed text-[#5e574e] md:p-9">
+              <p className="font-accent text-lg italic text-carvao">Nota.</p>
+              <p className="mt-2">
                 Documento em versão inicial, sujeito a revisão editorial e jurídica. Em caso de dúvida sobre qualquer ponto
                 deste texto, entre em contato pelos canais indicados na página de agendamento.
               </p>
@@ -114,13 +110,13 @@ export function LegalPage({
   );
 }
 
-/** Seção numerada de um documento institucional, em card (número em bolinha; o h2 mantém "1. Título"). */
+/** Seção numerada de um documento institucional, em card (número em Playfair; o h2 mantém "1. Título"). */
 export function LegalSection({ title, children }: { title: ReactNode; children: ReactNode }) {
   const parsed = parseTitle(title);
   if (!parsed) {
     return (
-      <div className="card-soft p-7 md:p-10">
-        <h2 className="display-md text-forest">{title}</h2>
+      <div className="legal-card p-7 md:p-10">
+        <h2 className="display-md text-carvao">{title}</h2>
         <div className="mt-5 space-y-4">{children}</div>
       </div>
     );
@@ -130,23 +126,23 @@ export function LegalSection({ title, children }: { title: ReactNode; children: 
       id={parsed.id}
       aria-labelledby={`${parsed.id}-h`}
       data-reveal="fade"
-      className="legal-section card-soft scroll-mt-28 p-7 md:p-10"
+      className="legal-section legal-card scroll-mt-28 p-7 md:p-10"
     >
-      <div className="flex items-start gap-4 md:gap-5">
+      <div className="flex items-baseline gap-4 md:gap-6">
         {parsed.num && (
           <span
             aria-hidden="true"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-soft font-display text-base font-medium tabular-nums text-moss md:h-12 md:w-12 md:text-lg"
+            className="w-10 shrink-0 font-display text-[1.6rem] font-normal italic leading-none tabular-nums text-taupe md:w-12 md:text-[2rem]"
           >
             {parsed.num.padStart(2, "0")}
           </span>
         )}
-        <h2 id={`${parsed.id}-h`} className="display-md pt-1 text-forest md:pt-1.5">
+        <h2 id={`${parsed.id}-h`} className="display-md text-carvao">
           {parsed.num && <span className="sr-only">{parsed.num}. </span>}
           {parsed.label}
         </h2>
       </div>
-      <div className="mt-5 space-y-4 md:mt-6 md:pl-[4.25rem]">{children}</div>
+      <div className="mt-5 space-y-4 md:mt-6 md:pl-[4.5rem]">{children}</div>
     </section>
   );
 }
