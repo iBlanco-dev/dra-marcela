@@ -1,21 +1,17 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 /**
- * Hero das páginas internas (v3 — família Relive, ref. docs/redesign/ref/relive-black-1-hero.jpg).
+ * Hero das páginas internas (v2 — "clínica de longevidade").
  * CONTRATO (usado por várias páginas — não remover props):
- * - eyebrow (rótulo "—— TEXTO" em caixa alta espaçada), title (vira o <h1>), lead
- * - aside: conteúdo à direita (foto, ImageSlot, dados) → 2 colunas
- * - variant: "default" e "dark" = hero carvão com vinheta + grão (padrão do site)
- *            "light" = creme com vinheta suave (documentos institucionais)
+ * - eyebrow (vira uma `.tag`), title (vira o <h1>), lead
+ * - aside: conteúdo à direita (foto, ImageSlot, dados) → 2 colunas; fica dentro de um card grande arredondado
+ * - variant: "default" (creme com orbes) | "dark" (painel verde-floresta quase sangrando na tela)
  * - children: conteúdo extra abaixo do lead (botões, chips…)
  * Opcionais:
- * - index: pequeno número antes do eyebrow (ex.: "01")
- * - curve: mantido por compatibilidade (os anéis decorativos da v2 saíram; não tem efeito)
- * - asideCard: envolve o `aside` numa moldura fina arredondada (padrão: true; false se já tem moldura)
+ * - index: vira um pequeno número dentro da tag do eyebrow (ex.: "01")
+ * - curve: composição decorativa de anéis à direita quando não há `aside` (padrão: true)
+ * - asideCard: envolve o `aside` no card arredondado (padrão: true; use false se o aside já tem moldura própria)
  * - size: "auto" (padrão; títulos longos ficam um degrau menores) | "xl" | "lg"
- * - image: { src, alt } → foto de fundo dessaturada e escurecida (next/image `fill`, preload — é o LCP)
- * - align: "left" | "center" (padrão: "center" quando há `image` e não há `aside`; senão "left")
  *
  * O <h1> entra com `intro-line` (só transform) — seguro para LCP. Sem `data-reveal` aqui.
  */
@@ -27,129 +23,123 @@ export function PageHero({
   variant = "default",
   children,
   index,
+  curve = true,
   asideCard = true,
   size = "auto",
-  image,
-  align,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
-  variant?: "default" | "dark" | "light";
+  variant?: "default" | "dark";
   children?: ReactNode;
   index?: string;
   curve?: boolean;
   asideCard?: boolean;
   size?: "auto" | "xl" | "lg";
-  image?: { src: string; alt: string };
-  align?: "left" | "center";
 }) {
-  const dark = variant !== "light";
-  const center = (align ?? (image && !aside ? "center" : "left")) === "center" && !aside;
+  const dark = variant === "dark";
   const longTitle = typeof title === "string" && title.length > 64;
   const displayClass = size === "lg" || (size === "auto" && longTitle) ? "display-lg" : "display-xl";
+  const showRings = curve && !aside;
 
-  const inner = (
-    <div
-      className={`container-editorial relative z-[2] ${
-        dark
-          ? image
-            ? "flex min-h-[min(78svh,52rem)] flex-col justify-center py-20 md:py-28"
-            : "pt-12 pb-20 md:pt-16 md:pb-28"
-          : "pt-10 pb-14 md:pt-14 md:pb-20"
-      }`}
-    >
-      <div className={aside ? "grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16" : ""}>
-        <div className={aside ? "lg:col-span-7" : center ? "mx-auto max-w-4xl text-center" : "max-w-5xl"}>
-          {(eyebrow || index) && (
-            <p
-              className={`eyebrow intro-fade mb-8 ${center ? "eyebrow--both justify-center" : ""} ${
-                dark ? "text-taupe-claro" : "text-[#5e574e]"
-              }`}
-            >
-              {index && (
-                <span aria-hidden="true" className="tabular-nums">
-                  {index}
-                </span>
+  const content = (
+    <>
+      {dark ? (
+        <>
+          <div aria-hidden="true" className="orb orb-clay -right-32 -top-24 h-[30rem] w-[30rem] opacity-40" />
+          <div aria-hidden="true" className="orb orb-sage -bottom-40 -left-32 h-[26rem] w-[26rem] opacity-25" />
+        </>
+      ) : (
+        <>
+          <div aria-hidden="true" className="orb orb-blush right-[-8rem] top-[-5rem] h-[30rem] w-[30rem] opacity-70" />
+          <div aria-hidden="true" className="orb orb-sage left-[-12rem] top-[10rem] h-[26rem] w-[26rem] opacity-40" />
+        </>
+      )}
+
+      {showRings && (
+        <div
+          aria-hidden="true"
+          className="page-hero__rings intro-fade pointer-events-none absolute right-[-5rem] top-1/2 z-0 hidden -translate-y-1/2 lg:block"
+          style={{ ["--d" as string]: "250ms" }}
+        >
+          <span className="ring page-hero__ring-a absolute inset-0" style={{ ["--p" as string]: 68, ["--w" as string]: "2px" }} />
+          <span className="ring page-hero__ring-b absolute inset-[3.25rem]" style={{ ["--p" as string]: 42, ["--w" as string]: "10px" }} />
+          <span
+            className={`absolute inset-[7.5rem] rounded-full ${dark ? "bg-cream/[0.06]" : "bg-sage-soft/70"}`}
+          />
+          <span className="page-hero__dot absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-clay" />
+        </div>
+      )}
+
+      <div
+        className={`container-editorial relative z-[2] ${
+          dark ? "pt-16 pb-16 md:pt-24 md:pb-24" : "pt-10 pb-14 md:pt-16 md:pb-24"
+        }`}
+      >
+        <div className={aside ? "grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14" : ""}>
+          <div className={aside ? "lg:col-span-7" : showRings ? "max-w-5xl lg:max-w-[64%]" : "max-w-5xl"}>
+            {(eyebrow || index) && (
+              <p className={`tag ${dark ? "tag-dark" : ""} ${index ? "" : "tag-dot"} intro-fade mb-7`}>
+                {index && (
+                  <span
+                    aria-hidden="true"
+                    className={`-ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.68rem] tabular-nums ${
+                      dark ? "bg-clay text-cream" : "bg-moss text-cream"
+                    }`}
+                  >
+                    {index}
+                  </span>
+                )}
+                {eyebrow && <span>{eyebrow}</span>}
+              </p>
+            )}
+            <h1 className={`${displayClass} text-balance ${dark ? "text-cream" : "text-forest"}`}>
+              <span className="intro-line">
+                <span style={{ ["--d" as string]: "60ms" }}>{title}</span>
+              </span>
+            </h1>
+            {lead && (
+              <p
+                className={`lead mt-7 max-w-2xl text-pretty intro-fade ${dark ? "text-cream/70" : ""}`}
+                style={{ ["--d" as string]: "180ms" }}
+              >
+                {lead}
+              </p>
+            )}
+            {children && (
+              <div className="mt-9 intro-fade" style={{ ["--d" as string]: "280ms" }}>
+                {children}
+              </div>
+            )}
+          </div>
+          {aside && (
+            <div className="lg:col-span-5">
+              {asideCard ? (
+                <div
+                  className={`page-hero__aside relative rounded-[2.25rem] p-2.5 md:p-3 ${
+                    dark ? "bg-cream/[0.06] ring-1 ring-cream/10" : "bg-sage-soft/80"
+                  }`}
+                >
+                  {aside}
+                </div>
+              ) : (
+                aside
               )}
-              {index && eyebrow && (
-                <span aria-hidden="true" className="-mx-1">
-                  ·
-                </span>
-              )}
-              {eyebrow && <span>{eyebrow}</span>}
-            </p>
-          )}
-          <h1 className={`${displayClass} text-balance ${dark ? "text-creme" : "text-carvao"}`}>
-            <span className="intro-line">
-              <span style={{ ["--d" as string]: "60ms" }}>{title}</span>
-            </span>
-          </h1>
-          {lead && (
-            <p
-              className={`lead mt-8 max-w-2xl text-pretty intro-fade ${center ? "mx-auto" : ""} ${
-                dark ? "text-creme/75" : ""
-              }`}
-              style={{ ["--d" as string]: "180ms" }}
-            >
-              {lead}
-            </p>
-          )}
-          {children && (
-            <div
-              className={`mt-10 intro-fade ${center ? "flex flex-wrap justify-center gap-3" : ""}`}
-              style={{ ["--d" as string]: "280ms" }}
-            >
-              {children}
             </div>
           )}
         </div>
-        {aside && (
-          <div className="lg:col-span-5">
-            {asideCard ? (
-              <div
-                className={`page-hero__aside relative rounded-[1.25rem] border p-2 md:p-2.5 ${
-                  dark ? "border-creme/15 bg-creme/[0.03]" : "border-[#d9cfc2] bg-papel/60"
-                }`}
-              >
-                {aside}
-              </div>
-            ) : (
-              aside
-            )}
-          </div>
-        )}
       </div>
-    </div>
+    </>
   );
 
   if (dark) {
     return (
-      <section
-        data-hero="dark"
-        className="page-hero page-hero--dark dark-vignette grain grain-dark relative isolate overflow-hidden bg-carvao text-creme"
-      >
-        {image && (
-          <div className="page-hero__media absolute inset-0 -z-10">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="100vw"
-              preload
-              fetchPriority="high"
-              className="object-cover grayscale-[0.85] brightness-[0.55] contrast-[0.95]"
-            />
-            <div className="page-hero__shade absolute inset-0" />
-          </div>
-        )}
-        {inner}
+      <section className="page-hero page-hero--dark mt-4">
+        <div className="panel-bleed section-dark relative isolate">{content}</div>
       </section>
     );
   }
 
-  return (
-    <section className="page-hero page-hero--light light-vignette relative isolate overflow-hidden">{inner}</section>
-  );
+  return <section className="page-hero relative isolate overflow-hidden">{content}</section>;
 }

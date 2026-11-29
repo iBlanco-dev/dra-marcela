@@ -1,15 +1,17 @@
-import { ArrowRight } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 import { Breadcrumb, simpleCrumbs } from "@/components/layout/Breadcrumb";
 import { PageHero } from "@/components/layout/PageHero";
 import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 import { ClinicAddress } from "@/components/institutional/ClinicAddress";
-import { ClinicCard } from "@/components/institutional/ClinicCard";
+import { ContactList } from "@/components/institutional/ContactList";
 import { Faq, type FaqItem } from "@/components/institutional/Faq";
-import { InstHeading } from "@/components/institutional/InstHeading";
-import { OutlineCta } from "@/components/institutional/OutlineCta";
-import { InnerBox, ReliveCard } from "@/components/institutional/ReliveCard";
+import { GlassChip } from "@/components/institutional/GlassChip";
+import { MapPanel } from "@/components/institutional/MapPanel";
+import { tone, type InstTone } from "@/components/institutional/tones";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { ButtonLink } from "@/components/ui/Button";
+import { ImageSlot } from "@/components/ui/ImageSlot";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { clinicNode, faqNode, graph, ids, physicianNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -29,11 +31,11 @@ export const metadata = buildMetadata({
 const WHATSAPP_TEXT = "Olá! Gostaria de receber informações sobre a consulta com a Dra. Marcela Verbena.";
 
 /** Texto novo — docs/redesign/copy-institucional.md. */
-const howTo: { t: string; b: string; tag: string }[] = [
-  { t: "Envie uma mensagem", tag: "WhatsApp", b: "Fale com a equipe da Relive pelo WhatsApp. A mensagem inicial já vem pronta." },
-  { t: "Receba as orientações", tag: "Equipe Relive", b: "A equipe retorna com disponibilidade de agenda e as informações da primeira consulta." },
-  { t: "Confirme data e horário", tag: "Agenda", b: "O atendimento é realizado mediante agendamento prévio." },
-  { t: "Consulta presencial", tag: "Campinas", b: "Na Relive Med Clinic, em Nova Campinas — com tempo para escutar sua história." },
+const howTo: { t: string; b: string; tone: InstTone }[] = [
+  { t: "Envie uma mensagem", b: "Fale com a equipe da Relive pelo WhatsApp. A mensagem inicial já vem pronta.", tone: "forest" },
+  { t: "Receba as orientações", b: "A equipe retorna com disponibilidade de agenda e as informações da primeira consulta.", tone: "sage" },
+  { t: "Confirme data e horário", b: "O atendimento é realizado mediante agendamento prévio.", tone: "blush" },
+  { t: "Consulta presencial", b: "Na Relive Med Clinic, em Nova Campinas — com tempo para escutar sua história.", tone: "paper" },
 ];
 
 const toBring = [
@@ -95,172 +97,204 @@ export default function AgendarPage() {
       />
       <Breadcrumb items={simpleCrumbs("Agendar Consulta", PATH)} />
       <PageHero
-        variant="dark"
-        image={{ src: "/images/marcela-stool.png", alt: "Retrato da Dra. Marcela Verbena" }}
         eyebrow="Agendar consulta"
         title={
           <>
-            Uma avaliação médica pensada <em>para escutar sua história.</em>
+            Uma avaliação médica pensada para <em>escutar sua história</em>.
           </>
         }
         lead="O agendamento é feito diretamente pela equipe da Relive Med Clinic, via WhatsApp."
+        asideCard={false}
+        aside={
+          <div className="relative mx-auto max-w-md">
+            <ImageSlot
+              id="agendar-recepcao-boas-vindas"
+              suggestion="Balcão da recepção da Relive com celular mostrando conversa de WhatsApp desfocada e agenda de papel ao lado; luz natural suave, plano fechado, tons claros."
+              alt="Recepção da Relive Med Clinic, onde a equipe organiza o agendamento das consultas"
+              aspect="4/5"
+              tone="sage"
+              frameClassName="rounded-[2rem] md:rounded-[2.5rem]"
+              showCaption={false}
+            />
+            <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
+              <GlassChip dot>Atendimento presencial</GlassChip>
+              <GlassChip>Mediante agendamento prévio</GlassChip>
+            </div>
+            <div className="glass absolute inset-x-4 bottom-4 rounded-[1.5rem] p-5 text-forest">
+              <p className="text-sm font-medium">{clinic.name}</p>
+              <p className="mt-1 flex items-start gap-2 text-sm text-forest/80">
+                <MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
+                <ClinicAddress />
+              </p>
+            </div>
+          </div>
+        }
       >
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-          <WhatsAppGlyph size={15} />
-          Envie uma mensagem
-          <ArrowRight size={14} aria-hidden="true" />
-        </a>
-        <ButtonLink href={clinic.instagramUrl} variant="ghost-light" external>
-          <InstagramIcon size={14} /> @{clinic.instagram}
-        </ButtonLink>
-        <div className="mt-6 flex w-full flex-wrap justify-center gap-2">
-          <span className="inst-tag inst-tag--dark">WhatsApp {clinic.phone}</span>
-          <span className="inst-tag inst-tag--dark">Atendimento presencial</span>
-          <span className="inst-tag inst-tag--dark">Mediante agendamento prévio</span>
+        <div className="flex flex-col items-start gap-5">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="inst-wa-cta group">
+            <span aria-hidden="true" className="inst-wa-cta__icon">
+              <WhatsAppGlyph size={26} />
+            </span>
+            <span className="flex flex-col text-left">
+              <span className="text-sm font-medium text-cream">Abrir WhatsApp</span>
+              <span className="text-2xl font-medium tracking-tight md:text-3xl">{clinic.phone}</span>
+            </span>
+          </a>
+          <a
+            href={clinic.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tag gap-2 px-4 py-2.5 text-sm transition-colors hover:bg-moss hover:text-cream"
+          >
+            <InstagramIcon size={14} /> @{clinic.instagram}
+          </a>
         </div>
       </PageHero>
 
-      <div className="inst-page pb-24 md:pb-36">
-        {/* Como agendar — cards Relive */}
-        <section aria-labelledby="agendar-como" className="container-editorial pt-20 md:pt-28">
-          <InstHeading
-            id="agendar-como"
-            eyebrow="Como agendar"
-            title={
-              <>
-                Quatro passos, <em>sem complicação.</em>
-              </>
-            }
-          />
-          <ol data-stagger className="mt-14 grid gap-4 border-t border-[#d9cfc2] pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {howTo.map((s, i) => (
-              <li key={s.t} style={{ ["--i" as string]: i }}>
-                <ReliveCard
-                  label={`Passo ${String(i + 1).padStart(2, "0")}`}
-                  tag={s.tag}
-                  title={s.t}
-                  boxes={
-                    i === 0 ? (
-                      <InnerBox label="Mensagem inicial">“{WHATSAPP_TEXT}”</InnerBox>
-                    ) : i === 3 ? (
-                      <InnerBox label={clinic.name} fill>
-                        <ClinicAddress />
-                      </InnerBox>
-                    ) : undefined
-                  }
-                  footer={
-                    i === 0 ? (
-                      <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-                        <WhatsAppGlyph size={15} />
-                        Abrir WhatsApp
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </a>
-                    ) : undefined
-                  }
+      {/* Como agendar — cards numerados */}
+      <section className="container-editorial mt-16 md:mt-24">
+        <SectionHeading
+          eyebrow="Como agendar"
+          title={
+            <>
+              Quatro passos, sem <em className="text-clay">complicação</em>.
+            </>
+          }
+        />
+        <ol data-stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {howTo.map((s, i) => {
+            const t = tone[s.tone];
+            return (
+              <li key={s.t} style={{ ["--i" as string]: i }} className={`${t.card} flex min-h-[17rem] flex-col rounded-[1.75rem] p-7`}>
+                <span
+                  aria-hidden="true"
+                  className={`grid h-14 w-14 place-items-center rounded-full font-display text-2xl ${t.dark ? "bg-clay text-cream" : "bg-forest text-cream"}`}
                 >
-                  <p>{s.b}</p>
-                </ReliveCard>
+                  {i + 1}
+                </span>
+                <h3 className="display-md mt-auto pt-10">{s.t}</h3>
+                <p className={`mt-3 leading-relaxed ${t.muted}`}>{s.b}</p>
               </li>
-            ))}
-          </ol>
-        </section>
+            );
+          })}
+        </ol>
+      </section>
 
-        {/* WhatsApp — caixa contornada fina */}
-        <section aria-label="Fale conosco" className="container-editorial mt-16 md:mt-20">
-          <OutlineCta
-            title="WhatsApp da Relive"
-            action={
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                <WhatsAppGlyph size={15} />
-                Abrir WhatsApp {clinic.phone}
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            }
-          >
-            <p>Envie uma mensagem — nossa equipe retorna com as informações da consulta.</p>
-          </OutlineCta>
-        </section>
-
-        {/* O que levar — lista numerada fina ("Regras gerais.") */}
-        <section aria-labelledby="agendar-levar" className="container-editorial mt-16 md:mt-20">
-          <div className="grid gap-10 border-t border-[#d9cfc2] pt-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p data-reveal="fade" className="eyebrow">
-                Primeira consulta
-              </p>
-              <h2 id="agendar-levar" data-reveal className="inst-italic mt-6 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight text-carvao">
-                O que levar no dia.
-              </h2>
-              <p data-reveal className="inst-body mt-5 max-w-md">
-                Nada disso é obrigatório — é o que ajuda a consulta a aproveitar melhor o tempo. A equipe confirma as orientações no
-                agendamento.
-              </p>
-            </div>
-            <ol data-reveal className="inst-numlist text-[1.02rem] font-light leading-relaxed text-cinza lg:col-span-7" aria-label="Checklist da primeira consulta">
-              {toBring.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Onde estamos — cartão da clínica */}
-        <section aria-labelledby="agendar-onde" className="container-editorial mt-24 md:mt-32">
-          <InstHeading
-            id="agendar-onde"
-            eyebrow="Onde estamos"
-            title={
-              <>
-                Nova Campinas, <em>Campinas.</em>
-              </>
-            }
-          />
-          <div className="mt-14">
-            <ClinicCard agendarHref={wa} agendarExternal whatsappText={WHATSAPP_TEXT}>
-              <p>
-                Após o contato pelo WhatsApp, nossa equipe fornecerá todas as informações sobre disponibilidade de agenda, orientações para
-                a primeira consulta, localização da clínica e documentação necessária. Cada atendimento é individualizado e realizado
-                mediante agendamento prévio.
-              </p>
-            </ClinicCard>
-          </div>
-        </section>
-
-        {/* Perguntas frequentes */}
-        <section aria-labelledby="agendar-faq" className="container-editorial mt-24 md:mt-32">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <InstHeading
-                  id="agendar-faq"
-                  eyebrow="Dúvidas frequentes"
-                  size="md"
-                  title={
-                    <>
-                      Antes <em>de agendar.</em>
-                    </>
-                  }
-                />
-                <p className="inst-body mt-8">
-                  Ficou outra dúvida?{" "}
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inst-underline font-normal text-carvao"
-                  >
-                    Fale com a equipe da Relive
-                  </a>
-                  .
-                </p>
+      {/* WhatsApp + atendimento presencial */}
+      <section className="container-editorial mt-6 md:mt-8">
+        <div className="bento">
+          <div data-reveal className="section-dark relative overflow-hidden rounded-[1.75rem] p-8 md:col-span-4 md:p-12">
+            <span aria-hidden="true" className="orb orb-clay -bottom-24 -right-16 h-80 w-80 opacity-50" />
+            <WhatsAppGlyph size={220} className="pointer-events-none absolute -bottom-12 -right-10 text-cream/[0.07]" />
+            <div className="relative">
+              <span className="tag tag-dark tag-dot">Fale conosco</span>
+              <h2 className="display-lg mt-6">WhatsApp da Relive</h2>
+              <p className="mt-4 max-w-md text-lg text-cream/80">Envie uma mensagem — nossa equipe retorna com as informações da consulta.</p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <ButtonLink href={wa} variant="clay" external>
+                  <WhatsAppGlyph size={16} /> Abrir WhatsApp {clinic.phone}
+                </ButtonLink>
               </div>
             </div>
-            <div className="lg:col-span-8">
-              <Faq items={faq} />
+          </div>
+          <div data-reveal style={{ ["--d" as string]: "120ms" }} className="card-soft flex flex-col p-8 md:col-span-2 md:p-10">
+            <span className="tag self-start">Atendimento presencial</span>
+            <h2 className="display-md mt-6 text-forest">{clinic.name}</h2>
+            <p className="mt-4 flex items-start gap-3 text-forest/80">
+              <MapPin size={18} className="mt-1 shrink-0 text-clay" aria-hidden="true" />
+              <ClinicAddress />
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+              Após o contato pelo WhatsApp, nossa equipe fornecerá todas as informações sobre disponibilidade de agenda, orientações para a
+              primeira consulta, localização da clínica e documentação necessária. Cada atendimento é individualizado e realizado mediante
+              agendamento prévio.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* O que levar — checklist */}
+      <section className="container-editorial mt-24 md:mt-32">
+        <div className="card-sage relative overflow-hidden p-6 md:p-12 lg:p-16">
+          <span aria-hidden="true" className="orb orb-blush -left-24 -top-24 h-80 w-80 opacity-60" />
+          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                eyebrow="Primeira consulta"
+                title={
+                  <>
+                    O que levar no <em>dia</em>.
+                  </>
+                }
+                lead="Nada disso é obrigatório — é o que ajuda a consulta a aproveitar melhor o tempo. A equipe confirma as orientações no agendamento."
+              />
+            </div>
+            <ul data-stagger className="card-soft space-y-2 p-4 md:p-6 lg:col-span-7" aria-label="Checklist da primeira consulta">
+              {toBring.map((item, i) => (
+                <li key={item} style={{ ["--i" as string]: i }} className="flex items-start gap-4 rounded-[1.25rem] bg-mist/70 p-4 text-lg leading-relaxed text-forest">
+                  <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-moss text-cream">
+                    <Check size={16} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Como chegar */}
+      <section className="container-editorial mt-24 md:mt-32">
+        <div className="mb-10 md:mb-12">
+          <SectionHeading
+            eyebrow="Como chegar"
+            title={
+              <>
+                Nova Campinas, <em className="text-clay">Campinas</em>.
+              </>
+            }
+          />
+        </div>
+        <MapPanel>
+          <p className="tag tag-dot">{clinic.name}</p>
+          <div className="mt-6">
+            <ContactList whatsappText={WHATSAPP_TEXT} />
+          </div>
+        </MapPanel>
+      </section>
+
+      {/* Perguntas frequentes */}
+      <section className="container-editorial mt-24 md:mt-32">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <SectionHeading
+                eyebrow="Dúvidas frequentes"
+                title={
+                  <>
+                    Antes de <em className="text-clay">agendar</em>.
+                  </>
+                }
+              />
+              <p className="mt-8 text-forest/80">
+                Ficou outra dúvida?{" "}
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-forest underline decoration-clay decoration-2 underline-offset-4"
+                >
+                  Fale com a equipe da Relive
+                </a>
+                .
+              </p>
             </div>
           </div>
-        </section>
-      </div>
+          <div className="lg:col-span-8">
+            <Faq items={faq} />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

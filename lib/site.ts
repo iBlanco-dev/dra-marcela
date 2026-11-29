@@ -23,7 +23,7 @@ export const site = {
     "Uma medicina para compreender por que o corpo mudou — e construir sua próxima e melhor fase.",
   locale: "pt_BR",
   lang: "pt-BR",
-  themeColor: "#f6f3ec",
+  themeColor: "#f8f6f2",
   googleSiteVerification: "0fQb8xE455fq5jTqPqCnooqJZpCUuTBkCC-jNgiK8VA",
   defaultOgImage: "/og/og-dra-marcela-verbena.png",
 } as const;

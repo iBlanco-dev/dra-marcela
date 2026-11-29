@@ -31,15 +31,3 @@ Textos existentes (navegação, rodapé, aviso médico, documentos jurídicos, 4
 | Documentos institucionais | "Última atualização: <data>" passou para o hero, como selo | Texto igual, só mudou de lugar |
 | Documentos institucionais — sumário | "Neste documento" + contador de seções | |
 | 404 | Botões "Buscar nos artigos" e "Voltar ao início" (já existiam); cards numerados 01–06 | |
-
-## Adições/alterações da v3 (Agente Shell — família Relive)
-
-| Local | Texto novo | Observação |
-|---|---|---|
-| Header — botão principal | "Agendar" (antes "Agendar consulta") | Como o "AGENDAR" do site da Relive; no menu mobile continua "Agendar consulta" |
-| Header / menu — marca | "Marcela *Verbena*" + "Médica · CRM-SP 121036" | Mesmos dados, nova tipografia |
-| Rodapé — bloco da clínica | "Relive *Med Clinic.*" como título do endereço; botões "Ver no mapa ↗" e **"Agendar aqui"** (→ /agendar) | "Agendar aqui" é novo (padrão dos cards de unidade da Relive) |
-| Rodapé — assinatura | Logo da Relive (creme) + "Fundadora da Relive Med Clinic" | Novo; alt do logo: "Logotipo da Relive Med Clinic" |
-| CTA final (todas as páginas) | Sem texto novo — mesmo eyebrow/título/lead/botões, agora numa caixa de contorno fino | |
-| Documentos institucionais | "Nota." antes do aviso de versão inicial | Novo (rótulo curto) |
-| 404 | "404" gigante decorativo (aria-hidden); selo "Desvio" saiu | |

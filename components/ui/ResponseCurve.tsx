@@ -1,5 +1,5 @@
 /**
- * Elemento-assinatura do redesign: a "curva de resposta" — uma linha fina taupe (v3) que
+ * Elemento-assinatura do redesign: a "curva de resposta" — uma linha dourada que
  * desce (estresse), encontra um ponto de virada e sobe de volta ao equilíbrio.
  * Ilustra a Responsividade Biológica™ sem prometer resultado.
  *
@@ -18,8 +18,8 @@ export function ResponseCurve({
   labels?: boolean;
   tone?: "gold" | "light";
 }) {
-  const stroke = tone === "gold" ? "var(--taupe)" : "var(--taupe-claro)";
-  const text = tone === "gold" ? "fill-muted-foreground" : "fill-creme/70";
+  const stroke = tone === "gold" ? "var(--gold)" : "var(--champagne)";
+  const text = tone === "gold" ? "fill-muted-foreground" : "fill-champagne/70";
   return (
     <svg
       viewBox="0 0 1200 260"

@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { Breadcrumb, simpleCrumbs } from "@/components/layout/Breadcrumb";
 import { PageHero } from "@/components/layout/PageHero";
-import { ClinicCard } from "@/components/institutional/ClinicCard";
-import { InstHeading } from "@/components/institutional/InstHeading";
-import { ReliveCard } from "@/components/institutional/ReliveCard";
+import { ContactList } from "@/components/institutional/ContactList";
+import { GlassChip } from "@/components/institutional/GlassChip";
+import { MapPanel } from "@/components/institutional/MapPanel";
+import { tone, type InstTone } from "@/components/institutional/tones";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ImageSlot } from "@/components/ui/ImageSlot";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { clinicNode, graph, ids, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -27,47 +29,63 @@ export const metadata = buildMetadata({
 
 type Pillar = {
   title: string;
-  label: string;
   body: string;
-  slot: { id: string; suggestion: string; alt: string; tone: "cream" | "sand" };
+  textTone: InstTone;
+  /** Ordem/tamanho no bento: imagem e texto (colunas de 6). */
+  imageSpan: string;
+  textSpan: string;
+  imageFirst: boolean;
+  slot: { id: string; suggestion: string; alt: string; aspect: string; tone: "cream" | "sage" | "moss" | "clay" | "blush" };
 };
 
 /** Ambiente · Filosofia · Estrutura — textos do original, cada um com sua foto sugerida. */
 const pillars: Pillar[] = [
   {
     title: "Ambiente",
-    label: "Espaço",
     body: "Um espaço projetado para escuta longa, avaliação criteriosa e continuidade de cuidado — o contrário da consulta apressada.",
+    textTone: "sage",
+    imageSpan: "md:col-span-4",
+    textSpan: "md:col-span-2",
+    imageFirst: true,
     slot: {
       id: "relive-recepcao",
       suggestion:
         "Recepção da Relive com poltronas, plantas e luz natural entrando pela janela; sem pessoas ou com recepcionista ao fundo desfocada; plano aberto horizontal, lente 24–35 mm, tons claros.",
       alt: "Recepção da Relive Med Clinic, em Campinas, com ambiente claro e acolhedor",
+      aspect: "16/10",
       tone: "cream",
     },
   },
   {
     title: "Filosofia",
-    label: "Cuidado",
     body: "Integrar áreas antes tratadas de forma isolada, colocando o paciente — e a sua história — no centro da decisão clínica.",
+    textTone: "moss",
+    imageSpan: "md:col-span-3",
+    textSpan: "md:col-span-3",
+    imageFirst: false,
     slot: {
       id: "relive-consultorio",
       suggestion:
         "Consultório da Dra. Marcela: mesa de madeira, duas cadeiras frente a frente, estante com livros; luz suave da tarde, enquadramento a partir da porta, sem pacientes.",
       alt: "Consultório da Dra. Marcela Verbena na Relive Med Clinic",
-      tone: "sand",
+      aspect: "4/3",
+      tone: "blush",
     },
   },
   {
     title: "Estrutura",
-    label: "Tecnologia",
     body: "A clínica reúne estrutura física e tecnológica que dá suporte a avaliações, acompanhamento e tratamentos individualizados. Detalhes sobre tecnologias e serviços específicos podem ser confirmados diretamente com a equipe da Relive.",
+    textTone: "blush",
+    imageSpan: "md:col-span-4",
+    textSpan: "md:col-span-2",
+    imageFirst: true,
     slot: {
       id: "relive-sala-avaliacao",
       suggestion:
         "Sala de avaliação da Relive, limpa e organizada, com maca e equipamento de avaliação corporal ao fundo, sem marcas visíveis; luz difusa, plano médio, tons neutros.",
       alt: "Sala de avaliação da Relive Med Clinic com estrutura para atendimento individualizado",
-      tone: "cream",
+      aspect: "16/10",
+      tone: "moss",
     },
   },
 ];
@@ -77,21 +95,25 @@ const details = [
     id: "relive-detalhe-luz",
     suggestion: "Detalhe de luz natural atravessando cortina de linho sobre poltrona da recepção; close, tons claros, profundidade de campo rasa.",
     alt: "Detalhe da recepção da Relive Med Clinic com luz natural",
+    tone: "cream" as const,
   },
   {
     id: "relive-detalhe-plantas",
     suggestion: "Vaso com planta e livros sobre aparador de madeira no corredor da clínica; luz lateral suave, enquadramento vertical.",
     alt: "Detalhe decorativo com planta e livros no corredor da Relive Med Clinic",
+    tone: "sage" as const,
   },
   {
     id: "relive-detalhe-logo-parede",
     suggestion: "Logotipo da Relive aplicado na parede da recepção, em plano fechado levemente diagonal; luz quente, fundo neutro.",
     alt: "Logotipo da Relive Med Clinic na parede da recepção",
+    tone: "clay" as const,
   },
   {
     id: "relive-detalhe-cha",
     suggestion: "Xícara de chá e copo d'água servidos na mesinha da sala de espera; close em luz natural da manhã, tons claros.",
     alt: "Mesa da sala de espera da Relive Med Clinic com chá servido",
+    tone: "blush" as const,
   },
 ];
 
@@ -107,151 +129,137 @@ export default function ReliveMedClinicPage() {
       />
       <Breadcrumb items={simpleCrumbs("Relive Med Clinic", PATH)} />
       <PageHero
-        variant="dark"
-        image={{
-          src: "/images/relive-fachada.webp",
-          alt: "Fachada da Relive Med Clinic na Rua Sir Alexander Fleming, Nova Campinas, Campinas",
-        }}
         eyebrow="Onde atendo"
         title={
           <>
-            A Relive é o lugar onde minha visão de medicina <em>ganhou forma.</em>
+            A Relive é o lugar onde minha visão de medicina <em>ganhou forma</em>.
           </>
         }
         lead="A Relive Med Clinic foi fundada pela Dra. Marcela Verbena como um espaço dedicado à avaliação médica, à saúde metabólica, à composição corporal, à vitalidade e à construção de uma vida mais funcional."
+        asideCard={false}
+        aside={
+          <div className="relative mx-auto max-w-md">
+            <div className="card-soft relative grid aspect-square place-items-center overflow-hidden bg-paper p-10">
+              <span aria-hidden="true" className="orb orb-sage -left-16 -top-16 h-64 w-64 opacity-40" />
+              <span aria-hidden="true" className="orb orb-blush -bottom-20 -right-16 h-64 w-64 opacity-50" />
+              <Image
+                src="/images/relive-logo.jpg"
+                alt="Logotipo Relive Med Clinic"
+                width={941}
+                height={961}
+                sizes="240px"
+                preload
+                loading="eager"
+                fetchPriority="high"
+                className="relative h-48 w-auto rounded-[1.25rem] mix-blend-multiply md:h-56"
+              />
+            </div>
+            <GlassChip dark dot className="absolute -bottom-4 left-6">
+              {clinic.address.neighborhood} · {clinic.address.city}/{clinic.address.state}
+            </GlassChip>
+          </div>
+        }
       >
-        <ButtonLink href="/agendar" variant="light">
-          Agendar consulta
-        </ButtonLink>
-        <ButtonLink href={clinic.externalSiteUrl} variant="ghost-light" external>
+        <ButtonLink href={clinic.externalSiteUrl} variant="outline" external>
           Conheça o site da Relive
         </ButtonLink>
       </PageHero>
 
-      <div className="inst-page pb-4">
-        {/* A clínica — cards com foto no topo */}
-        <section aria-labelledby="relive-clinica" className="container-editorial pt-20 md:pt-28">
-          <InstHeading
-            id="relive-clinica"
+      {/* Galeria em bento: fachada + Ambiente · Filosofia · Estrutura */}
+      <section className="container-editorial mt-16 md:mt-24">
+        <div className="mb-10 md:mb-14">
+          <SectionHeading
             eyebrow="A clínica"
             title={
               <>
-                Um espaço pensado <em>para o tempo da escuta.</em>
+                Um espaço pensado para o tempo da <em className="text-clay">escuta</em>.
               </>
             }
           />
-          <ul data-stagger className="mt-14 grid gap-4 border-t border-[#d9cfc2] pt-10 md:grid-cols-3 md:gap-5">
-            {pillars.map((p, i) => (
-              <li key={p.title} style={{ ["--i" as string]: i }}>
-                <ReliveCard
-                  label={p.label}
-                  tag="Relive Med Clinic"
-                  title={p.title}
-                  photo={
-                    <ImageSlot
-                      id={p.slot.id}
-                      suggestion={p.slot.suggestion}
-                      alt={p.slot.alt}
-                      aspect="4/3"
-                      tone={p.slot.tone}
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      frameClassName="rounded-none"
-                    />
-                  }
-                >
-                  <p>{p.body}</p>
-                </ReliveCard>
-              </li>
-            ))}
-          </ul>
+        </div>
+        <div className="bento">
+          <div data-reveal="scale" className="relative md:col-span-6" aria-label="Fachada da clínica" role="group">
+            <ImageSlot
+              id="relive-fachada"
+              suggestion="Fachada da Relive Med Clinic na Rua Sir Alexander Fleming, 686, com o letreiro legível; fim de tarde (golden hour), céu limpo, enquadramento horizontal frontal, lente 24 mm, sem carros na frente."
+              alt="Fachada da Relive Med Clinic na Rua Sir Alexander Fleming, Nova Campinas, Campinas"
+              aspect="21/9"
+              tone="sage"
+              sizes="(min-width: 1320px) 1240px, 100vw"
+              frameClassName="rounded-[1.75rem] md:rounded-[2.5rem]"
+            />
+            <GlassChip className="absolute right-4 top-4 md:right-6 md:top-6">Rua Sir Alexander Fleming, 686</GlassChip>
+          </div>
 
-          {/* Detalhes — linha de fotos pequenas */}
-          <div
-            data-stagger
-            className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5"
-            aria-label="Detalhes da clínica"
-            role="group"
-          >
-            {details.map((d, i) => (
-              <div key={d.id} style={{ ["--i" as string]: i }}>
+          {pillars.map((p) => {
+            const t = tone[p.textTone];
+            const image = (
+              <div key={`${p.title}-img`} data-reveal="scale" className={p.imageSpan}>
                 <ImageSlot
-                  id={d.id}
-                  suggestion={d.suggestion}
-                  alt={d.alt}
-                  aspect="4/5"
-                  tone={i % 2 ? "sand" : "cream"}
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  frameClassName="inst-photo"
+                  id={p.slot.id}
+                  suggestion={p.slot.suggestion}
+                  alt={p.slot.alt}
+                  aspect={p.slot.aspect}
+                  tone={p.slot.tone}
+                  sizes="(min-width: 768px) 66vw, 100vw"
                 />
               </div>
-            ))}
-          </div>
-        </section>
+            );
+            const text = (
+              <article key={`${p.title}-txt`} data-reveal className={`${t.card} flex flex-col rounded-[1.75rem] p-8 md:p-10 ${p.textSpan}`}>
+                <span aria-hidden="true" className={`h-3 w-3 rounded-full ${t.dark ? "bg-clay-soft" : "bg-clay"}`} />
+                <h2 className="display-md mt-auto pt-10">{p.title}</h2>
+                <p className={`mt-4 text-lg leading-relaxed ${t.muted}`}>{p.body}</p>
+              </article>
+            );
+            return p.imageFirst ? [image, text] : [text, image];
+          })}
+        </div>
 
-        {/* Extensão do site da clínica — bloco escuro com o logo creme */}
-        <section aria-labelledby="relive-site" className="inst-dark mt-24 md:mt-32">
-          <Image
-            src="/images/relive-logo-creme.png"
-            alt=""
-            aria-hidden="true"
-            width={480}
-            height={311}
-            sizes="900px"
-            className="inst-watermark -bottom-[12%] -right-[8%] w-[min(70rem,110vw)] max-w-none"
-          />
-          <div className="container-editorial grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="lg:col-span-5">
-              <Image
-                src="/images/relive-logo-creme.png"
-                alt="Logotipo Relive Med Clinic"
-                width={480}
-                height={311}
-                sizes="(min-width: 768px) 240px, 180px"
-                className="h-auto w-44 md:w-60"
+        {/* Detalhes — linha de fotos pequenas */}
+        <div data-stagger className="mt-[clamp(0.75rem,1.4vw,1.25rem)] grid grid-cols-2 gap-[clamp(0.75rem,1.4vw,1.25rem)] md:grid-cols-4" aria-label="Detalhes da clínica" role="group">
+          {details.map((d, i) => (
+            <div key={d.id} style={{ ["--i" as string]: i }}>
+              <ImageSlot
+                id={d.id}
+                suggestion={d.suggestion}
+                alt={d.alt}
+                aspect="4/5"
+                tone={d.tone}
+                sizes="(min-width: 768px) 25vw, 50vw"
+                frameClassName="rounded-[1.5rem]"
               />
-              <p className="inst-label mt-8">reliveclinic.com.br</p>
             </div>
-            <div className="lg:col-span-7">
-              <h2
-                id="relive-site"
-                data-reveal
-                className="font-sans text-[clamp(1.9rem,3.6vw,3.2rem)] font-light leading-[1.15] tracking-[-0.01em] text-creme"
-              >
-                O espaço onde a visão de medicina da Dra. Marcela Verbena ganha forma.
-              </h2>
-              <p data-reveal style={{ ["--d" as string]: "120ms" }} className="inst-italic mt-6 max-w-xl text-[clamp(1.2rem,1.7vw,1.45rem)] leading-snug text-taupe-claro">
-                Tecnologias e protocolos da clínica estão no site da Relive.
-              </p>
-              <div data-reveal style={{ ["--d" as string]: "200ms" }} className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href={clinic.externalSiteUrl} variant="light" external>
-                  Conheça o site da Relive
-                </ButtonLink>
-                <ButtonLink href={clinic.instagramUrl} variant="ghost-light" external>
-                  @{clinic.instagram}
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </section>
 
-        {/* Onde estamos — cartão da clínica no padrão "Duas casas" */}
-        <section aria-labelledby="relive-onde" className="container-editorial mt-24 md:mt-32">
-          <InstHeading
-            id="relive-onde"
-            eyebrow="Onde estamos"
+      {/* Visita — mapa em painel com cartão de vidro */}
+      <section className="container-editorial mt-24 md:mt-32">
+        <div className="mb-10 md:mb-12">
+          <SectionHeading
+            eyebrow="Como chegar"
             title={
               <>
-                Nova Campinas, <em>Campinas.</em>
+                Nova Campinas, <em className="text-clay">Campinas</em>.
               </>
             }
           />
-          <div className="mt-14">
-            <ClinicCard />
+        </div>
+        <MapPanel>
+          <p className="tag tag-dot">{clinic.name}</p>
+          <div className="mt-6">
+            <ContactList />
           </div>
-        </section>
+          <div className="mt-8">
+            <ButtonLink href={clinic.mapEmbedUrl.replace("&output=embed", "")} variant="primary" external>
+              Abrir no Google Maps
+            </ButtonLink>
+          </div>
+        </MapPanel>
+      </section>
 
-        <CtaBand eyebrow="Atendimento presencial" primaryLabel="Agendar consulta" />
-      </div>
+      <CtaBand eyebrow="Atendimento presencial" primaryLabel="Agendar consulta" />
     </>
   );
 }

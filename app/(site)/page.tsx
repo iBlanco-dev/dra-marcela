@@ -8,6 +8,7 @@ import {
   ConsultationSection,
   EvaluationSection,
   NewLookSection,
+  SymptomsSection,
   ThoughtsSection,
 } from "@/components/home/HomeSections";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -44,16 +45,15 @@ export default async function HomePage() {
       />
       <HomeHero />
       <NewLookSection />
-      <div className="home-creme pb-4">
-        <ConceptSection />
-        <EvaluationSection />
-        <ConsultationSection />
-        <AreasSection areas={areas} />
-        <AboutSection areaCount={allAreas.length} articleCount={articles.length} />
-        <BlogSection articles={latest} areas={allAreas} />
-        <ThoughtsSection />
-        <ClinicSection />
-      </div>
+      <SymptomsSection />
+      <ConceptSection />
+      <EvaluationSection />
+      <ConsultationSection />
+      <AreasSection areas={areas} />
+      <AboutSection areaCount={allAreas.length} articleCount={articles.length} />
+      <BlogSection articles={latest} areas={allAreas} />
+      <ThoughtsSection />
+      <ClinicSection />
       <CtaBand />
     </>
   );

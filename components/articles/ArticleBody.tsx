@@ -14,10 +14,10 @@ import { blockText, isH2, isQuickAnswer, sectionAnchors } from "./reading";
  *
  * Também suporta h3, listas, links, strong/em e imagens do Sanity para conteúdo novo.
  *
- * Redesign v3 (Relive): cada h2 ganha um `id` (âncora do sumário — ver reading.ts), a seção
- * "Resposta rápida" vira uma caixa preenchida linho e os h2 (Playfair) recebem um índice em caixa
- * alta via contador CSS (sem texto extra no HTML). Leitura: Jost 400, 18px, 68ch, entrelinha 1.8.
- * CSS no bloco "Agente Conteúdo v3" de app/v2.css.
+ * Redesign v2: cada h2 ganha um `id` (âncora do sumário — ver reading.ts), a seção
+ * "Resposta rápida" vira um card sálvia e os h2 recebem uma pílula numerada via contador
+ * CSS (sem texto extra no HTML). Leitura: Geist 18px, 68ch, entrelinha 1.8.
+ * CSS no bloco "Agente Conteúdo v2" de app/v2.css.
  */
 
 type Block = TypedObject & { style?: string };
@@ -25,26 +25,26 @@ type Block = TypedObject & { style?: string };
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => <h2 className="article-h2">{children}</h2>,
-    h3: ({ children }) => <h3 className="pt-2 text-[1.3rem] leading-tight text-carvao md:text-[1.5rem]">{children}</h3>,
-    h4: ({ children }) => <h4 className="text-lg leading-tight text-carvao md:text-xl">{children}</h4>,
+    h3: ({ children }) => <h3 className="pt-2 text-[1.35rem] leading-tight text-forest md:text-[1.6rem]">{children}</h3>,
+    h4: ({ children }) => <h4 className="text-lg leading-tight text-forest md:text-xl">{children}</h4>,
     normal: ({ children }) => <p className="article-p">{children}</p>,
     blockquote: ({ children }) => (
-      <blockquote className="max-w-[68ch] border-l border-carvao/40 py-2 pl-7 font-accent text-2xl leading-snug text-carvao md:text-[1.75rem]">
+      <blockquote className="card-blush max-w-[68ch] px-7 py-6 font-accent text-2xl leading-snug text-forest md:text-[1.75rem]">
         {children}
       </blockquote>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="article-list list-disc space-y-2 pl-6 marker:text-taupe">{children}</ul>
+      <ul className="article-list list-disc space-y-2 pl-6 marker:text-clay">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="article-list list-decimal space-y-2 pl-6 marker:text-cinza">{children}</ol>
+      <ol className="article-list list-decimal space-y-2 pl-6 marker:text-forest/60">{children}</ol>
     ),
   },
   listItem: ({ children }) => <li>{children}</li>,
   marks: {
-    strong: ({ children }) => <strong className="font-semibold text-carvao">{children}</strong>,
+    strong: ({ children }) => <strong className="font-semibold text-forest">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     link: ({ value, children }) => {
       const href: string = (value as { href?: string } | undefined)?.href ?? "#";
@@ -110,7 +110,7 @@ function SanityImage({ value }: { value: SanityImageValue }) {
         height={img.height}
         alt={value.alt ?? ""}
         sizes="(min-width: 1024px) 66vw, 100vw"
-        className="h-auto w-full rounded-2xl"
+        className="h-auto w-full rounded-[1.5rem]"
       />
       {value.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{value.caption}</figcaption>}
     </figure>
@@ -134,7 +134,7 @@ function withAnchor(id: string, quick: boolean): PortableTextComponents {
       ...(components.block as object),
       h2: ({ children }) =>
         quick ? (
-          <h2 id={id} className="quick-answer__title scroll-mt-32">
+          <h2 id={id} className="quick-answer__title tag scroll-mt-32">
             {children}
           </h2>
         ) : (
@@ -158,7 +158,7 @@ export function ArticleBody({ value }: { value: TypedObject[] }) {
     const head = group[0];
     const anchor = isH2(head) ? anchors[h2Index++] : null;
     const quick = Boolean(anchor && isQuickAnswer(blockText(head)));
-    const cls = quick ? "quick-answer space-y-4" : `article-section space-y-5${anchor ? " is-numbered" : ""}`;
+    const cls = quick ? "quick-answer card-sage space-y-4" : `article-section space-y-5${anchor ? " is-numbered" : ""}`;
     sections.push({ group, anchorId: anchor?.id ?? null, cls, quick });
   }
 

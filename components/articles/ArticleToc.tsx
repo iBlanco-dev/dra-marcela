@@ -39,10 +39,10 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="Neste artigo" className="article-toc rounded-2xl border border-[#cfc4b6] bg-papel/60 p-3">
-      <p className="flex items-center justify-between px-3 pb-3 pt-3">
-        <span className="caps-label">Neste artigo</span>
-        <span className="pill-outline tabular-nums">{items.length}</span>
+    <nav aria-label="Neste artigo" className="article-toc card-soft p-3">
+      <p className="flex items-center justify-between px-3 pb-2 pt-3 text-sm font-medium text-forest">
+        Neste artigo
+        <span className="tag tabular-nums">{items.length}</span>
       </p>
       <ol className="article-toc__list max-h-[52vh] space-y-0.5 overflow-y-auto">
         {items.map((it, i) => {
@@ -52,14 +52,14 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`flex gap-3 rounded-xl px-3 py-2 text-sm leading-snug transition-colors duration-300 ${
-                  isActive ? "bg-linho text-carvao" : "text-cinza hover:bg-linho/60 hover:text-carvao"
+                className={`flex gap-3 rounded-[1rem] px-3 py-2 text-sm leading-snug transition-colors duration-300 ${
+                  isActive ? "bg-sage-soft text-forest" : "text-forest/70 hover:bg-mist hover:text-forest"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-px grid size-5 shrink-0 place-items-center rounded-full border text-[0.62rem] tabular-nums transition-colors duration-300 ${
-                    isActive ? "border-carvao bg-carvao text-creme" : "border-[#cfc4b6] text-cinza"
+                  className={`mt-px grid size-5 shrink-0 place-items-center rounded-full text-[0.62rem] tabular-nums transition-colors duration-300 ${
+                    isActive ? "bg-clay text-cream" : "bg-mist text-forest/60"
                   }`}
                 >
                   {i + 1}

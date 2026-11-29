@@ -1,9 +1,9 @@
+import Image from "next/image";
 import { getAreas, getArticleSummaries } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { graph, itemListNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
-import { AreaCatalog, type CatalogItem } from "@/components/areas/AreaCatalog";
 import { AreaIndexCard } from "@/components/areas/AreaIndexCard";
 import { areaCrumbs } from "@/components/areas/seo";
 import { AREA_GROUPS, areaTheme } from "@/components/areas/theme";
@@ -21,9 +21,27 @@ export const metadata = buildMetadata({
 });
 
 /**
- * Catálogo das áreas (v3 — modelo: catálogo Relive "30 dias, *muitos cuidados.*"): fundo creme com
- * vinheta, título romano + itálico, filtros por eixo em pílula e grade uniforme de cards com visual no topo.
+ * Bento do atlas (6 colunas no md+). Ritmo para as 13 áreas:
+ * lg 4+2 · 2+2+2 · 3+3 · 2+4 · 2+2+2 · 6 — md 6 · 3+3 · 3+3 · 6 · 3+3 ×3 · 6.
+ * Áreas extras (Sanity) seguem um padrão neutro de 3+3.
  */
+const TILE_LAYOUT: { span: string; size: "sm" | "lg" }[] = [
+  { span: "md:col-span-6 lg:col-span-4", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-6 lg:col-span-3", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-3", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-4", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-6 lg:col-span-6", size: "lg" },
+];
+const EXTRA_TILE = { span: "md:col-span-3 lg:col-span-3", size: "sm" as const };
+
 export default async function AreasIndexPage() {
   // Todas as 13 áreas, na ordem original (inclui saude-intestinal-e-inflamacao, oculta só na home).
   const [areas, articles] = await Promise.all([getAreas(), getArticleSummaries()]);
@@ -34,12 +52,6 @@ export default async function AreasIndexPage() {
     ...g,
     count: areas.filter((a) => areaTheme(a.slug).group === g.id).length,
   })).filter((g) => g.count > 0);
-
-  const items: CatalogItem[] = areas.map((a, i) => ({
-    slug: a.slug,
-    group: areaTheme(a.slug).group,
-    card: <AreaIndexCard area={a} number={i + 1} articleCount={counts.get(a.slug) ?? 0} />,
-  }));
 
   return (
     <>
@@ -57,49 +69,70 @@ export default async function AreasIndexPage() {
       />
       <Breadcrumb items={areaCrumbs()} />
 
-      <div className="catalog-vignette">
-        <section className="container-editorial pt-14 md:pt-20">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="eyebrow intro-fade">Áreas de interesse e acompanhamento</p>
-              <h1 className="display-xl mt-7 text-balance text-carvao">
-                <span className="intro-line">
-                  <span style={{ ["--d" as string]: "60ms" }}>Onde meu olhar clínico</span>
-                </span>{" "}
-                <span className="intro-line">
-                  <span style={{ ["--d" as string]: "140ms" }}>
-                    <em>está mais concentrado.</em>
-                  </span>
+      <section className="panel-bleed section-dark relative isolate mt-6">
+        <div aria-hidden="true" className="orb orb-clay -left-32 -top-40 -z-10 size-[30rem] opacity-40" />
+        <div aria-hidden="true" className="orb orb-sage -bottom-40 right-1/3 -z-10 size-[26rem] opacity-30" />
+        <div className="container-editorial grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="tag tag-dark tag-dot intro-fade">Áreas de interesse e acompanhamento</p>
+            <h1 className="display-xl mt-6 text-balance">
+              <span className="intro-line">
+                <span style={{ ["--d" as string]: "60ms" }}>
+                  Onde meu <em className="text-clay-soft">olhar clínico</em> está mais concentrado.
                 </span>
-              </h1>
-              <p
-                className="intro-fade mt-7 max-w-xl text-lg leading-relaxed text-cinza text-pretty"
-                style={{ ["--d" as string]: "200ms" }}
-              >
-                Não são especialidades formais — são territórios de estudo, escuta e prática clínica que orientam a forma
-                como eu acompanho cada paciente.
-              </p>
-            </div>
-            <ol className="intro-fade lg:col-span-5" style={{ ["--d" as string]: "260ms" }}>
-              {groups.map((g, i) => (
-                <li key={g.id} className="flex gap-4 border-b border-border py-4 first:border-t">
-                  <span aria-hidden="true" className="w-5 shrink-0 pt-0.5 text-sm font-medium tabular-nums text-cinza">
-                    {i + 1}.
-                  </span>
-                  <div>
-                    <p className="font-display text-lg font-semibold text-carvao">{g.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-cinza">{g.lead}</p>
-                  </div>
+              </span>
+            </h1>
+            <p
+              className="intro-fade mt-6 max-w-2xl text-lg leading-relaxed text-cream/75 md:text-xl"
+              style={{ ["--d" as string]: "180ms" }}
+            >
+              Não são especialidades formais — são territórios de estudo, escuta e prática clínica que orientam a forma
+              como eu acompanho cada paciente.
+            </p>
+            <ul className="intro-fade mt-8 grid gap-2 sm:grid-cols-3" style={{ ["--d" as string]: "260ms" }}>
+              {groups.map((g) => (
+                <li key={g.id} className="glass-dark rounded-[1.25rem] p-4">
+                  <p className="text-sm font-medium">{g.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-cream/65">{g.lead}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-        </section>
+          <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mr-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-moss">
+              <Image
+                src="/images/marcela-office.jpg"
+                alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
+                width={1080}
+                height={1920}
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                preload
+                fetchPriority="high"
+                className="h-full w-full object-cover object-[50%_30%]"
+              />
+            </div>
+            <p className="glass absolute bottom-4 left-4 flex items-center gap-3 rounded-full py-2 pl-2 pr-5 text-forest">
+              <span className="grid size-11 place-items-center rounded-full bg-forest font-display text-lg text-cream tabular-nums">
+                {areas.length}
+              </span>
+              <span className="text-sm font-medium">territórios clínicos</span>
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <section aria-label="Catálogo das áreas de atuação" className="container-editorial mt-14 md:mt-16">
-          <AreaCatalog items={items} groups={groups.map((g) => ({ id: g.id, title: g.title, count: g.count }))} />
-        </section>
-      </div>
+      <section aria-label="Atlas das áreas de atuação" className="container-editorial mt-6 md:mt-8">
+        <ul className="bento">
+          {areas.map((a, i) => {
+            const layout = TILE_LAYOUT[i] ?? EXTRA_TILE;
+            return (
+              <li key={a.slug} className={layout.span}>
+                <AreaIndexCard area={a} number={i + 1} articleCount={counts.get(a.slug) ?? 0} size={layout.size} />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <CtaBand
         eyebrow="Por onde começar"

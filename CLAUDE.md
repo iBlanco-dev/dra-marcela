@@ -63,7 +63,7 @@ Plano completo, fases e divisão de subagents: **`docs/PLANO.md`** (ler antes de
 Versão mais rica (animações, fotos sugeridas, seções novas) sobre o mesmo conteúdo/SEO. Na `redesign`
 a regra "fidelidade primeiro" é substituída por `docs/REDESIGN-BRIEF.md`; o resumo para aprovação está
 em `docs/redesign/README.md`. Primitivas: `components/ui/*`, `app/motion.css`, `RevealObserver`.
-v3 = identidade Relive (carvão/creme/taupe, Playfair Display + Jost), referência em docs/redesign/ref/. master segue com o visual original. `master` continua sendo o clone 1:1.
+Layout v2 (banner/menu arredondados, bento; Bricolage Grotesque + Geist + Instrument Serif) com **paleta neutra** (marfim/areia/grafite/bronze-taupe) — sem verde/terracota e sem copiar a identidade da Relive (ver nota no topo de docs/REDESIGN-BRIEF.md). `master` continua sendo o clone 1:1.
 
 ## Pontos em aberto (para discutir com a cliente)
 - **50 de 64 artigos estão `pendente`**: o original (e o clone, fielmente) não exibe datas nem
