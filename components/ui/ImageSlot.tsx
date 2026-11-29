@@ -1,34 +1,43 @@
 import Image from "next/image";
 import { Camera } from "lucide-react";
 
-type Tone = "sand" | "champagne" | "graphite" | "olive" | "cocoa";
+type Tone = "cream" | "sage" | "moss" | "clay" | "blush" | "sand" | "champagne" | "graphite" | "olive" | "cocoa";
 
+// v2: paleta "clínica de longevidade". Tons legados apontam para os novos.
+const base = {
+  cream: {
+    bg: "radial-gradient(120% 90% at 20% 10%, oklch(99% 0.006 85) 0%, oklch(94% 0.016 80) 55%, oklch(88% 0.03 60) 100%)",
+    ink: "text-moss/75",
+    line: "border-moss/20",
+  },
+  sage: {
+    bg: "radial-gradient(110% 100% at 80% 0%, oklch(94% 0.025 140) 0%, oklch(82% 0.045 145) 60%, oklch(68% 0.05 150) 100%)",
+    ink: "text-forest/75",
+    line: "border-forest/20",
+  },
+  moss: {
+    bg: "radial-gradient(120% 100% at 30% 0%, oklch(40% 0.05 158) 0%, oklch(29% 0.045 160) 60%, oklch(20% 0.035 162) 100%)",
+    ink: "text-cream/80",
+    line: "border-cream/25",
+  },
+  clay: {
+    bg: "radial-gradient(120% 100% at 70% 10%, oklch(78% 0.1 50) 0%, oklch(64% 0.14 42) 55%, oklch(50% 0.13 38) 100%)",
+    ink: "text-cream/90",
+    line: "border-cream/30",
+  },
+  blush: {
+    bg: "radial-gradient(120% 100% at 20% 0%, oklch(96% 0.02 45) 0%, oklch(89% 0.04 40) 60%, oklch(80% 0.06 38) 100%)",
+    ink: "text-forest/70",
+    line: "border-forest/20",
+  },
+};
 const tones: Record<Tone, { bg: string; ink: string; line: string }> = {
-  sand: {
-    bg: "radial-gradient(120% 90% at 20% 10%, oklch(97% 0.012 85) 0%, oklch(91% 0.02 80) 55%, oklch(85% 0.03 75) 100%)",
-    ink: "text-cocoa/80",
-    line: "border-cocoa/20",
-  },
-  champagne: {
-    bg: "radial-gradient(110% 100% at 80% 0%, oklch(95% 0.03 82) 0%, oklch(86% 0.045 78) 60%, oklch(76% 0.06 72) 100%)",
-    ink: "text-cocoa/85",
-    line: "border-cocoa/25",
-  },
-  graphite: {
-    bg: "radial-gradient(120% 100% at 30% 0%, oklch(36% 0.012 60) 0%, oklch(25% 0.01 55) 60%, oklch(18% 0.01 50) 100%)",
-    ink: "text-champagne/80",
-    line: "border-champagne/25",
-  },
-  olive: {
-    bg: "radial-gradient(120% 100% at 70% 10%, oklch(70% 0.04 110) 0%, oklch(55% 0.035 110) 55%, oklch(42% 0.03 110) 100%)",
-    ink: "text-bone/85",
-    line: "border-bone/25",
-  },
-  cocoa: {
-    bg: "radial-gradient(120% 100% at 20% 0%, oklch(48% 0.04 50) 0%, oklch(36% 0.035 45) 60%, oklch(26% 0.03 40) 100%)",
-    ink: "text-champagne/85",
-    line: "border-champagne/25",
-  },
+  ...base,
+  sand: base.cream,
+  champagne: base.blush,
+  graphite: base.moss,
+  olive: base.sage,
+  cocoa: base.clay,
 };
 
 /**
@@ -48,7 +57,7 @@ export function ImageSlot({
   tone = "sand",
   sizes = "(min-width: 1024px) 50vw, 100vw",
   className = "",
-  frameClassName = "",
+  frameClassName = "rounded-[1.75rem]",
   showCaption = true,
 }: {
   /** Identificador estável (ex.: "home-consultorio"), usado no catálogo de imagens. */

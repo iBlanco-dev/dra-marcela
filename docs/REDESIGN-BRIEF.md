@@ -1,68 +1,58 @@
-# Redesign — briefing comum (branch `redesign`)
+# Redesign v2 — briefing comum (branch `redesign`)
 
-O clone 1:1 está em `master`. Nesta branch fazemos uma versão **mais completa, profissional e viva**.
-Crítica do usuário ao site atual: "sopa de letras", poucos elementos, poucas animações, poucas imagens,
-seções repetidas. Objetivo: surpreender — sem perder o SEO, o desempenho e o compliance médico.
+**Feedback do usuário sobre a v1:** "ainda parece o mesmo site". A cliente **não quer ver o site do
+Lovable de novo**. A v2 tem que parecer um site NOVO, feito do zero, por outro estúdio.
+Mantemos só: URLs, conteúdo (textos e artigos), H1/metadados/JSON-LD (SEO) e compliance médico.
 
-## Direção de arte: "editorial clínico"
-Revista de saúde de luxo encontra consultório sereno. Paleta original mantida (bone, sand, champagne,
-gold, cocoa, graphite, olive — ver `app/globals.css`), Cormorant Garamond nos títulos, **Instrument Sans**
-no corpo. Ritmo alternando fundos claros, faixas champagne e blocos grafite escuros com grão.
+Direção escolhida pelo usuário: **"Clínica de longevidade"** — moderno, premium, caloroso, à la clínicas
+de longevidade / medicina de precisão contemporâneas.
 
-Elementos de assinatura (use-os, com parcimônia e intenção):
-- **Curva de resposta** (`components/ui/ResponseCurve.tsx`): linha dourada que desce (desafio), vira e
-  volta ao equilíbrio. É a metáfora visual da Responsividade Biológica™.
-- **Moldura em arco** (`.frame-arch`) e oval (`.frame-oval`) para fotos; fios dourados finos; numerais
-  grandes vazados (`.numeral-outline`); índices "01 —".
-- **Grão de papel** (`.grain`, `.grain-dark`) em blocos de cor.
-- Composição assimétrica, sobreposições, elementos que "quebram" o grid, muito respiro.
+## Identidade v2
+- **Paleta** (tokens em `app/globals.css`, utilitários Tailwind prontos):
+  `forest` (verde quase preto, fundo escuro) · `moss` (verde-musgo, cor principal) · `cream` (fundo claro)
+  · `paper` (cards) · `clay` (terracota — acento, CTAs) · `clay-soft` · `sage` / `sage-soft` (sálvia)
+  · `blush` (rosado suave) · `mist`. Os nomes antigos (gold, graphite, champagne…) foram remapeados, mas
+  **escreva com os nomes novos**.
+- **Tipografia**: títulos em **Bricolage Grotesque** (grotesca, peso 500, tracking negativo, GRANDE);
+  texto em **Geist**; palavras de acento em `<em>` dentro de títulos viram **Instrument Serif itálico**
+  automaticamente (use 1 palavra-chave por título, em `text-clay` quando fizer sentido).
+  Classes: `.display-2xl` `.display-xl` `.display-lg` `.display-md` `.lead`.
+- **Formas**: cantos grandes (`rounded-[1.75rem]`, `.card-soft`, `.card-sage`, `.card-moss`,
+  `.card-clay`, `.card-blush`), painéis que quase sangram na tela (`.panel-bleed`), pílulas (`.tag`,
+  `.tag-dark`, `.tag-clay`, `.tag-dot`), vidro fosco (`.glass`, `.glass-dark`).
+- **Composição**: bento grids (`.bento` = 6 colunas no md+, use `md:col-span-*`), seções escuras
+  (`.section-dark`/`.section-moss` dentro de `.panel-bleed`), fotos grandes, rolagem horizontal com snap
+  (`.rail`), cards empilhados ao rolar (`.stack-card` + `--i`), orbes de luz desfocados (`.orb .orb-clay|sage|blush`
+  posicionados absolutos), anéis decorativos (`.ring` com `--p`), seta em círculo (`.arrow-dot` em `.group`),
+  elevação no hover (`.lift`). Botões: `<ButtonLink variant="primary|clay|light|outline|ghost-light">`.
+- Ferramentas da v1 que continuam valendo: `data-reveal`/`data-stagger`/`data-draw` (RevealObserver),
+  `intro-line`/`intro-fade`, `ImageSlot` (tons novos: cream, sage, moss, clay, blush), `ResponseCurve`
+  (agora terracota; use com moderação), `Marquee`, `CountUp`, `CtaBand`, `SectionHeading` (pode
+  reestilizar — escopo do agente Shell). CSS em `app/motion.css` e `app/v2.css`.
 
-Evite: cards genéricos todos iguais, ícones de stock em círculo, gradientes roxos, carrossel automático,
-parallax exagerado, qualquer coisa que pareça template.
+## PROIBIDO (é a cara do site antigo)
+- Fios dourados finos, grids separados por linhas de 1px (`gap-px bg-border`), "hairline".
+- Eyebrow em CAIXA ALTA espaçada sobre título serifado em todas as seções.
+- Layout de revista com muito texto corrido em colunas, numerais vazados como único recurso visual.
+- Moldura em arco (`frame-arch`) — era a identidade da v1. Fotos agora: cantos grandes, recortes
+  sangrados, sobreposição com chips de vidro.
+- Fundos bege/champagne chapados seção após seção. Alterne: cream → forest (escuro) → sage → paper.
 
-## Ferramentas prontas (não recriar)
-| O quê | Onde | Como |
-|---|---|---|
-| Revelar ao rolar | qualquer elemento | `data-reveal` (`""`, `fade`, `left`, `right`, `scale`, `blur`, `mask`) + `style={{"--d":"120ms"}}` p/ atraso |
-| Stagger de filhos | container | `data-stagger` + `style={{"--i": i}}` em cada filho |
-| Desenhar SVG ao rolar | `<svg data-draw>` | paths com `className="draw-path"` e `style={{"--len":N}}` |
-| Entrada do hero | texto | `<span className="intro-line"><span style={{"--d":"100ms"}}>…</span></span>`; `.intro-fade` |
-| Botões | `components/ui/Button.tsx` | `<ButtonLink href variant="primary|outline|light|ghost-light" external?>` |
-| Foto sugerida | `components/ui/ImageSlot.tsx` | `<ImageSlot id suggestion alt aspect tone frameClassName>` |
-| Curva | `components/ui/ResponseCurve.tsx` | `<ResponseCurve mode="scroll|load" labels tone>` |
-| Faixa rolante | `components/ui/Marquee.tsx` | `<Marquee items={[…]} />` |
-| Cabeçalho de seção | `components/ui/SectionHeading.tsx` | `index eyebrow title lead dark align` |
-| CTA final único | `components/ui/CtaBand.tsx` | **use no lugar de blocos "agende" repetidos** |
-| Contador | `components/ui/CountUp.tsx` (client) | `<CountUp to={2005} />` |
-| Hover | classes | `.link-grow`, `.img-zoom`, `.parallax-y` (`--py`) |
-CSS de tudo isso: `app/motion.css`. Pode acrescentar classes lá **somente no fim do arquivo, num bloco
-comentado com o nome do seu agente** (outros agentes editam em paralelo).
-
-Fotos reais existentes (`public/images/`): `marcela-portrait.jpg` (1280×1920, vertical, jaqueta branca,
-fundo cinza), `marcela-stool.png` (1086×1448, sentada em banqueta), `marcela-office.jpg` (1080×1920,
-estudando no consultório), `relive-logo.jpg`. Reaproveite com recortes/molduras diferentes; para o resto
-use `ImageSlot` com uma sugestão de foto **concreta e produzível** (o que, onde, luz, enquadramento).
-
-## Regras inegociáveis
-1. **SEO**: manter em cada página o mesmo `<h1>`, `metadata` (buildMetadata), JSON-LD e canonical.
-   Todo texto de conteúdo existente continua no HTML do servidor (pode ser reorganizado, mesclado
-   quando repetido, mas não apagado sem motivo). Hierarquia h1 → h2 → h3 correta. Animações nunca
-   escondem conteúdo sem JS (o sistema `data-reveal` já garante).
-2. **Desempenho**: Server Components por padrão; `"use client"` só para interação real e pequeno.
-   Nada de bibliotecas novas de animação (sem framer-motion/GSAP). Imagem do hero com `preload` +
-   `fetchPriority="high"`; nunca `data-reveal` no elemento LCP (use `intro-line`/`mask`).
-   Sem vídeos de fundo, sem fontes novas.
-3. **Compliance médico (CFM 2.336/2023)**: sem depoimentos de pacientes, sem antes/depois, sem promessa
-   de resultado, sem "especialista" (ela não tem RQE), sem preços, sem sensacionalismo. CRM visível.
-   Números permitidos são fatos institucionais (ex.: formada em 2005, 13 áreas, nº de artigos).
-4. **Texto novo** é permitido para dar corpo às páginas (microcopy, legendas, etapas da consulta,
-   perguntas frequentes institucionais), sempre sóbrio, em pt-BR, coerente com o tom dela. **Registre todo
-   texto novo** em `docs/redesign/copy-<agente>.md` (página → texto) para aprovação da cliente.
-5. **Toda `ImageSlot`** registrada em `docs/redesign/imagens-<agente>.md`: id, página, sugestão
-   detalhada (cena, luz, lente/enquadramento, proporção), alt, prioridade (alta/média/baixa).
-6. Acessibilidade: contraste AA, foco visível, `aria-hidden` em decoração, `prefers-reduced-motion` ok.
-7. Next 16 (ver AGENTS.md e `node_modules/next/dist/docs/`): `cacheComponents` ligado; nada de
-   `dynamic`/`revalidate` exports; `priority` em next/image está depreciado (use `preload`).
-8. Código em inglês, UI em pt-BR. Não rodar `npm install`, `next build` ou `next dev` (o coordenador faz).
-   Valide com `npx tsc --noEmit -p .` e `npx eslint <seus arquivos>`.
-9. Edite **apenas os arquivos do seu escopo**. Precisa de algo fora? Descreva no relatório final.
+## Regras inegociáveis (iguais à v1)
+1. **SEO**: mesmo `<h1>` (texto pode ganhar `<em>` de estilo, mas as palavras são as mesmas), mesmos
+   `metadata`, JSON-LD e canonical. Todo texto de conteúdo continua no HTML do servidor (pode ser
+   reorganizado/mesclado quando repetido). Hierarquia h1→h2→h3 correta.
+2. **Desempenho**: Server Components por padrão, client pequeno. Sem novas libs de animação/UI, sem
+   vídeo, sem fontes novas. LCP: imagem do hero com `preload` + `fetchPriority="high"`, nunca
+   `data-reveal` no LCP. Orbes: poucos, `aria-hidden`, nunca acima do conteúdo.
+3. **CFM 2.336/2023**: sem depoimentos, antes/depois, promessa de resultado, preços, "especialista".
+   Anéis/gráficos são decorativos — **nunca mostrar números clínicos inventados** (ex.: "87% de melhora").
+4. Texto novo permitido (sóbrio, pt-BR) — registre em `docs/redesign/copy-<agente>.md` (pode reaproveitar
+   o que já está lá da v1). Todo `ImageSlot` registrado em `docs/redesign/imagens-<agente>.md`.
+5. Acessibilidade AA (cuidado com texto `clay` pequeno sobre `cream`: use `text-[oklch(48%_0.13_40)]` ou
+   tamanho ≥ 18px), foco visível, `prefers-reduced-motion`.
+6. Next 16: `cacheComponents` ligado; sem `dynamic`/`revalidate`; `priority` depreciado (use `preload`).
+7. Código em inglês, UI pt-BR. Não rodar `npm install`, `next build`, `next dev`. Valide com
+   `npx tsc --noEmit -p .` e `npx eslint <arquivos>`.
+8. Edite apenas seu escopo. CSS extra: só no **fim de `app/v2.css`**, num bloco `/* --- Agente X v2 --- */`.
+   Pode apagar o seu bloco antigo `/* --- Agente X --- */` de `app/motion.css` se não usar mais.

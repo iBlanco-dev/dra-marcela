@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-type Variant = "primary" | "outline" | "light" | "ghost-light";
+type Variant = "primary" | "outline" | "light" | "ghost-light" | "clay";
 
 /**
  * Botão-pílula com preenchimento que sobe no hover (CSS em app/motion.css).
