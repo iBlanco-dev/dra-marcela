@@ -7,7 +7,7 @@ export default function AreaNotFound() {
     <>
       <PageHero title="Área não encontrada" lead="Confira as áreas disponíveis." />
       <div className="container-editorial">
-        <Link href="/areas-de-atuacao" className="text-foreground gold-underline">
+        <Link href="/areas-de-atuacao" className="btn btn-primary">
           Ver todas as áreas
         </Link>
       </div>

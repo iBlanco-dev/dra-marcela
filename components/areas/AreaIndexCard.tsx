@@ -2,68 +2,73 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Area } from "@/lib/content";
 import { AreaPanel } from "./AreaMotif";
-import { areaTheme } from "./theme";
+import { areaTheme, GROUP_TITLE, TONE_INK } from "./theme";
 
 /**
- * Card do atlas /areas-de-atuacao: painel com tom + motivo da área, numeral vazado,
- * título, resumo e nº de artigos. Container query: em colunas largas vira horizontal.
+ * Tile do atlas /areas-de-atuacao (v2): o tile inteiro no tom da área com a composição abstrata,
+ * pílulas (eixo + nº de artigos), título e resumo. Em tiles pequenos (`size="sm"`) o resumo
+ * aparece no hover/foco em dispositivos com mouse — continua no HTML do servidor.
  */
 export function AreaIndexCard({
   area,
   number,
   articleCount = 0,
-  headingLevel = "h3",
+  headingLevel = "h2",
+  size = "sm",
 }: {
   area: Pick<Area, "slug" | "title" | "short">;
-  /** Posição na ordem original (1-based), exibida como "01". */
+  /** Posição na ordem original (1-based). */
   number?: number;
   articleCount?: number;
   headingLevel?: "h2" | "h3";
+  size?: "sm" | "lg";
 }) {
   const Heading = headingLevel;
   const theme = areaTheme(area.slug);
+  const ink = TONE_INK[theme.tone];
+  const pill = ink.dark ? "tag tag-dark" : "tag glass text-forest";
+  const lg = size === "lg";
+
   return (
-    <div className="@container h-full">
-      <Link
-        href={`/areas/${area.slug}`}
-        className="group flex h-full flex-col gap-6 @2xl:grid @2xl:grid-cols-[1fr_1fr] @2xl:items-stretch @2xl:gap-10"
+    <Link href={`/areas/${area.slug}`} className="area-tile group lift block h-full rounded-[1.75rem]">
+      <AreaPanel
+        theme={theme}
+        aspect={null}
+        className={`flex h-full flex-col ${lg ? "min-h-[24rem] md:min-h-[26rem]" : "min-h-[19rem] md:min-h-[22rem]"}`}
+        // Motivo some em direção à base, onde fica o texto (legibilidade).
+        motifClassName="opacity-80 [mask-image:linear-gradient(to_bottom,#000_30%,transparent_72%)]"
       >
-        <AreaPanel theme={theme} aspect="4/3" className="img-zoom @2xl:aspect-auto! @2xl:min-h-[20rem]">
-          <div className="flex h-full flex-col justify-between p-5">
+        <div className="flex h-full flex-col p-6 md:p-7">
+          <div className="flex flex-wrap items-center gap-2">
             {number != null && (
-              <span aria-hidden="true" className="numeral-outline text-7xl leading-none @2xl:text-9xl">
+              <span aria-hidden="true" className={`${pill} tabular-nums`}>
                 {String(number).padStart(2, "0")}
               </span>
             )}
-            <span
-              aria-hidden="true"
-              className="area-card-reveal self-end rounded-full bg-bone px-4 py-2 text-[0.62rem] uppercase tracking-[0.2em] text-graphite"
-            >
-              Explorar a área
-            </span>
+            <span className={pill}>{GROUP_TITLE[theme.group]}</span>
           </div>
-        </AreaPanel>
-        <div className="flex flex-1 flex-col @2xl:justify-center">
-          <Heading className="font-serif text-2xl leading-tight text-foreground text-balance md:text-3xl @2xl:text-4xl">
-            <span className="link-grow">{area.title}</span>
-          </Heading>
-          <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">{area.short}</p>
-          <div className="mt-auto pt-6 @2xl:mt-0 @2xl:pt-8">
-          <p className="flex items-center justify-between gap-4 border-t border-border pt-4 text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            <span>
-              {articleCount > 0
-                ? `${articleCount} ${articleCount === 1 ? "artigo" : "artigos"} no tema`
-                : "Área de acompanhamento"}
-            </span>
-            <ArrowUpRight
-              size={16}
-              aria-hidden="true"
-              className="text-foreground transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </p>
+          <div className="mt-auto pt-12">
+            <Heading className={`text-balance ${lg ? "display-md md:text-[2.6rem]" : "text-[1.6rem] leading-[1.08] md:text-[1.85rem]"}`}>
+              {area.title}
+            </Heading>
+            <div className={lg ? "" : "area-tile__reveal"}>
+              <div className="min-h-0 overflow-hidden">
+                <p className={`pt-3 leading-relaxed text-pretty ${ink.muted} ${lg ? "max-w-xl text-lg" : ""}`}>{area.short}</p>
+              </div>
+            </div>
+            <div className="mt-5 flex items-center justify-between gap-4">
+              <span className={`text-sm font-medium ${ink.muted}`}>
+                {articleCount > 0
+                  ? `${articleCount} ${articleCount === 1 ? "artigo" : "artigos"} no tema`
+                  : "Área de acompanhamento"}
+              </span>
+              <span aria-hidden="true" className="arrow-dot shrink-0">
+                <ArrowUpRight size={18} />
+              </span>
+            </div>
           </div>
         </div>
-      </Link>
-    </div>
+      </AreaPanel>
+    </Link>
   );
 }

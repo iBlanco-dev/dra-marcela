@@ -39,9 +39,12 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="Neste artigo" className="article-toc">
-      <p className="eyebrow">Neste artigo</p>
-      <ol className="mt-5 space-y-1 border-l border-border">
+    <nav aria-label="Neste artigo" className="article-toc card-soft p-3">
+      <p className="flex items-center justify-between px-3 pb-2 pt-3 text-sm font-medium text-forest">
+        Neste artigo
+        <span className="tag tabular-nums">{items.length}</span>
+      </p>
+      <ol className="article-toc__list max-h-[52vh] space-y-0.5 overflow-y-auto">
         {items.map((it, i) => {
           const isActive = active === it.id;
           return (
@@ -49,14 +52,17 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`toc-link -ml-px flex gap-3 border-l py-1.5 pl-4 text-sm leading-snug transition-colors duration-300 ${
-                  isActive
-                    ? "border-gold text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
+                className={`flex gap-3 rounded-[1rem] px-3 py-2 text-sm leading-snug transition-colors duration-300 ${
+                  isActive ? "bg-sage-soft text-forest" : "text-forest/70 hover:bg-mist hover:text-forest"
                 }`}
               >
-                <span aria-hidden="true" className={`tabular-nums text-[0.7rem] pt-0.5 ${isActive ? "text-gold" : "text-muted-foreground/70"}`}>
-                  {String(i + 1).padStart(2, "0")}
+                <span
+                  aria-hidden="true"
+                  className={`mt-px grid size-5 shrink-0 place-items-center rounded-full text-[0.62rem] tabular-nums transition-colors duration-300 ${
+                    isActive ? "bg-clay text-cream" : "bg-mist text-forest/60"
+                  }`}
+                >
+                  {i + 1}
                 </span>
                 <span>{it.text}</span>
               </a>

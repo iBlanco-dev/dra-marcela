@@ -7,7 +7,7 @@ export default function ArticleNotFound() {
     <>
       <PageHero title="Artigo não encontrado" lead="Confira os artigos disponíveis." />
       <div className="container-editorial">
-        <Link href="/artigos" className="text-foreground gold-underline">
+        <Link href="/artigos" className="btn btn-primary">
           Ver todos os artigos
         </Link>
       </div>

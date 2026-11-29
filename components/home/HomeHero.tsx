@@ -1,84 +1,81 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { ResponseCurve } from "@/components/ui/ResponseCurve";
+import { marqueeThemes } from "./data";
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
 /**
- * Hero editorial: H1 tipográfico com entrada linha a linha, retrato em arco (LCP, sem data-reveal),
- * curva de resposta desenhando ao carregar por trás da composição, credenciais e indicação de rolagem.
+ * Hero v2: painel escuro (forest) quase sangrando na tela, H1 gigante em Bricolage,
+ * retrato em card de cantos grandes com chips de vidro flutuando (LCP: preload + fetchPriority,
+ * sem data-reveal), orbes de luz e anel decorativo atrás.
  */
 export function HomeHero() {
   return (
-    <section className="home-hero relative overflow-hidden">
-      {/* Curva-assinatura atravessando o hero (decorativa) */}
-      <ResponseCurve
-        mode="load"
-        className="pointer-events-none absolute inset-x-0 bottom-[14%] w-[160%] max-w-none -translate-x-[18%] opacity-60 md:bottom-[10%] md:w-full md:translate-x-0"
-      />
+    <section aria-labelledby="home-title" className="home-hero panel-bleed section-dark relative isolate mt-2">
+      {/* Atmosfera (decorativa, sempre atrás do conteúdo) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <span className="orb orb-clay -right-[10%] -top-[15%] h-[34rem] w-[34rem]" />
+        <span className="orb orb-sage -bottom-[25%] -left-[12%] h-[30rem] w-[30rem]" style={{ animationDelay: "-6s" }} />
+      </div>
 
-      <div className="container-editorial relative pt-10 pb-16 md:pt-16 md:pb-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="relative z-[2] order-2 min-w-0 lg:order-1 lg:col-span-7">
-            <p className="eyebrow intro-fade flex items-center gap-3" style={d(0)}>
-              <span aria-hidden="true" className="h-px w-10 bg-gold/70" />
+      <div className="container-editorial relative pb-10 pt-24 md:pb-14 md:pt-32 lg:pt-36">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="tag tag-dark tag-dot intro-fade" style={d(0)}>
               Dra. Marcela Verbena — Médica CRM-SP 121036
             </p>
 
-            <h1 className="mt-8 font-serif text-[3.4rem] leading-[0.95] tracking-[-0.02em] text-foreground sm:text-7xl md:text-8xl xl:text-[7.5rem]">
+            <h1 id="home-title" className="display-2xl mt-8 text-balance text-cream">
               <span className="intro-line">
                 <span style={d(80)}>Seu corpo</span>
               </span>{" "}
-              <span className="intro-line pl-[0.6em]">
-                <span style={d(200)}>
-                  <em className="italic text-cocoa">ainda</em>
-                </span>
-              </span>{" "}
               <span className="intro-line">
-                <span style={d(320)}>
-                  responde<span className="text-gold">?</span>
+                <span style={d(200)}>
+                  <em className="text-clay">ainda</em> responde?
                 </span>
               </span>
             </h1>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-[auto_1fr] md:gap-8">
-              <span aria-hidden="true" className="intro-fade hidden h-full w-px bg-gold/50 md:block" style={d(500)} />
-              <div>
-                <p className="intro-fade max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl" style={d(520)}>
-                  Uma abordagem médica para compreender metabolismo, composição corporal, saúde hormonal, energia, sono
-                  e envelhecimento.
-                </p>
-                <p className="intro-fade mt-4 max-w-xl text-base leading-relaxed text-muted-foreground/90" style={d(600)}>
-                  Nem sempre o problema é falta de esforço. Muitas vezes, é preciso compreender o que mudou na forma
-                  como o organismo responde.
-                </p>
-              </div>
+            <div className="mt-10 max-w-xl space-y-4">
+              <p className="intro-fade text-lg leading-relaxed text-cream/85 md:text-xl" style={d(420)}>
+                Uma abordagem médica para compreender metabolismo, composição corporal, saúde hormonal, energia, sono
+                e envelhecimento.
+              </p>
+              <p className="intro-fade text-base leading-relaxed text-cream/65" style={d(500)}>
+                Nem sempre o problema é falta de esforço. Muitas vezes, é preciso compreender o que mudou na forma
+                como o organismo responde.
+              </p>
             </div>
 
-            <div className="intro-fade mt-10 flex flex-wrap gap-4" style={d(700)}>
-              <ButtonLink href="/agendar">Agendar consulta</ButtonLink>
-              <ButtonLink href="/abordagem" variant="outline" arrow={false}>
+            <div className="intro-fade mt-10 flex flex-wrap gap-3" style={d(600)}>
+              <ButtonLink href="/agendar" variant="clay">
+                Agendar consulta
+              </ButtonLink>
+              <ButtonLink href="/abordagem" variant="ghost-light" className="home-hero__ghost" arrow={false}>
                 Conheça minha abordagem
               </ButtonLink>
             </div>
 
-            <ul
-              aria-label="Credenciais"
-              className="intro-fade mt-10 flex flex-wrap gap-2 text-[0.72rem] tracking-[0.08em] text-muted-foreground"
-              style={d(820)}
-            >
-              <li className="hero-chip">CRM-SP 121036</li>
-              <li className="hero-chip">Formada em Medicina em 2005 pela UNIMES</li>
-              <li className="hero-chip">Fundadora da Relive Med Clinic</li>
-            </ul>
+            <p className="intro-fade mt-8 flex items-center gap-2 text-sm text-cream/60" style={d(700)}>
+              <BadgeCheck size={16} aria-hidden="true" className="shrink-0 text-sage" />
+              Formada em Medicina em 2005 pela UNIMES · Fundadora da Relive Med Clinic
+            </p>
           </div>
 
-          {/* Retrato — elemento LCP: preload + fetchPriority, nenhuma animação de opacidade */}
-          <div className="relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:col-span-5 lg:max-w-none">
-            <div aria-hidden="true" className="frame-arch absolute inset-0 translate-x-4 -translate-y-4 border border-gold/60 md:translate-x-6 md:-translate-y-6" />
-            <div className="frame-arch relative aspect-[4/5] bg-sand shadow-[0_40px_80px_-40px_rgba(40,30,20,0.45)] lg:aspect-[3/4]">
+          {/* Retrato — elemento LCP */}
+          <div className="relative mx-auto w-full max-w-[440px] lg:col-span-5 lg:max-w-none">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2"
+            >
+              <span
+                className="ring home-hero__ring absolute inset-0"
+                style={{ ["--p" as string]: 68, ["--w" as string]: "2px" }}
+              />
+            </span>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] bg-moss shadow-[0_50px_100px_-50px_rgba(0,0,0,0.7)]">
               <Image
                 src="/images/marcela-portrait.jpg"
                 alt="Retrato editorial da Dra. Marcela Verbena, médica, de jaqueta branca em fundo neutro"
@@ -86,38 +83,48 @@ export function HomeHero() {
                 height={1920}
                 preload
                 fetchPriority="high"
-                sizes="(min-width: 1240px) 460px, (min-width: 1024px) 38vw, 420px"
+                sizes="(min-width: 1320px) 500px, (min-width: 1024px) 38vw, 440px"
                 className="h-full w-full object-cover object-[50%_18%]"
               />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-forest/70 to-transparent"
+              />
+
+              <span className="glass intro-fade absolute left-4 top-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-forest" style={d(800)}>
+                <BadgeCheck size={14} aria-hidden="true" className="text-moss" />
+                CRM-SP 121036
+              </span>
+              <span className="glass-dark intro-fade absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium" style={d(900)}>
+                <MapPin size={14} aria-hidden="true" className="text-clay-soft" />
+                Relive Med Clinic · Campinas
+              </span>
             </div>
 
-            {/* Selo flutuante do conceito autoral */}
             <Link
               href="/responsividade-biologica"
-              className="intro-fade group absolute -bottom-6 left-0 z-[3] flex max-w-[15rem] items-center gap-4 rounded-sm border border-border bg-bone/95 px-5 py-4 shadow-[0_20px_40px_-24px_rgba(40,30,20,0.4)] backdrop-blur md:-left-10"
-              style={d(1100)}
+              className="glass intro-fade group absolute -right-2 top-[58%] flex items-center gap-3 rounded-2xl py-3 pl-4 pr-3 text-forest shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] md:-right-6"
+              style={d(1000)}
             >
-              <span aria-hidden="true" className="hero-seal font-serif text-3xl italic text-gold">
-                R
+              <span className="text-sm font-medium leading-tight">
+                Responsividade
+                <br />
+                Biológica™
               </span>
-              <span className="text-xs leading-snug text-muted-foreground">
-                <span className="block font-serif text-base text-foreground">Responsividade Biológica™</span>
-                <span className="link-grow">Conceito autoral</span>
-                <ArrowRight size={12} aria-hidden="true" className="ml-1 inline transition-transform group-hover:translate-x-1" />
+              <span aria-hidden="true" className="arrow-dot !h-9 !w-9">
+                <ArrowUpRight size={15} />
               </span>
             </Link>
           </div>
         </div>
 
-        <a
-          href="#novo-olhar"
-          className="intro-fade group mt-16 hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.24em] text-muted-foreground hover:text-foreground lg:inline-flex"
-          style={d(1300)}
-        >
-          <span aria-hidden="true" className="scroll-cue relative block h-10 w-px overflow-hidden bg-border" />
-          Role para descobrir
-          <ArrowDown size={12} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" />
-        </a>
+        <ul aria-label="Temas" className="intro-fade mt-14 flex flex-wrap gap-2 md:mt-20" style={d(1100)}>
+          {marqueeThemes.map((t) => (
+            <li key={t} className="tag tag-dark">
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

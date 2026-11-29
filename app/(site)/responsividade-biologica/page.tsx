@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowUpRight, Info } from "lucide-react";
 import { Breadcrumb, simpleCrumbs } from "@/components/layout/Breadcrumb";
 import { PageHero } from "@/components/layout/PageHero";
-import { PillarGrid, type Pillar } from "@/components/institutional/PillarGrid";
+import { BentoTiles, type Tile } from "@/components/institutional/BentoTiles";
+import { pad2 } from "@/components/institutional/tones";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ResponseCurve } from "@/components/ui/ResponseCurve";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -64,14 +65,38 @@ const phases = [
 ];
 
 /** Dimensões observadas pela lente (texto novo; títulos vêm da biografia em /sobre). */
-const pillars: Pillar[] = [
-  { title: "Metabolismo", body: "Como o corpo usa, armazena e disponibiliza energia.", href: "/areas/emagrecimento-e-saude-metabolica" },
-  { title: "Recuperação", body: "A capacidade de se refazer depois de esforço, estresse ou adoecimento.", href: "/areas/fadiga" },
-  { title: "Sono", body: "O período em que boa parte da reorganização do organismo acontece.", href: "/areas/sono" },
-  { title: "Saúde hormonal", body: "Sinais que mudam com a fase de vida e precisam ser lidos em contexto.", href: "/areas/saude-hormonal" },
-  { title: "Músculos", body: "Massa e função muscular como reserva para envelhecer com autonomia.", href: "/areas/massa-muscular" },
-  { title: "Comportamento", body: "Rotina, alimentação, movimento e a forma de lidar com o estresse." },
-  { title: "Ambiente", body: "O contexto em que a vida acontece: trabalho, vínculos, exposições e ritmo." },
+const pillars: Tile[] = [
+  {
+    title: "Metabolismo",
+    body: "Como o corpo usa, armazena e disponibiliza energia.",
+    href: "/areas/emagrecimento-e-saude-metabolica",
+    tone: "moss",
+    span: "md:col-span-3",
+  },
+  {
+    title: "Recuperação",
+    body: "A capacidade de se refazer depois de esforço, estresse ou adoecimento.",
+    href: "/areas/fadiga",
+    tone: "paper",
+    span: "md:col-span-3",
+  },
+  { title: "Sono", body: "O período em que boa parte da reorganização do organismo acontece.", href: "/areas/sono", tone: "sage", span: "md:col-span-2" },
+  {
+    title: "Saúde hormonal",
+    body: "Sinais que mudam com a fase de vida e precisam ser lidos em contexto.",
+    href: "/areas/saude-hormonal",
+    tone: "blush",
+    span: "md:col-span-2",
+  },
+  {
+    title: "Músculos",
+    body: "Massa e função muscular como reserva para envelhecer com autonomia.",
+    href: "/areas/massa-muscular",
+    tone: "forest",
+    span: "md:col-span-2",
+  },
+  { title: "Comportamento", body: "Rotina, alimentação, movimento e a forma de lidar com o estresse.", tone: "paper", span: "md:col-span-3" },
+  { title: "Ambiente", body: "O contexto em que a vida acontece: trabalho, vínculos, exposições e ritmo.", tone: "clay", span: "md:col-span-3" },
 ];
 
 export default function ResponsividadeBiologicaPage() {
@@ -94,148 +119,140 @@ export default function ResponsividadeBiologicaPage() {
           </>
         }
         lead="A capacidade do organismo de responder aos desafios da vida, adaptar-se a eles, recuperar-se após eles e encontrar o caminho de volta ao equilíbrio."
-      >
-        <ResponseCurve mode="load" tone="light" className="pointer-events-none -mx-6 mt-4 w-[calc(100%+3rem)] max-w-none md:mx-0 md:w-full" />
-      </PageHero>
+      />
 
-      {/* A curva como protagonista */}
-      <section className="container-editorial mt-20 md:mt-28">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading index="01" eyebrow="A curva de resposta" title="Saúde não é ficar parado: é conseguir voltar." />
-          </div>
-          <div className="space-y-6 text-lg leading-relaxed text-muted-foreground lg:col-span-6 lg:col-start-7">
-            <p data-reveal>
+      {/* Introdução — bento texto + o que o corpo precisa saber */}
+      <section aria-labelledby="rb-intro" className="container-editorial mt-16 md:mt-24">
+        <div className="bento">
+          <div data-reveal className="card-soft p-8 md:col-span-4 md:p-12">
+            <span className="tag tag-dot">A curva de resposta</span>
+            <h2 id="rb-intro" className="display-lg mt-6 text-balance text-forest">
+              Saúde não é ficar parado: é conseguir <em className="text-clay">voltar</em>.
+            </h2>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Um corpo saudável não permanece imóvel ou perfeitamente equilibrado o tempo inteiro. Ele precisa ser capaz de responder,
               adaptar-se, recuperar-se, reorganizar-se, retornar ao equilíbrio, aprender com os estímulos e preservar funcionalidade ao longo
               do tempo.
             </p>
           </div>
+          <div data-reveal style={{ ["--d" as string]: "120ms" }} className="card-sage p-8 md:col-span-2 md:p-10">
+            <p className="text-sm font-medium text-forest/75">O corpo precisa saber</p>
+            <ul data-stagger className="mt-6 flex flex-wrap gap-2">
+              {bodyNeeds.map((item, i) => (
+                <li
+                  key={item}
+                  style={{ ["--i" as string]: i }}
+                  className="rounded-full bg-paper px-4 py-2.5 text-base font-medium text-forest shadow-[0_8px_20px_-14px_rgba(10,30,20,0.4)]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+      </section>
 
-        <figure className="mt-16 md:mt-20">
-          <div className="relative overflow-hidden rounded-sm border border-border bg-sand/60 px-2 pb-4 pt-10 md:px-10 md:pt-16">
-            <ResponseCurve labels className="w-full" />
+      {/* A curva como data-viz premium (decorativa, sem números) */}
+      <section aria-labelledby="rb-curva" className="container-editorial mt-6 md:mt-8">
+        <figure data-reveal="scale" className="section-dark relative overflow-hidden rounded-[2rem] p-6 md:rounded-[2.75rem] md:p-12">
+          <span aria-hidden="true" className="orb orb-clay left-[30%] top-[30%] h-80 w-80 opacity-25" />
+          <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <h2 id="rb-curva" className="display-md">
+              Uma curva, quatro <em className="text-clay-soft">momentos</em>.
+            </h2>
+            <div aria-hidden="true" className="flex flex-wrap gap-2">
+              <span className="tag tag-dark">
+                <span className="h-0.5 w-5 rounded-full bg-clay" /> Resposta do organismo
+              </span>
+              <span className="tag tag-dark">
+                <span className="h-0.5 w-5 rounded-full border-t border-dashed border-cream/50" /> Ponto de equilíbrio
+              </span>
+            </div>
+          </div>
+          <div aria-hidden="true" className="inst-dots relative mt-8 rounded-[1.5rem] bg-cream/[0.04] px-2 py-8 md:mt-10 md:px-8 md:py-12">
+            <ResponseCurve className="w-full" />
           </div>
           <figcaption className="sr-only">
             Ilustração conceitual: uma linha que desce diante de um desafio, passa por adaptação e recuperação e retorna ao equilíbrio.
           </figcaption>
-          <ol data-stagger className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol data-stagger className="relative mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {phases.map((p, i) => (
-              <li key={p.t} style={{ ["--i" as string]: i }} className="border-t border-gold/60 pt-5">
-                <span aria-hidden="true" className="eyebrow text-[0.65rem] text-gold">
-                  Fase {String(i + 1).padStart(2, "0")}
+              <li key={p.t} style={{ ["--i" as string]: i }} className="glass-dark rounded-[1.5rem] p-6">
+                <span aria-hidden="true" className="tag tag-dark">
+                  Fase {pad2(i + 1)}
                 </span>
-                <h3 className="mt-2 font-serif text-2xl text-foreground">{p.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.b}</p>
+                <h3 className="display-md mt-5">{p.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/75">{p.b}</p>
               </li>
             ))}
           </ol>
         </figure>
       </section>
 
-      {/* O corpo precisa saber — lista tipográfica */}
-      <section className="container-editorial mt-28 md:mt-40">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p data-reveal="fade" className="eyebrow flex items-center gap-3 lg:sticky lg:top-28">
-              <span className="text-gold">02</span>
-              <span aria-hidden="true" className="h-px w-8 bg-gold/60" />O corpo precisa saber
+      {/* Preservada × diminuída — sálvia vs terracota */}
+      <section className="container-editorial mt-24 md:mt-32">
+        <div className="bento">
+          <div data-reveal="left" className="card-sage relative overflow-hidden p-8 md:col-span-3 md:p-12">
+            <span className="tag">Responsividade preservada</span>
+            <h2 className="display-md mt-6 text-forest">Quando a responsividade está preservada</h2>
+            <p className="mt-5 text-lg leading-relaxed text-forest/85">
+              Quando essa capacidade está preservada, o organismo tende a responder melhor à alimentação, ao exercício, ao sono, às mudanças de
+              rotina, aos estímulos hormonais, aos tratamentos e ao próprio envelhecimento.
             </p>
-          </div>
-          <ul data-stagger className="lg:col-span-8">
-            {bodyNeeds.map((item, i) => (
-              <li
-                key={item}
-                style={{ ["--i" as string]: i }}
-                className="group flex items-baseline gap-6 border-b border-border py-4 font-serif text-4xl leading-tight text-foreground md:text-6xl"
-              >
-                <span aria-hidden="true" className="w-10 shrink-0 font-sans text-xs tracking-[0.2em] text-gold">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:italic">
+            <ul data-stagger className="mt-8 flex flex-wrap gap-2">
+              {preserved.map((item, i) => (
+                <li key={item} style={{ ["--i" as string]: i }} className="rounded-full bg-paper px-4 py-2 text-sm font-medium text-forest">
                   {item}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Preservada × diminuída */}
-      <section className="container-editorial mt-28 md:mt-40">
-        <div className="grid overflow-hidden rounded-sm lg:grid-cols-2">
-          <div className="grain bg-champagne/70 p-8 md:p-14">
-            <div className="relative z-[2]">
-              <p className="eyebrow text-cocoa/80">Responsividade preservada</p>
-              <h2 data-reveal className="mt-4 font-serif text-3xl text-foreground md:text-4xl">
-                Quando a responsividade está preservada
-              </h2>
-              <p data-reveal className="mt-5 leading-relaxed text-foreground">
-                Quando essa capacidade está preservada, o organismo tende a responder melhor à alimentação, ao exercício, ao sono, às mudanças
-                de rotina, aos estímulos hormonais, aos tratamentos e ao próprio envelhecimento.
-              </p>
-              <ul data-stagger className="mt-8 flex flex-wrap gap-2">
-                {preserved.map((item, i) => (
-                  <li
-                    key={item}
-                    style={{ ["--i" as string]: i }}
-                    className="rounded-full border border-cocoa/25 bg-bone/70 px-4 py-2 text-sm text-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="grain grain-dark bg-graphite p-8 text-primary-foreground md:p-14">
-            <div className="relative z-[2]">
-              <p className="eyebrow text-champagne/70">Responsividade diminuída</p>
-              <h2 data-reveal className="mt-4 font-serif text-3xl md:text-4xl">
-                Quando ela diminui
-              </h2>
-              <ul data-stagger className="mt-8 grid gap-x-8 sm:grid-cols-2">
-                {diminished.map((item, i) => (
-                  <li
-                    key={item}
-                    style={{ ["--i" as string]: i }}
-                    className="flex gap-3 border-b border-champagne/15 py-3 text-primary-foreground/80"
-                  >
-                    <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-gold-soft" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div data-reveal="right" className="inst-clay-deep relative overflow-hidden rounded-[1.75rem] p-8 md:col-span-3 md:p-12">
+            <span aria-hidden="true" className="orb orb-blush -bottom-24 -right-24 h-72 w-72 opacity-40" />
+            <span className="tag tag-dark relative">Responsividade diminuída</span>
+            <h2 className="display-md relative mt-6">Quando ela diminui</h2>
+            <ul data-stagger className="relative mt-8 grid gap-2 sm:grid-cols-2">
+              {diminished.map((item, i) => (
+                <li key={item} style={{ ["--i" as string]: i }} className="flex items-start gap-3 rounded-[1rem] bg-cream/10 px-4 py-3 text-cream">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-clay-soft" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Pilares */}
-      <section className="container-editorial mt-28 md:mt-40">
+      {/* Pilares — bento */}
+      <section className="container-editorial mt-24 md:mt-32">
         <SectionHeading
-          index="03"
           eyebrow="Uma lente, sete dimensões"
-          title="O que a Responsividade Biológica™ observa em conjunto."
+          title={
+            <>
+              O que a Responsividade Biológica™ observa em <em className="text-clay">conjunto</em>.
+            </>
+          }
           lead="Metabolismo, recuperação, sono, saúde hormonal, músculos, comportamento e ambiente não são lidos isoladamente: é a interação entre eles que interessa."
         />
-        <div className="mt-14">
-          <PillarGrid pillars={pillars} />
+        <div className="mt-12">
+          <BentoTiles items={pillars} label="Dimensões observadas" />
         </div>
       </section>
 
-      {/* Aviso conceitual (destacado) e leitura ampliada */}
+      {/* Aviso conceitual e leitura ampliada */}
       <section className="container-editorial mt-24 md:mt-32">
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="bento">
           <aside
             data-reveal
             aria-label="Aviso sobre o conceito"
-            className="flex gap-5 rounded-sm border-2 border-gold/60 bg-bone p-8 md:p-10 lg:col-span-7"
+            className="card-soft flex flex-col gap-6 border-2 border-clay/40 p-8 sm:flex-row md:col-span-4 md:p-12"
           >
-            <Info size={22} aria-hidden="true" className="mt-1 shrink-0 text-gold" />
+            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-clay text-cream">
+              <Info size={22} />
+            </span>
             <div>
-              <p className="eyebrow text-cocoa">Importante</p>
-              <p className="mt-3 text-lg leading-relaxed text-foreground">
+              <p className="tag tag-clay">Importante</p>
+              <p className="mt-4 text-lg leading-relaxed text-forest md:text-xl">
                 A Responsividade Biológica™ é uma estrutura conceitual autoral de organização clínica e educação em saúde. Não representa uma
                 especialidade médica, um diagnóstico oficial, um exame validado ou garantia de resultado.
               </p>
@@ -245,14 +262,15 @@ export default function ResponsividadeBiologicaPage() {
             href="/artigos/seu-corpo-ainda-responde"
             data-reveal
             style={{ ["--d" as string]: "120ms" }}
-            className="group flex flex-col justify-between gap-8 rounded-sm bg-sand p-8 transition-colors duration-500 hover:bg-champagne md:p-10 lg:col-span-5"
+            className="group card-moss lift flex flex-col justify-between gap-8 p-8 outline-none focus-visible:ring-2 focus-visible:ring-clay md:col-span-2 md:p-10"
           >
-            <p className="text-muted-foreground">Para uma leitura ampliada do conceito, veja o artigo-pilar</p>
-            <p className="font-serif text-3xl leading-tight text-foreground md:text-4xl">
-              <span className="link-grow">Seu corpo ainda responde?</span>
-            </p>
-            <span className="eyebrow inline-flex items-center gap-2 text-foreground">
-              Ler o artigo <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
+            <p className="text-cream/80">Para uma leitura ampliada do conceito, veja o artigo-pilar</p>
+            <p className="display-md">Seu corpo ainda responde?</p>
+            <span className="inline-flex items-center gap-3 font-medium">
+              <span aria-hidden="true" className="arrow-dot bg-cream text-forest">
+                <ArrowUpRight size={16} />
+              </span>
+              Ler o artigo
             </span>
           </Link>
         </div>

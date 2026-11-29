@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 import { clinic, doctor, mainNav, whatsappUrl } from "@/lib/site";
 
@@ -23,10 +24,11 @@ function prefersReducedMotion() {
 }
 
 /**
- * Header do redesign:
- * - barra dourada de progresso de leitura (CSS scroll-driven, `.scroll-progress`);
- * - fica translúcido após 8px e se esconde ao rolar para baixo / volta ao rolar para cima;
- * - menu mobile em tela cheia (Esc fecha, foco preso no diálogo, scroll do body travado).
+ * Header v2 — pílula de vidro flutuante, centralizada e destacada do topo.
+ * - O wrapper é `sticky` e transparente (ocupa o espaço da barra; a pílula flutua sobre o conteúdo ao rolar).
+ * - Vidro legível sobre fundos claros e escuros; fica um pouco mais opaco após rolar.
+ * - Esconde ao rolar para baixo / volta ao rolar para cima (ou ao receber foco).
+ * - Menu mobile em tela cheia verde-floresta (Esc fecha, foco preso, scroll travado).
  */
 export function Header() {
   const pathname = usePathname();
@@ -52,7 +54,7 @@ export function Header() {
       raf = 0;
       const y = window.scrollY;
       setScrolled(y > 8);
-      if (y < 96) setHidden(false);
+      if (y < 120) setHidden(false);
       else if (y > lastY + 6) setHidden(true);
       else if (y < lastY - 6) setHidden(false);
       lastY = y;
@@ -125,65 +127,69 @@ export function Header() {
 
   return (
     <>
-      {/* Progresso de leitura: fio dourado no topo da janela (sem JS; some onde não há suporte). */}
-      <div aria-hidden="true" className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[45] h-[2px] bg-gold" />
+      {/* Progresso de leitura: fio terracota no topo da janela (sem JS; some onde não há suporte). */}
+      <div aria-hidden="true" className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[45] h-[3px] bg-clay" />
 
       <header
         data-hidden={headerHidden ? "true" : undefined}
-        className={`site-header sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          scrolled ? "border-border/70 bg-background/85 backdrop-blur-md" : "border-transparent bg-transparent"
-        }`}
+        data-scrolled={scrolled ? "true" : undefined}
+        className="site-header pointer-events-none sticky top-0 z-40 px-3 pt-3 md:px-5 md:pt-4"
       >
-        <div
-          className={`container-editorial flex items-center justify-between transition-[padding] duration-500 ${
-            scrolled ? "py-3.5" : "py-5"
-          }`}
-        >
-          <Link href="/" className="group flex flex-col leading-none">
-            <span className="font-serif text-2xl tracking-tight text-foreground">
-              Marcela <span className="italic transition-colors duration-500 group-hover:text-cocoa">Verbena</span>
+        <div className="site-pill glass pointer-events-auto mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-full py-2 pl-3 pr-2 md:pl-4">
+          <Link href="/" className="group flex items-center gap-2.5 rounded-full pr-2">
+            <BrandMark />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[1.08rem] font-medium tracking-[-0.035em] text-forest md:text-[1.2rem]">
+                Marcela Verbena
+              </span>
+              <span className="mt-1 text-[0.66rem] font-medium text-muted-foreground">Médica · CRM-SP 121036</span>
             </span>
-            <span className="mt-1 eyebrow text-[0.6rem]">Médica — CRM-SP 121036</span>
           </Link>
 
-          <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className="nav-link link-grow text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          <nav aria-label="Principal" className="hidden xl:block">
+            <ul className="flex items-center gap-0.5">
+              {mainNav.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className="nav-pill block rounded-full px-3.5 py-2 text-[0.9rem] font-medium text-forest/75 transition-colors duration-300 hover:text-forest"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`WhatsApp da ${clinic.name}: ${clinic.phone} (abre em nova aba)`}
-              className="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-500 hover:border-gold hover:text-cocoa"
+              className="hidden h-11 w-11 items-center justify-center rounded-full bg-forest/[0.06] text-forest transition-colors duration-300 hover:bg-forest hover:text-cream sm:inline-flex"
             >
-              <WhatsAppGlyph size={17} />
+              <WhatsAppGlyph size={18} />
             </a>
-            <ButtonLink href="/agendar" variant="primary" arrow={false} className="hidden md:inline-flex px-5 py-3">
+            <ButtonLink href="/agendar" variant="clay" arrow={false} className="shell-cta hidden md:inline-flex">
               Agendar consulta
             </ButtonLink>
             <button
               ref={toggleRef}
               type="button"
               onClick={() => (isOpen ? closeMenu() : openMenu())}
-              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-border text-foreground"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-forest pl-4 pr-3.5 text-sm font-medium text-cream xl:hidden"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
+              <span aria-hidden="true" className="hidden sm:inline">
+                Menu
+              </span>
               <Menu size={18} aria-hidden="true" />
             </button>
           </div>
@@ -199,95 +205,107 @@ export function Header() {
           aria-label="Menu"
           data-state={menu}
           onKeyDown={onOverlayKeyDown}
-          className="menu-overlay grain grain-dark fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-graphite text-primary-foreground lg:hidden"
+          className="menu-overlay section-dark fixed inset-0 z-[60] flex flex-col overflow-y-auto overflow-x-hidden xl:hidden"
         >
-          <div className="container-editorial relative z-[2] flex items-center justify-between py-5">
-            <Link href="/" onClick={() => closeMenu(false)} className="flex flex-col leading-none">
-              <span className="font-serif text-2xl tracking-tight">
-                Marcela <span className="italic">Verbena</span>
-              </span>
-              <span className="mt-1 eyebrow text-[0.6rem] text-champagne/70">Médica — CRM-SP 121036</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => closeMenu()}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne/30 text-primary-foreground"
-              aria-label="Fechar menu"
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
+          <div aria-hidden="true" className="orb orb-clay -right-24 -top-24 h-80 w-80 opacity-40" />
+          <div aria-hidden="true" className="orb orb-sage -bottom-32 -left-24 h-96 w-96 opacity-30" />
+
+          <div className="relative z-[2] px-3 pt-3 md:px-5 md:pt-4">
+            <div className="glass-dark mx-auto flex max-w-[1240px] items-center justify-between rounded-full py-2 pl-3 pr-2 md:pl-4">
+              <Link href="/" onClick={() => closeMenu(false)} className="flex items-center gap-2.5">
+                <BrandMark tone="light" />
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-[1.08rem] font-medium tracking-[-0.035em] md:text-[1.2rem]">
+                    Marcela Verbena
+                  </span>
+                  <span className="mt-1 text-[0.66rem] font-medium text-cream/70">Médica · CRM-SP 121036</span>
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => closeMenu()}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-cream pl-4 pr-3.5 text-sm font-medium text-forest"
+                aria-label="Fechar menu"
+              >
+                <span aria-hidden="true" className="hidden sm:inline">
+                  Fechar
+                </span>
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <nav aria-label="Menu móvel" className="container-editorial relative z-[2] flex-1 pt-6 pb-10">
+          <nav aria-label="Menu móvel" className="container-editorial relative z-[2] flex-1 pt-10 pb-10 md:pt-14">
             <ol className="menu-list">
               {mainNav.map((item, i) => {
                 const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href} className="menu-item border-b border-champagne/10" style={{ ["--i" as string]: i }}>
+                  <li key={item.href} className="menu-item" style={{ ["--i" as string]: i }}>
                     <Link
                       href={item.href}
                       data-menu-first={i === 0 ? "" : undefined}
                       aria-current={active ? "page" : undefined}
                       onClick={() => closeMenu(false)}
-                      className="group flex items-baseline gap-4 py-3.5 font-serif text-[2.1rem] leading-tight sm:text-5xl"
+                      className="menu-link group flex items-center justify-between gap-4 py-1.5 font-display text-[clamp(2.4rem,9.5vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.05em]"
                     >
+                      <span className="transition-transform duration-500 group-hover:translate-x-2">{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className="w-7 shrink-0 font-sans text-[0.65rem] tracking-[0.2em] text-gold-soft tabular-nums"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream/10 text-cream opacity-0 transition-all duration-500 group-hover:-rotate-45 group-hover:bg-clay group-hover:opacity-100 group-focus-visible:opacity-100"
                       >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        className={`transition-transform duration-500 group-hover:translate-x-1.5 ${
-                          active ? "italic text-gold-soft" : ""
-                        }`}
-                      >
-                        {item.label}
+                        <ArrowUpRight size={18} className="rotate-45" />
                       </span>
                     </Link>
                   </li>
                 );
               })}
             </ol>
-            <div className="menu-item mt-10" style={{ ["--i" as string]: mainNav.length }}>
-              <ButtonLink href="/agendar" variant="light" onClick={() => closeMenu(false)}>
+            <div className="menu-item mt-10 flex flex-wrap gap-3" style={{ ["--i" as string]: mainNav.length }}>
+              <ButtonLink href="/agendar" variant="clay" onClick={() => closeMenu(false)}>
                 Agendar consulta
+              </ButtonLink>
+              <ButtonLink href={whatsappUrl()} variant="ghost-light" external>
+                Conversar no WhatsApp
               </ButtonLink>
             </div>
           </nav>
 
           <div
-            className="menu-item container-editorial relative z-[2] border-t border-champagne/15 pt-6 pb-8 text-sm text-primary-foreground/70"
+            className="menu-item container-editorial relative z-[2] pb-6"
             style={{ ["--i" as string]: mainNav.length + 1 }}
           >
-            <p className="eyebrow text-champagne/60">{clinic.name}</p>
-            <address className="mt-3 not-italic leading-relaxed">
-              {clinic.address.street}
-              <br />
-              {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
-            </address>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-primary-foreground"
-              >
-                <WhatsAppGlyph size={16} />
-                WhatsApp {clinic.phone}
-              </a>
-              <a
-                href={clinic.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-primary-foreground"
-              >
-                <InstagramIcon size={15} />@{clinic.instagram}
-              </a>
+            <div className="glass-dark grid gap-6 rounded-[1.75rem] p-6 text-sm text-cream/75 sm:grid-cols-2 md:p-8">
+              <div>
+                <p className="tag tag-dark tag-dot">{clinic.name}</p>
+                <address className="mt-4 not-italic leading-relaxed">
+                  {clinic.address.street}
+                  <br />
+                  {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
+                </address>
+              </div>
+              <div className="flex flex-col gap-3 sm:items-end sm:text-right">
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-cream"
+                >
+                  <WhatsAppGlyph size={16} />
+                  WhatsApp {clinic.phone}
+                </a>
+                <a
+                  href={clinic.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-cream"
+                >
+                  <InstagramIcon size={15} />@{clinic.instagram}
+                </a>
+                <p className="text-xs text-cream/60">
+                  {doctor.name} — {doctor.jobTitle}, {doctor.crm}
+                </p>
+              </div>
             </div>
-            <p className="mt-5 text-xs text-primary-foreground/60">
-              {doctor.name} — {doctor.jobTitle}, {doctor.crm}
-            </p>
           </div>
         </div>
       )}

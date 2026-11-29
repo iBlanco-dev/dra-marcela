@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Area } from "@/lib/content";
 import { AreaPanel } from "./AreaMotif";
 import { areaTheme } from "./theme";
 
 /**
  * "Outras áreas": todas as áreas (inclusive as ocultas na home) exceto a atual, na ordem original.
- * Redesign: fila horizontal com scroll-snap (CSS puro), cada área com seu tom e motivo.
+ * v2: faixa horizontal (`.rail`) de tiles tonais com a composição de cada área.
  */
 export function OtherAreas({
   id = "outras-areas",
@@ -16,38 +17,37 @@ export function OtherAreas({
   areas: Pick<Area, "slug" | "title">[];
   currentSlug: string;
 }) {
-  const others = areas.map((a, i) => ({ ...a, n: i + 1 })).filter((a) => a.slug !== currentSlug);
+  const others = areas.filter((a) => a.slug !== currentSlug);
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className="mt-28 scroll-mt-28">
-      <div className="container-editorial flex flex-wrap items-end justify-between gap-6">
+    <section id={id} aria-labelledby={`${id}-titulo`} className="container-editorial mt-24 scroll-mt-28 md:mt-32">
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Atlas clínico</p>
-          <h2 id={`${id}-titulo`} className="mt-3 font-serif text-3xl text-foreground md:text-4xl">
-            Outras áreas
+          <p className="tag tag-dot">Atlas clínico</p>
+          <h2 id={`${id}-titulo`} className="display-lg mt-4 text-forest">
+            Outras <em className="text-[oklch(48%_0.13_40)]">áreas</em>
           </h2>
         </div>
-        <Link href="/areas-de-atuacao" className="text-sm text-foreground">
-          <span className="link-grow">Ver todas as áreas</span>
+        <Link href="/areas-de-atuacao" className="btn btn-outline">
+          Ver todas as áreas
+          <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
-      <div className="snap-row mt-10" role="region" aria-label="Outras áreas" tabIndex={0}>
-        <ul className="snap-row__track">
-          {others.map((a) => (
-            <li key={a.slug} className="snap-row__item w-[60vw] sm:w-[15rem]">
-              <Link href={`/areas/${a.slug}`} className="group block">
-                <AreaPanel theme={areaTheme(a.slug)} aspect="4/5" className="img-zoom">
-                  <div className="flex h-full flex-col justify-between p-4">
-                    <span aria-hidden="true" className="numeral-outline text-5xl leading-none">
-                      {String(a.n).padStart(2, "0")}
-                    </span>
-                    <span className="font-serif text-2xl leading-tight text-balance">{a.title}</span>
-                  </div>
-                </AreaPanel>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="rail rail-areas mt-10" aria-label="Outras áreas" tabIndex={0}>
+        {others.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/areas/${a.slug}`} className="group lift block rounded-[1.5rem]">
+              <AreaPanel theme={areaTheme(a.slug)} aspect="4/5" frameClassName="rounded-[1.5rem]">
+                <div className="flex h-full flex-col justify-between p-5">
+                  <span aria-hidden="true" className="arrow-dot size-10! self-end">
+                    <ArrowUpRight size={16} />
+                  </span>
+                  <span className="font-display text-[1.45rem] leading-[1.08] tracking-[-0.03em] text-balance">{a.title}</span>
+                </div>
+              </AreaPanel>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

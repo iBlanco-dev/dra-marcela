@@ -38,11 +38,11 @@ export function ShareButtons({ url, title, className = "" }: { url: string; titl
   };
 
   const btn =
-    "inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.16em] text-foreground transition-colors hover:border-graphite hover:bg-graphite hover:text-bone focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    "inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-sm font-medium text-forest shadow-[0_1px_0_color-mix(in_oklab,var(--forest)_8%,transparent)] transition-colors duration-300 hover:bg-forest hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay";
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <span className="eyebrow mr-1">Compartilhar</span>
+    <div className={`flex flex-wrap items-center gap-2 rounded-[1.5rem] bg-mist p-3 pl-5 ${className}`}>
+      <span className="mr-2 text-sm font-medium text-forest/70">Compartilhar</span>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`}
         target="_blank"

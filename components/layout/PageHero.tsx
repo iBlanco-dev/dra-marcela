@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
-import { ResponseCurve } from "@/components/ui/ResponseCurve";
 
 /**
- * Hero das páginas internas.
+ * Hero das páginas internas (v2 — "clínica de longevidade").
  * CONTRATO (usado por várias páginas — não remover props):
- * - eyebrow, title (vira o <h1>), lead
- * - aside: conteúdo à direita (foto, ImageSlot, dados) → layout em 2 colunas
- * - variant: "default" (claro) | "dark" (grafite com grão)
+ * - eyebrow (vira uma `.tag`), title (vira o <h1>), lead
+ * - aside: conteúdo à direita (foto, ImageSlot, dados) → 2 colunas; fica dentro de um card grande arredondado
+ * - variant: "default" (creme com orbes) | "dark" (painel verde-floresta quase sangrando na tela)
  * - children: conteúdo extra abaixo do lead (botões, chips…)
- * Opcionais do redesign:
- * - index: numeral editorial grande e vazado ao fundo (ex.: "01", "404")
- * - curve: curva de resposta decorativa desenhando ao carregar (padrão: true)
+ * Opcionais:
+ * - index: vira um pequeno número dentro da tag do eyebrow (ex.: "01")
+ * - curve: composição decorativa de anéis à direita quando não há `aside` (padrão: true)
+ * - asideCard: envolve o `aside` no card arredondado (padrão: true; use false se o aside já tem moldura própria)
+ * - size: "auto" (padrão; títulos longos ficam um degrau menores) | "xl" | "lg"
  *
  * O <h1> entra com `intro-line` (só transform) — seguro para LCP. Sem `data-reveal` aqui.
  */
@@ -23,6 +24,8 @@ export function PageHero({
   children,
   index,
   curve = true,
+  asideCard = true,
+  size = "auto",
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -32,67 +35,111 @@ export function PageHero({
   children?: ReactNode;
   index?: string;
   curve?: boolean;
+  asideCard?: boolean;
+  size?: "auto" | "xl" | "lg";
 }) {
   const dark = variant === "dark";
-  return (
-    <section
-      className={`page-hero relative isolate overflow-hidden ${dark ? "grain grain-dark bg-graphite text-primary-foreground" : ""}`}
-    >
-      {index && (
-        <span
-          aria-hidden="true"
-          className={`page-hero__index intro-fade pointer-events-none absolute -top-4 right-4 z-0 select-none font-serif leading-none md:right-10 ${
-            dark ? "numeral-outline opacity-60" : "numeral-outline"
-          }`}
-          style={{ ["--d" as string]: "250ms" }}
-        >
-          {index}
-        </span>
-      )}
-      {curve && !aside && (
-        <ResponseCurve
-          mode="load"
-          tone={dark ? "light" : "gold"}
-          className="page-hero__curve pointer-events-none absolute bottom-6 right-0 z-0 hidden w-[58%] max-w-[760px] md:block"
-        />
+  const longTitle = typeof title === "string" && title.length > 64;
+  const displayClass = size === "lg" || (size === "auto" && longTitle) ? "display-lg" : "display-xl";
+  const showRings = curve && !aside;
+
+  const content = (
+    <>
+      {dark ? (
+        <>
+          <div aria-hidden="true" className="orb orb-clay -right-32 -top-24 h-[30rem] w-[30rem] opacity-40" />
+          <div aria-hidden="true" className="orb orb-sage -bottom-40 -left-32 h-[26rem] w-[26rem] opacity-25" />
+        </>
+      ) : (
+        <>
+          <div aria-hidden="true" className="orb orb-blush right-[-8rem] top-[-5rem] h-[30rem] w-[30rem] opacity-70" />
+          <div aria-hidden="true" className="orb orb-sage left-[-12rem] top-[10rem] h-[26rem] w-[26rem] opacity-40" />
+        </>
       )}
 
-      <div className="container-editorial relative z-[2] pt-16 pb-14 md:pt-24 md:pb-20">
-        <div className={aside ? "grid gap-12 lg:grid-cols-12 lg:items-end" : ""}>
-          <div className={aside ? "lg:col-span-7" : ""}>
-            {eyebrow && (
-              <p className={`eyebrow mb-6 flex items-center gap-3 intro-fade ${dark ? "text-champagne/70" : ""}`}>
-                <span aria-hidden="true" className={`h-px w-8 shrink-0 ${dark ? "bg-champagne/40" : "bg-gold/60"}`} />
-                <span>{eyebrow}</span>
+      {showRings && (
+        <div
+          aria-hidden="true"
+          className="page-hero__rings intro-fade pointer-events-none absolute right-[-5rem] top-1/2 z-0 hidden -translate-y-1/2 lg:block"
+          style={{ ["--d" as string]: "250ms" }}
+        >
+          <span className="ring page-hero__ring-a absolute inset-0" style={{ ["--p" as string]: 68, ["--w" as string]: "2px" }} />
+          <span className="ring page-hero__ring-b absolute inset-[3.25rem]" style={{ ["--p" as string]: 42, ["--w" as string]: "10px" }} />
+          <span
+            className={`absolute inset-[7.5rem] rounded-full ${dark ? "bg-cream/[0.06]" : "bg-sage-soft/70"}`}
+          />
+          <span className="page-hero__dot absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-clay" />
+        </div>
+      )}
+
+      <div
+        className={`container-editorial relative z-[2] ${
+          dark ? "pt-16 pb-16 md:pt-24 md:pb-24" : "pt-10 pb-14 md:pt-16 md:pb-24"
+        }`}
+      >
+        <div className={aside ? "grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14" : ""}>
+          <div className={aside ? "lg:col-span-7" : showRings ? "max-w-5xl lg:max-w-[64%]" : "max-w-5xl"}>
+            {(eyebrow || index) && (
+              <p className={`tag ${dark ? "tag-dark" : ""} ${index ? "" : "tag-dot"} intro-fade mb-7`}>
+                {index && (
+                  <span
+                    aria-hidden="true"
+                    className={`-ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.68rem] tabular-nums ${
+                      dark ? "bg-clay text-cream" : "bg-moss text-cream"
+                    }`}
+                  >
+                    {index}
+                  </span>
+                )}
+                {eyebrow && <span>{eyebrow}</span>}
               </p>
             )}
-            <h1 className="font-serif text-4xl md:text-6xl leading-[1.05] max-w-4xl text-balance">
+            <h1 className={`${displayClass} text-balance ${dark ? "text-cream" : "text-forest"}`}>
               <span className="intro-line">
                 <span style={{ ["--d" as string]: "60ms" }}>{title}</span>
               </span>
             </h1>
             {lead && (
               <p
-                className={`mt-6 max-w-2xl text-lg leading-relaxed text-pretty intro-fade ${dark ? "text-primary-foreground/70" : "text-muted-foreground"}`}
+                className={`lead mt-7 max-w-2xl text-pretty intro-fade ${dark ? "text-cream/70" : ""}`}
                 style={{ ["--d" as string]: "180ms" }}
               >
                 {lead}
               </p>
             )}
             {children && (
-              <div className="mt-8 intro-fade" style={{ ["--d" as string]: "280ms" }}>
+              <div className="mt-9 intro-fade" style={{ ["--d" as string]: "280ms" }}>
                 {children}
               </div>
             )}
           </div>
-          {aside && <div className="lg:col-span-5">{aside}</div>}
+          {aside && (
+            <div className="lg:col-span-5">
+              {asideCard ? (
+                <div
+                  className={`page-hero__aside relative rounded-[2.25rem] p-2.5 md:p-3 ${
+                    dark ? "bg-cream/[0.06] ring-1 ring-cream/10" : "bg-sage-soft/80"
+                  }`}
+                >
+                  {aside}
+                </div>
+              ) : (
+                aside
+              )}
+            </div>
+          )}
         </div>
-        <div
-          aria-hidden="true"
-          className={`rule-draw mt-12 h-px ${dark ? "bg-champagne/20" : "hairline"}`}
-          style={{ ["--d" as string]: "300ms" }}
-        />
       </div>
-    </section>
+    </>
   );
+
+  if (dark) {
+    return (
+      <section className="page-hero page-hero--dark mt-4">
+        <div className="panel-bleed section-dark relative isolate">{content}</div>
+      </section>
+    );
+  }
+
+  return <section className="page-hero relative isolate overflow-hidden">{content}</section>;
 }

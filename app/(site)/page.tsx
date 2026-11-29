@@ -9,7 +9,6 @@ import {
   EvaluationSection,
   NewLookSection,
   SymptomsSection,
-  ThemesMarquee,
   ThoughtsSection,
 } from "@/components/home/HomeSections";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -45,7 +44,6 @@ export default async function HomePage() {
         )}
       />
       <HomeHero />
-      <ThemesMarquee />
       <NewLookSection />
       <SymptomsSection />
       <ConceptSection />

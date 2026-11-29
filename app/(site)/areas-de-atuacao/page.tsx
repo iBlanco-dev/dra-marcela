@@ -4,12 +4,10 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { graph, itemListNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
-import { PageHero } from "@/components/layout/PageHero";
 import { AreaIndexCard } from "@/components/areas/AreaIndexCard";
 import { areaCrumbs } from "@/components/areas/seo";
 import { AREA_GROUPS, areaTheme } from "@/components/areas/theme";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { Marquee } from "@/components/ui/Marquee";
 
 const PATH = "/areas-de-atuacao";
 
@@ -23,26 +21,37 @@ export const metadata = buildMetadata({
 });
 
 /**
- * Larguras (em 6 colunas no desktop) por posição dentro do grupo — ritmo assimétrico
- * em zigue-zague em vez de uma grade uniforme.
+ * Bento do atlas (6 colunas no md+). Ritmo para as 13 áreas:
+ * lg 4+2 · 2+2+2 · 3+3 · 2+4 · 2+2+2 · 6 — md 6 · 3+3 · 3+3 · 6 · 3+3 ×3 · 6.
+ * Áreas extras (Sanity) seguem um padrão neutro de 3+3.
  */
-function spanFor(i: number, size: number) {
-  if (size === 4) return ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4"][i];
-  if (size === 5) return ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"][i];
-  if (size === 1) return "lg:col-span-6";
-  return i % 3 === 0 ? "lg:col-span-4" : "lg:col-span-2";
-}
+const TILE_LAYOUT: { span: string; size: "sm" | "lg" }[] = [
+  { span: "md:col-span-6 lg:col-span-4", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-6 lg:col-span-3", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-3", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-4", size: "lg" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-3 lg:col-span-2", size: "sm" },
+  { span: "md:col-span-6 lg:col-span-6", size: "lg" },
+];
+const EXTRA_TILE = { span: "md:col-span-3 lg:col-span-3", size: "sm" as const };
 
 export default async function AreasIndexPage() {
   // Todas as 13 áreas, na ordem original (inclui saude-intestinal-e-inflamacao, oculta só na home).
   const [areas, articles] = await Promise.all([getAreas(), getArticleSummaries()]);
   const counts = new Map<string, number>();
   for (const a of articles) if (a.areaSlug) counts.set(a.areaSlug, (counts.get(a.areaSlug) ?? 0) + 1);
-  const number = new Map(areas.map((a, i) => [a.slug, i + 1]));
 
-  const groups = AREA_GROUPS.map((g) => ({ ...g, areas: areas.filter((a) => areaTheme(a.slug).group === g.id) })).filter(
-    (g) => g.areas.length > 0,
-  );
+  const groups = AREA_GROUPS.map((g) => ({
+    ...g,
+    count: areas.filter((a) => areaTheme(a.slug).group === g.id).length,
+  })).filter((g) => g.count > 0);
 
   return (
     <>
@@ -59,81 +68,71 @@ export default async function AreasIndexPage() {
         )}
       />
       <Breadcrumb items={areaCrumbs()} />
-      <PageHero
-        eyebrow="Áreas de interesse e acompanhamento"
-        title="Onde meu olhar clínico está mais concentrado."
-        lead="Não são especialidades formais — são territórios de estudo, escuta e prática clínica que orientam a forma como eu acompanho cada paciente."
-        aside={
-          <div className="relative mx-auto max-w-sm lg:mr-0">
-            <div className="frame-arch relative aspect-[3/4] bg-sand">
+
+      <section className="panel-bleed section-dark relative isolate mt-6">
+        <div aria-hidden="true" className="orb orb-clay -left-32 -top-40 -z-10 size-[30rem] opacity-40" />
+        <div aria-hidden="true" className="orb orb-sage -bottom-40 right-1/3 -z-10 size-[26rem] opacity-30" />
+        <div className="container-editorial grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="tag tag-dark tag-dot intro-fade">Áreas de interesse e acompanhamento</p>
+            <h1 className="display-xl mt-6 text-balance">
+              <span className="intro-line">
+                <span style={{ ["--d" as string]: "60ms" }}>
+                  Onde meu <em className="text-clay-soft">olhar clínico</em> está mais concentrado.
+                </span>
+              </span>
+            </h1>
+            <p
+              className="intro-fade mt-6 max-w-2xl text-lg leading-relaxed text-cream/75 md:text-xl"
+              style={{ ["--d" as string]: "180ms" }}
+            >
+              Não são especialidades formais — são territórios de estudo, escuta e prática clínica que orientam a forma
+              como eu acompanho cada paciente.
+            </p>
+            <ul className="intro-fade mt-8 grid gap-2 sm:grid-cols-3" style={{ ["--d" as string]: "260ms" }}>
+              {groups.map((g) => (
+                <li key={g.id} className="glass-dark rounded-[1.25rem] p-4">
+                  <p className="text-sm font-medium">{g.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-cream/65">{g.lead}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mr-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-moss">
               <Image
                 src="/images/marcela-office.jpg"
                 alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
                 width={1080}
                 height={1920}
-                sizes="(min-width: 1024px) 24rem, 80vw"
+                sizes="(min-width: 1024px) 28rem, 90vw"
                 preload
                 fetchPriority="high"
                 className="h-full w-full object-cover object-[50%_30%]"
               />
             </div>
-            <p className="absolute -bottom-5 -left-4 rounded-sm bg-graphite px-5 py-4 text-primary-foreground shadow-lg md:-left-10">
-              <span className="block font-serif text-4xl leading-none">{areas.length}</span>
-              <span className="mt-1 block text-[0.62rem] uppercase tracking-[0.2em] text-champagne/80">
-                territórios clínicos
+            <p className="glass absolute bottom-4 left-4 flex items-center gap-3 rounded-full py-2 pl-2 pr-5 text-forest">
+              <span className="grid size-11 place-items-center rounded-full bg-forest font-display text-lg text-cream tabular-nums">
+                {areas.length}
               </span>
+              <span className="text-sm font-medium">territórios clínicos</span>
             </p>
           </div>
-        }
-      >
-        <nav aria-label="Eixos das áreas" className="intro-fade flex flex-wrap gap-2" style={{ ["--d" as string]: "250ms" }}>
-          {groups.map((g) => (
-            <a
-              key={g.id}
-              href={`#eixo-${g.id}`}
-              className="rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-graphite hover:text-foreground"
-            >
-              <span className="text-gold">{g.index}</span> · {g.title}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
+        </div>
+      </section>
 
-      <div aria-hidden="true" className="border-y border-border py-5 font-serif text-2xl italic text-cocoa/80 md:text-3xl">
-        <Marquee items={areas.map((a) => a.title)} duration={70} />
-      </div>
-
-      {groups.map((g) => (
-        <section key={g.id} id={`eixo-${g.id}`} aria-labelledby={`eixo-${g.id}-titulo`} className="container-editorial mt-24 scroll-mt-28 md:mt-32">
-          <header className="grid gap-6 border-b border-border pb-8 md:grid-cols-12 md:items-end">
-            <span aria-hidden="true" className="numeral-outline text-7xl leading-none md:col-span-2 md:text-8xl">
-              {g.index}
-            </span>
-            <div className="md:col-span-6">
-              <p data-reveal="fade" className="eyebrow">
-                Eixo {g.index}
-              </p>
-              <h2 id={`eixo-${g.id}-titulo`} data-reveal className="mt-3 font-serif text-3xl leading-tight text-foreground md:text-5xl">
-                {g.title}
-              </h2>
-            </div>
-            <p data-reveal style={{ ["--d" as string]: "120ms" }} className="text-muted-foreground md:col-span-4">
-              {g.lead}
-            </p>
-          </header>
-          <div data-stagger className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-6">
-            {g.areas.map((a, i) => (
-              <div
-                key={a.slug}
-                style={{ ["--i" as string]: i }}
-                className={`${spanFor(i, g.areas.length)} ${spanFor(i, g.areas.length) === "lg:col-span-4" ? "md:col-span-2" : ""}`}
-              >
-                <AreaIndexCard area={a} number={number.get(a.slug)} articleCount={counts.get(a.slug) ?? 0} />
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+      <section aria-label="Atlas das áreas de atuação" className="container-editorial mt-6 md:mt-8">
+        <ul className="bento">
+          {areas.map((a, i) => {
+            const layout = TILE_LAYOUT[i] ?? EXTRA_TILE;
+            return (
+              <li key={a.slug} className={layout.span}>
+                <AreaIndexCard area={a} number={i + 1} articleCount={counts.get(a.slug) ?? 0} size={layout.size} />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <CtaBand
         eyebrow="Por onde começar"

@@ -1,4 +1,8 @@
-# Redesign (branch `redesign`) — o que entregar para a cliente aprovar
+# Redesign v2 (branch `redesign`) — o que entregar para a cliente aprovar
+
+> v2 "Clínica de longevidade" (29/11/2026): paleta musgo/creme/terracota/sálvia, Bricolage Grotesque +
+> Geist + Instrument Serif, menu em pílula de vidro, bento, painéis escuros. A v1 (bege/serifada) foi
+> descartada por parecer o site antigo.
 
 A `master` tem o clone 1:1 do site Lovable. A branch `redesign` é uma proposta de versão mais rica:
 mesmas URLs, mesmos H1/metadados/JSON-LD, mesmo conteúdo dos artigos, com nova camada visual.
@@ -19,8 +23,9 @@ mesmas URLs, mesmos H1/metadados/JSON-LD, mesmo conteúdo dos artigos, com nova 
 - Nota em /sobre: as pós-graduações são lato sensu (não equivalem a RQE)?
 - Lista "o que levar no dia" está completa?
 
-## Resultado técnico (build local, 29/11/2026)
-- Lighthouse mobile: home 94 / LCP 3,1 s · artigo 100 / LCP 0,9 s · /artigos 100 / LCP 1,1 s.
+## Resultado técnico v2 (build local, 29/11/2026)
+- Lighthouse mobile: home 100 / LCP 1,2 s · artigo 100 / LCP 1,2 s · /artigos 100 / LCP 1,4 s ·
+  /areas-de-atuacao 100 / LCP 1,2 s.
   SEO 100 e Best Practices 100 em todas; CLS 0.
 - Animações: CSS + 1 IntersectionObserver global (`components/motion/RevealObserver.tsx`), sem libs.
   Sem JS o conteúdo aparece todo; `prefers-reduced-motion` desliga tudo.

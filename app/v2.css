@@ -258,3 +258,907 @@
     transform: none;
   }
 }
+
+/* --- Agente Home v2 --- */
+@layer components {
+  /* Hero: anel girando devagar atrás do retrato; botão secundário em vidro */
+  .home-hero__ring {
+    animation: home-spin 40s linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes home-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .home-hero__ghost {
+    background: color-mix(in oklab, var(--cream) 8%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Painel do conceito: overflow clip (não hidden) para o sticky funcionar */
+  .home-concept.panel-bleed {
+    overflow: clip;
+  }
+  .home-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .home-stack {
+      gap: 2.5rem;
+    }
+  }
+
+  /* Avaliação: 12 dimensões em órbita (md+) / grade de pílulas (mobile) */
+  .home-orbit__center {
+    display: none;
+  }
+  .home-orbit__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .home-orbit__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--paper);
+    padding: 0.45rem 1rem 0.45rem 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--forest);
+    white-space: nowrap;
+    box-shadow: 0 14px 30px -20px color-mix(in oklab, var(--forest) 45%, transparent);
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background 0.3s,
+      color 0.3s;
+  }
+  .home-orbit__num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--moss);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .home-orbit__pill:hover {
+    background: var(--forest);
+    color: var(--cream);
+    transform: scale(1.06);
+  }
+  .home-orbit__pill:hover .home-orbit__num {
+    background: var(--clay);
+    color: var(--cream);
+  }
+  @media (min-width: 768px) {
+    .home-orbit {
+      aspect-ratio: 1;
+    }
+    .home-orbit__center {
+      position: absolute;
+      inset: 27%;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--paper) 55%, transparent);
+    }
+    .home-orbit__list {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    .home-orbit__list > li {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+    }
+    .home-orbit__pill {
+      width: auto;
+    }
+  }
+
+  /* Trilho de áreas: cards altos */
+  .home-rail > li {
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .home-rail {
+      grid-auto-columns: minmax(24%, 1fr);
+    }
+  }
+
+  /* Mapa: tom suave até o hover */
+  .home-map iframe {
+    filter: grayscale(0.6) sepia(0.15) saturate(0.9);
+    transition: filter 0.6s;
+  }
+  .home-map:hover iframe {
+    filter: none;
+  }
+
+  /* Letreiro do pensamento: 2ª linha no sentido inverso */
+  .home-thoughts__row--reverse .marquee__track {
+    animation-direction: reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__ring {
+    animation: none;
+  }
+  .home-orbit__pill:hover {
+    transform: none;
+  }
+  /* Sem movimento: as frases quebram em linhas e a cópia do loop some (todas ficam legíveis). */
+  .home-thoughts__row {
+    mask-image: none;
+  }
+  .home-thoughts__row .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    row-gap: 1rem;
+    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .home-thoughts__row .marquee__track[aria-hidden] {
+    display: none;
+  }
+  .home-thoughts__row .marquee__track > span {
+    white-space: normal;
+  }
+}
+/* --- fim Agente Home v2 --- */
+
+/* --- Agente Shell v2 --- */
+/* Header em pílula de vidro, menu mobile, rodapé, hero interno, CTA, WhatsApp, 404, documentos. */
+@layer components {
+  /* Progresso de leitura: escondido por padrão; o @supports de motion.css anima de 0 a 1. */
+  .scroll-progress {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  /* ---------- Header: pílula flutuante ---------- */
+  .site-header {
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .site-header[data-hidden="true"]:not(:focus-within) {
+    transform: translate3d(0, -140%, 0);
+  }
+  .site-pill {
+    background: color-mix(in oklab, var(--paper) 68%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--paper) 70%, transparent) inset,
+      0 10px 30px -18px color-mix(in oklab, var(--forest) 35%, transparent);
+    transition:
+      background-color 0.5s,
+      box-shadow 0.5s;
+  }
+  .site-header[data-scrolled="true"] .site-pill {
+    background: color-mix(in oklab, var(--paper) 84%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--paper) 70%, transparent) inset,
+      0 22px 50px -24px color-mix(in oklab, var(--forest) 45%, transparent);
+  }
+  .nav-pill:hover {
+    background: color-mix(in oklab, var(--forest) 6%, transparent);
+  }
+  /* !important: vence o utilitário text-forest/75 (camada utilities > components). */
+  .nav-pill[aria-current="page"] {
+    background: var(--forest);
+    color: var(--cream) !important;
+  }
+  .site-pill a:focus-visible,
+  .site-pill button:focus-visible,
+  .menu-overlay a:focus-visible,
+  .menu-overlay button:focus-visible,
+  .footer-panel a:focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 70;
+    border-radius: 999px;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transform: translateY(-180%);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Menu mobile em tela cheia (verde-floresta) ---------- */
+  .menu-overlay[data-state="open"] {
+    animation: shell-menu-in 0.8s var(--ease-out-expo) both;
+  }
+  .menu-overlay[data-state="closing"] {
+    animation: shell-menu-out 0.42s var(--ease-in-out-soft) both;
+  }
+  .menu-overlay[data-state="open"] .menu-item {
+    animation: shell-menu-item 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(160ms + var(--i, 0) * 60ms);
+  }
+  .menu-overlay[data-state="closing"] .menu-item {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .menu-link[aria-current="page"] {
+    color: var(--clay-soft) !important;
+  }
+  .menu-link[aria-current="page"] > span:first-child {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  @keyframes shell-menu-in {
+    from {
+      clip-path: circle(0% at calc(100% - 3rem) 2.25rem);
+    }
+    to {
+      clip-path: circle(150% at calc(100% - 3rem) 2.25rem);
+    }
+  }
+  @keyframes shell-menu-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes shell-menu-item {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 36px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- Anéis decorativos sobre fundo escuro ---------- */
+  .page-hero--dark .ring,
+  .cta-band .ring,
+  .nf-zero .ring {
+    background: conic-gradient(
+      var(--clay) calc(var(--p, 70) * 1%),
+      color-mix(in oklab, var(--cream) 12%, transparent) 0
+    );
+  }
+
+  /* ---------- Hero interno ---------- */
+  .page-hero__rings {
+    width: clamp(22rem, 30vw, 30rem);
+    aspect-ratio: 1;
+  }
+  .page-hero__ring-a {
+    animation: shell-spin 70s linear infinite;
+  }
+  .page-hero__ring-b {
+    animation: shell-spin 45s linear infinite reverse;
+  }
+  @keyframes shell-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band__rings {
+    width: clamp(20rem, 44vw, 42rem);
+    aspect-ratio: 1;
+    right: -18%;
+    bottom: -22%;
+    opacity: 0.55;
+    animation: shell-spin 90s linear infinite;
+  }
+  @media (min-width: 1024px) {
+    .cta-band__rings {
+      right: -4%;
+      bottom: auto;
+      top: 50%;
+      translate: 0 -50%;
+      opacity: 0.9;
+    }
+  }
+  .btn-glass {
+    background: color-mix(in oklab, var(--cream) 8%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .wa-float__btn {
+    box-shadow: 0 18px 40px -16px color-mix(in oklab, var(--forest) 70%, transparent);
+    transition:
+      background-color 0.4s,
+      transform 0.6s var(--ease-out-expo);
+  }
+  .wa-float__btn::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    border: 1.5px solid color-mix(in oklab, var(--clay) 70%, transparent);
+    animation: shell-halo 2.8s ease-out infinite;
+  }
+  .wa-float:hover .wa-float__btn,
+  .wa-float:focus-visible .wa-float__btn {
+    background: var(--clay);
+    transform: scale(1.05);
+  }
+  .wa-float:focus-visible {
+    outline: none;
+  }
+  .wa-float:focus-visible .wa-float__btn {
+    outline: 2px solid var(--clay);
+    outline-offset: 4px;
+  }
+  .wa-float__label {
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+    pointer-events: none;
+    transition:
+      opacity 0.4s,
+      transform 0.6s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .wa-float:hover .wa-float__label {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .wa-float:focus-visible .wa-float__label {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes shell-halo {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Rodapé ---------- */
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: color-mix(in oklab, var(--cream) 55%, transparent);
+  }
+  .footer-link {
+    background-image: linear-gradient(var(--clay-soft), var(--clay-soft));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    padding-bottom: 2px;
+    transition: background-size 0.6s var(--ease-out-expo);
+  }
+  .footer-link:hover,
+  .footer-link:focus-visible,
+  a:hover > .footer-link {
+    background-size: 100% 1px;
+  }
+  /* Assinatura gigante cortada na base (texto via CSS, fora do HTML) */
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3.6rem, 14.5vw, 15rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    text-align: center;
+    white-space: nowrap;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    margin-bottom: -0.14em;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--cream) 16%, transparent), transparent 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .footer-wordmark::before {
+    content: "Marcela\00a0";
+  }
+  .footer-wordmark::after {
+    content: "Verbena";
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- 404 ---------- */
+  .nf-digits {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.04em;
+    font-size: clamp(7rem, 22vw, 16rem);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+  }
+  @media (min-width: 1024px) {
+    .nf-digits {
+      justify-content: flex-end;
+    }
+  }
+  .nf-zero {
+    width: 0.74em;
+    height: 0.74em;
+    margin-inline: 0.05em;
+  }
+  .nf-ring {
+    animation: shell-spin 24s linear infinite;
+  }
+  .nf-ring-inner {
+    animation: shell-spin 16s linear infinite reverse;
+  }
+
+  /* ---------- Documentos institucionais ---------- */
+  .legal-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .legal-body a {
+    color: var(--forest);
+    text-decoration: underline;
+    text-decoration-color: var(--clay);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    background-image: none;
+  }
+  .legal-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Fora de @layer para vencer o `.btn` (também sem camada) definido acima. */
+.btn.shell-cta {
+  padding: 0.8rem 1.3rem;
+}
+
+/* WhatsApp flutuante aparece depois de ~1 tela de rolagem (onde houver suporte). */
+@supports (animation-timeline: scroll()) {
+  .wa-float {
+    animation: shell-wa-appear linear both;
+    animation-timeline: scroll(root);
+    animation-range: 40vh 70vh;
+  }
+  @keyframes shell-wa-appear {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 16px, 0) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header[data-hidden="true"]:not(:focus-within) {
+    transform: none;
+  }
+  .wa-float,
+  .wa-float__btn::before,
+  .menu-overlay[data-state],
+  .page-hero__ring-a,
+  .page-hero__ring-b,
+  .cta-band__rings,
+  .nf-ring,
+  .nf-ring-inner {
+    animation: none !important;
+  }
+  .menu-overlay[data-state="open"] .menu-item {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+/* --- fim Agente Shell v2 --- */
+
+/* --- Agente Institucional v2 --- */
+/* /sobre, /abordagem, /responsividade-biologica, /relive-med-clinic, /agendar (components/institutional). */
+@layer components {
+  /* Terracota profunda: permite texto pequeno em creme com contraste AA. */
+  .inst-clay-deep {
+    background: oklch(50% 0.13 40);
+    color: var(--cream);
+  }
+
+  /* Rail de capítulos: foco visível ao rolar pelo teclado. */
+  .inst-rail:focus-visible {
+    outline: 2px solid var(--clay-soft);
+    outline-offset: 6px;
+  }
+
+  /* Cards empilhados: sombra para separar a pilha. */
+  .inst-stack__card {
+    box-shadow:
+      0 -1px 0 color-mix(in oklab, var(--forest) 6%, transparent),
+      0 30px 70px -40px color-mix(in oklab, var(--forest) 55%, transparent);
+  }
+
+  /* Grade de pontos atrás da curva (decorativa). */
+  .inst-dots {
+    background-image: radial-gradient(color-mix(in oklab, var(--cream) 16%, transparent) 1px, transparent 1.6px);
+    background-size: 26px 26px;
+  }
+
+  /* CTA grande de WhatsApp (/agendar). */
+  .inst-wa-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 999px;
+    padding: 0.85rem 2rem 0.85rem 0.85rem;
+    background: oklch(52% 0.14 40);
+    color: var(--cream);
+    box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--clay) 80%, transparent);
+    transition:
+      background 0.4s,
+      transform 0.6s var(--ease-out-expo);
+  }
+  .inst-wa-cta:hover {
+    background: var(--moss);
+    transform: translateY(-3px);
+  }
+  .inst-wa-cta:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 4px;
+  }
+  .inst-wa-cta__icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 999px;
+    background: var(--cream);
+    color: oklch(48% 0.13 40);
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .inst-wa-cta:hover .inst-wa-cta__icon {
+    transform: rotate(-12deg) scale(1.05);
+  }
+
+  /* FAQ em cards com <details>: sem marcador nativo; ícone gira; card aberto fica sálvia. */
+  .inst-faq {
+    transition: background 0.4s;
+  }
+  .inst-faq > summary {
+    list-style: none;
+  }
+  .inst-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+  .inst-faq[open] {
+    background: var(--sage-soft);
+  }
+  .inst-faq__icon {
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      background 0.4s,
+      color 0.4s;
+  }
+  .inst-faq[open] .inst-faq__icon {
+    transform: rotate(45deg);
+    background: var(--moss);
+    color: var(--cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inst-wa-cta,
+  .inst-wa-cta__icon {
+    transition: none;
+  }
+  .inst-wa-cta:hover,
+  .inst-wa-cta:hover .inst-wa-cta__icon {
+    transform: none;
+  }
+}
+/* --- fim Agente Institucional v2 --- */
+
+/* --- Agente Conteúdo v2 --- */
+/* Artigos (/artigos, /artigos/[slug]) e áreas (/areas-de-atuacao, /areas/[slug]).
+ * Fora de @layer de propósito: precisa vencer utilitários/componentes quando necessário. */
+
+/* Tons das áreas: superfície + variáveis da composição (--m1 acento, --m2 contraponto, --m3 traço).
+ * Texto sobre cada tom: TONE_INK em components/areas/theme.ts (AA verificado). */
+.tone-cream {
+  --m1: var(--clay);
+  --m2: var(--sage);
+  --m3: var(--moss);
+  background:
+    radial-gradient(70% 90% at 92% 8%, color-mix(in oklab, var(--blush) 85%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, var(--paper) 0%, var(--cream) 55%, oklch(93% 0.025 80) 100%);
+}
+.tone-sage {
+  --m1: var(--moss);
+  --m2: var(--paper);
+  --m3: var(--clay);
+  background:
+    radial-gradient(70% 90% at 88% 0%, color-mix(in oklab, var(--paper) 70%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, var(--sage-soft) 0%, oklch(85% 0.04 145) 100%);
+}
+.tone-blush {
+  --m1: var(--clay);
+  --m2: var(--paper);
+  --m3: var(--moss);
+  background:
+    radial-gradient(70% 90% at 90% 5%, color-mix(in oklab, var(--paper) 75%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, oklch(95% 0.022 45) 0%, var(--blush) 55%, oklch(86% 0.05 40) 100%);
+}
+.tone-clay {
+  --m1: var(--clay-soft);
+  --m2: oklch(66% 0.14 42);
+  --m3: var(--forest);
+  background:
+    radial-gradient(70% 90% at 88% 5%, color-mix(in oklab, var(--clay-soft) 75%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, oklch(80% 0.09 52) 0%, oklch(72% 0.12 46) 60%, oklch(67% 0.13 43) 100%);
+}
+.tone-moss {
+  --m1: var(--clay);
+  --m2: var(--sage);
+  --m3: var(--cream);
+  background:
+    radial-gradient(60% 80% at 88% 8%, color-mix(in oklab, var(--sage) 35%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, oklch(36% 0.05 158) 0%, var(--moss) 100%);
+}
+.tone-forest {
+  --m1: var(--sage);
+  --m2: var(--clay);
+  --m3: var(--cream);
+  background:
+    radial-gradient(60% 80% at 88% 8%, color-mix(in oklab, var(--clay) 28%, transparent) 0%, transparent 70%),
+    var(--forest);
+}
+
+/* Composição: leve "respiro" no hover do card. */
+.area-motif {
+  transform-origin: 75% 50%;
+  transition: transform 1.4s var(--ease-out-expo);
+}
+.group:hover .area-motif {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* Seta em círculo sobre tons escuros: inverte para creme. */
+:is(.tone-moss, .tone-forest) .arrow-dot {
+  background: var(--cream);
+  color: var(--forest);
+}
+.group:hover :is(.tone-moss, .tone-forest) .arrow-dot {
+  background: var(--clay);
+  color: var(--cream);
+}
+
+/* ---------- /artigos ---------- */
+.library-search {
+  transition: box-shadow 0.4s var(--ease-out-expo);
+}
+.library-search:focus-within {
+  box-shadow: 0 0 0 2px var(--clay);
+}
+.library-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.planned-card__dot {
+  border: 2px dashed var(--clay);
+}
+
+/* ---------- /artigos/[slug] ---------- */
+.article-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.8vw, 4.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+.article-hero__motif {
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%);
+  mask-image: linear-gradient(to left, #000 35%, transparent 95%);
+}
+@media (min-width: 768px) {
+  .article-hero__motif {
+    opacity: 0.8;
+  }
+}
+
+/* Corpo de leitura: Geist 18px, 68ch, entrelinha generosa; h2 em Bricolage. */
+.article-body {
+  counter-reset: article-section;
+}
+.article-p,
+.article-list {
+  max-width: 68ch;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: color-mix(in oklab, var(--forest) 86%, transparent);
+  text-wrap: pretty;
+}
+.article-h2 {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.article-section.is-numbered > h2 {
+  counter-increment: article-section;
+}
+/* Pílula numerada antes de cada h2 (contador CSS — nenhum texto extra no HTML). */
+.article-section.is-numbered > h2::before {
+  content: counter(article-section, decimal-leading-zero);
+  display: flex;
+  width: fit-content;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--moss);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.article-link {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in oklab, var(--clay) 55%, transparent);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.3s;
+}
+.article-link:hover {
+  text-decoration-color: var(--clay);
+}
+
+/* "Resposta rápida": card sálvia. */
+.quick-answer {
+  padding: 1.75rem;
+}
+@media (min-width: 768px) {
+  .quick-answer {
+    padding: 2.25rem 2.5rem 2.5rem;
+  }
+}
+.quick-answer__title {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  background: var(--paper);
+}
+.quick-answer > p {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+/* FAQ (<details> nativo): abre com fade; respostas sempre no HTML. */
+.faq-item > summary:focus-visible,
+.article-toc a:focus-visible,
+details > summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 1rem;
+}
+.faq-item[open] > .faq-answer {
+  animation: content-faq-open 0.6s var(--ease-out-expo) both;
+}
+@keyframes content-faq-open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.article-toc__list {
+  scrollbar-width: thin;
+}
+
+/* ---------- Atlas /areas-de-atuacao ---------- */
+.area-tile__reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .area-tile__reveal {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s var(--ease-out-expo),
+      opacity 0.5s var(--ease-out-expo);
+  }
+  .area-tile:hover .area-tile__reveal,
+  .area-tile:focus-visible .area-tile__reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* ---------- Faixas (rails) ---------- */
+.content-rail {
+  grid-auto-columns: minmax(84%, 1fr);
+}
+.rail-areas {
+  grid-auto-columns: minmax(62%, 1fr);
+}
+@media (min-width: 768px) {
+  .content-rail {
+    grid-auto-columns: minmax(46%, 1fr);
+  }
+  .rail-areas {
+    grid-auto-columns: minmax(30%, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .content-rail {
+    grid-auto-columns: minmax(31.5%, 1fr);
+  }
+  .rail-areas {
+    grid-auto-columns: minmax(19%, 1fr);
+  }
+}
+/* Espaço para a sombra do .lift não ser cortada pelo overflow da faixa. */
+.content-rail,
+.rail-areas {
+  padding-top: 0.75rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: -1.75rem;
+}
+.rail:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 4px;
+  border-radius: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .area-motif {
+    transform: none;
+  }
+  .faq-item[open] > .faq-answer {
+    animation: none;
+  }
+  .area-tile__reveal {
+    transition: none !important;
+  }
+}
+/* --- fim Agente Conteúdo v2 --- */

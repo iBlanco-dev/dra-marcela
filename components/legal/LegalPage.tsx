@@ -47,39 +47,48 @@ export function LegalPage({
   return (
     <>
       <Breadcrumb items={crumbs} />
-      <PageHero eyebrow={eyebrow} title={title} lead={lead} />
+      <PageHero eyebrow={eyebrow} title={title} lead={lead}>
+        <p className="tag bg-paper text-forest">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-clay" />
+          Última atualização: {updatedAt}
+        </p>
+      </PageHero>
       <section className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {toc.length > 0 && (
-            <aside className="hidden lg:col-span-3 lg:block">
+            <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
               <div className="sticky top-28">
                 <LegalToc items={toc} />
               </div>
             </aside>
           )}
 
-          <div className="min-w-0 lg:col-span-8 lg:col-start-5">
-            <p className="flex items-center gap-3 text-sm text-muted-foreground">
-              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
-              Última atualização: {updatedAt}
-            </p>
-
+          <div className={`min-w-0 ${toc.length > 0 ? "lg:col-span-8 xl:col-span-9" : "lg:col-span-12"}`}>
             {toc.length > 0 && (
-              <details className="legal-details group mt-8 rounded-sm border border-border bg-sand/60 lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm text-foreground">
-                  <span className="eyebrow text-foreground/80">Neste documento · {toc.length} seções</span>
-                  <span aria-hidden="true" className="text-gold transition-transform duration-300 group-open:rotate-45">
+              <details className="legal-details card-sage group overflow-hidden lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-sm font-medium text-forest">
+                  <span>Neste documento · {toc.length} seções</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-open:rotate-45"
+                  >
                     +
                   </span>
                 </summary>
-                <ol className="space-y-2 border-t border-border px-5 py-4 text-sm">
+                <ol className="grid gap-1 px-3 pb-4 text-sm">
                   {toc.map((it) => (
                     <li key={it.id}>
-                      <a href={`#${it.id}`} className="flex gap-3 text-muted-foreground hover:text-foreground">
-                        <span aria-hidden="true" className="w-5 shrink-0 text-[0.7rem] tabular-nums text-gold-deep pt-[0.15rem]">
-                          {it.num.padStart(2, "0")}
+                      <a
+                        href={`#${it.id}`}
+                        className="flex items-start gap-3 rounded-2xl px-3 py-2.5 text-forest/80 transition-colors hover:bg-paper hover:text-forest"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-paper text-[0.7rem] tabular-nums text-moss"
+                        >
+                          {it.num || "•"}
                         </span>
-                        {it.label}
+                        <span className="pt-0.5">{it.label}</span>
                       </a>
                     </li>
                   ))}
@@ -87,13 +96,16 @@ export function LegalPage({
               </details>
             )}
 
-            <div className="legal-body mt-12 max-w-[68ch] space-y-14 text-[1.05rem] leading-[1.8] text-muted-foreground">
+            <div className="legal-body mt-6 space-y-4 text-[1.05rem] leading-[1.8] text-muted-foreground lg:mt-0">
               {children}
             </div>
 
-            <div className="mt-16 max-w-[68ch] border-l-2 border-gold/60 bg-sand/60 py-6 pl-6 pr-6 text-sm italic leading-relaxed text-muted-foreground">
-              Documento em versão inicial, sujeito a revisão editorial e jurídica. Em caso de dúvida sobre qualquer ponto deste
-              texto, entre em contato pelos canais indicados na página de agendamento.
+            <div className="card-blush mt-6 flex gap-4 p-7 text-sm leading-relaxed text-forest/80 md:p-9">
+              <span aria-hidden="true" className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-clay" />
+              <p>
+                Documento em versão inicial, sujeito a revisão editorial e jurídica. Em caso de dúvida sobre qualquer ponto
+                deste texto, entre em contato pelos canais indicados na página de agendamento.
+              </p>
             </div>
           </div>
         </div>
@@ -102,14 +114,14 @@ export function LegalPage({
   );
 }
 
-/** Seção numerada de um documento institucional (numeral vazado à esquerda; o h2 mantém "1. Título"). */
+/** Seção numerada de um documento institucional, em card (número em bolinha; o h2 mantém "1. Título"). */
 export function LegalSection({ title, children }: { title: ReactNode; children: ReactNode }) {
   const parsed = parseTitle(title);
   if (!parsed) {
     return (
-      <div>
-        <h2 className="font-serif text-2xl md:text-3xl text-foreground">{title}</h2>
-        <div className="mt-4 space-y-4">{children}</div>
+      <div className="card-soft p-7 md:p-10">
+        <h2 className="display-md text-forest">{title}</h2>
+        <div className="mt-5 space-y-4">{children}</div>
       </div>
     );
   }
@@ -118,18 +130,23 @@ export function LegalSection({ title, children }: { title: ReactNode; children: 
       id={parsed.id}
       aria-labelledby={`${parsed.id}-h`}
       data-reveal="fade"
-      className="legal-section grid scroll-mt-28 grid-cols-[2.75rem_1fr] gap-x-4 border-t border-border pt-8 md:grid-cols-[4.5rem_1fr] md:gap-x-6"
+      className="legal-section card-soft scroll-mt-28 p-7 md:p-10"
     >
-      <span aria-hidden="true" className="numeral-outline select-none text-[2.6rem] leading-none md:text-6xl">
-        {parsed.num.padStart(2, "0")}
-      </span>
-      <div className="min-w-0">
-        <h2 id={`${parsed.id}-h`} className="font-serif text-2xl leading-tight text-foreground md:text-3xl">
+      <div className="flex items-start gap-4 md:gap-5">
+        {parsed.num && (
+          <span
+            aria-hidden="true"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-soft font-display text-base font-medium tabular-nums text-moss md:h-12 md:w-12 md:text-lg"
+          >
+            {parsed.num.padStart(2, "0")}
+          </span>
+        )}
+        <h2 id={`${parsed.id}-h`} className="display-md pt-1 text-forest md:pt-1.5">
           {parsed.num && <span className="sr-only">{parsed.num}. </span>}
           {parsed.label}
         </h2>
-        <div className="mt-4 space-y-4">{children}</div>
       </div>
+      <div className="mt-5 space-y-4 md:mt-6 md:pl-[4.25rem]">{children}</div>
     </section>
   );
 }

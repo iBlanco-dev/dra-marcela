@@ -14,48 +14,49 @@ import { blockText, isH2, isQuickAnswer, sectionAnchors } from "./reading";
  *
  * Também suporta h3, listas, links, strong/em e imagens do Sanity para conteúdo novo.
  *
- * Redesign: cada h2 ganha um `id` (âncora do sumário — ver reading.ts), a seção
- * "Resposta rápida" vira um destaque, a primeira seção comum recebe capitular e
- * os h2 são numerados via contador CSS (sem texto extra no HTML). CSS em app/motion.css.
+ * Redesign v2: cada h2 ganha um `id` (âncora do sumário — ver reading.ts), a seção
+ * "Resposta rápida" vira um card sálvia e os h2 recebem uma pílula numerada via contador
+ * CSS (sem texto extra no HTML). Leitura: Geist 18px, 68ch, entrelinha 1.8.
+ * CSS no bloco "Agente Conteúdo v2" de app/v2.css.
  */
 
 type Block = TypedObject & { style?: string };
 
 const components: PortableTextComponents = {
   block: {
-    h2: ({ children }) => <h2 className="font-serif text-3xl md:text-4xl text-foreground leading-tight">{children}</h2>,
-    h3: ({ children }) => <h3 className="font-serif text-2xl md:text-3xl text-foreground leading-tight">{children}</h3>,
-    h4: ({ children }) => <h4 className="font-serif text-xl md:text-2xl text-foreground leading-tight">{children}</h4>,
-    normal: ({ children }) => <p className="text-lg text-muted-foreground leading-relaxed">{children}</p>,
+    h2: ({ children }) => <h2 className="article-h2">{children}</h2>,
+    h3: ({ children }) => <h3 className="pt-2 text-[1.35rem] leading-tight text-forest md:text-[1.6rem]">{children}</h3>,
+    h4: ({ children }) => <h4 className="text-lg leading-tight text-forest md:text-xl">{children}</h4>,
+    normal: ({ children }) => <p className="article-p">{children}</p>,
     blockquote: ({ children }) => (
-      <blockquote className="border-l-2 border-gold pl-6 font-serif text-2xl italic text-foreground leading-snug">
+      <blockquote className="card-blush max-w-[68ch] px-7 py-6 font-accent text-2xl leading-snug text-forest md:text-[1.75rem]">
         {children}
       </blockquote>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="list-disc pl-6 space-y-2 text-lg text-muted-foreground leading-relaxed">{children}</ul>
+      <ul className="article-list list-disc space-y-2 pl-6 marker:text-clay">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal pl-6 space-y-2 text-lg text-muted-foreground leading-relaxed">{children}</ol>
+      <ol className="article-list list-decimal space-y-2 pl-6 marker:text-forest/60">{children}</ol>
     ),
   },
   listItem: ({ children }) => <li>{children}</li>,
   marks: {
-    strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
+    strong: ({ children }) => <strong className="font-semibold text-forest">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     link: ({ value, children }) => {
       const href: string = (value as { href?: string } | undefined)?.href ?? "#";
       if (href.startsWith("/") || href.startsWith("#")) {
         return (
-          <Link href={href} className="text-foreground gold-underline">
+          <Link href={href} className="article-link">
             {children}
           </Link>
         );
       }
       return (
-        <a href={href} target="_blank" rel="noreferrer" className="text-foreground gold-underline">
+        <a href={href} target="_blank" rel="noreferrer" className="article-link">
           {children}
         </a>
       );
@@ -109,7 +110,7 @@ function SanityImage({ value }: { value: SanityImageValue }) {
         height={img.height}
         alt={value.alt ?? ""}
         sizes="(min-width: 1024px) 66vw, 100vw"
-        className="w-full h-auto rounded-sm"
+        className="h-auto w-full rounded-[1.5rem]"
       />
       {value.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{value.caption}</figcaption>}
     </figure>
@@ -133,11 +134,11 @@ function withAnchor(id: string, quick: boolean): PortableTextComponents {
       ...(components.block as object),
       h2: ({ children }) =>
         quick ? (
-          <h2 id={id} className="quick-answer__title eyebrow scroll-mt-32 text-cocoa">
+          <h2 id={id} className="quick-answer__title tag scroll-mt-32">
             {children}
           </h2>
         ) : (
-          <h2 id={id} className="scroll-mt-32 font-serif text-3xl md:text-4xl text-foreground leading-tight text-balance">
+          <h2 id={id} className="article-h2 scroll-mt-32">
             {children}
           </h2>
         ),
@@ -150,25 +151,19 @@ export function ArticleBody({ value }: { value: TypedObject[] }) {
   const groups = groupByH2(blocks);
   const anchors = sectionAnchors(blocks);
 
-  // Metadados de cada grupo calculados antes do JSX (âncora, destaque, capitular).
+  // Metadados de cada grupo calculados antes do JSX (âncora, destaque).
   const sections: { group: Block[]; anchorId: string | null; cls: string; quick: boolean }[] = [];
   let h2Index = 0;
-  let dropCapDone = false;
   for (const group of groups) {
     const head = group[0];
     const anchor = isH2(head) ? anchors[h2Index++] : null;
     const quick = Boolean(anchor && isQuickAnswer(blockText(head)));
-    const hasParagraph = group.some((b) => b._type === "block" && (b.style ?? "normal") === "normal");
-    const dropCap = !quick && !dropCapDone && hasParagraph;
-    if (dropCap) dropCapDone = true;
-    const cls = quick
-      ? "quick-answer grain space-y-4"
-      : `article-section space-y-4${anchor ? " is-numbered" : ""}${dropCap ? " has-dropcap" : ""}`;
+    const cls = quick ? "quick-answer card-sage space-y-4" : `article-section space-y-5${anchor ? " is-numbered" : ""}`;
     sections.push({ group, anchorId: anchor?.id ?? null, cls, quick });
   }
 
   return (
-    <div className="article-body space-y-12">
+    <div className="article-body space-y-14">
       {sections.map(({ group, anchorId, cls, quick }, i) => (
         <div key={group[0]._key ?? i} className={cls}>
           <PortableText value={group} components={anchorId ? withAnchor(anchorId, quick) : components} />

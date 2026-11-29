@@ -1,15 +1,6 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Area, ArticleSummary } from "@/lib/content";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const dateFmt = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-function formatDate(iso: string | null) {
-  if (!iso) return null;
-  const date = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-  return Number.isNaN(date.getTime()) ? null : dateFmt.format(date);
-}
+import { ArticleCard } from "@/components/articles/ArticleCard";
+import { ButtonLink } from "@/components/ui/Button";
 
 /**
  * Os 3 artigos revisados mais recentes (data de atualização/publicação, desempate pela ordem editorial).
@@ -35,50 +26,30 @@ export function BlogSection({
   const areaTitle = (slug: string | null) => areas.find((a) => a.slug === slug)?.title ?? "Saúde e metabolismo";
 
   return (
-    <section className="container-editorial mt-24 md:mt-36">
-      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading
-          eyebrow="Do blog"
-          title="Leituras para compreender o próprio corpo."
-          lead="Artigos de educação em saúde, com revisão médica, sobre metabolismo, músculo, sono, menopausa e longevidade."
-        />
-        <Link href="/artigos" className="group inline-flex items-center gap-2 text-sm text-foreground">
-          <span className="link-grow">Ver todos os artigos</span>
-          <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-        </Link>
+    <section aria-labelledby="blog-title" className="container-editorial mt-24 md:mt-32">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p data-reveal="fade" className="tag tag-dot">
+            Do blog
+          </p>
+          <h2 id="blog-title" data-reveal style={{ ["--d" as string]: "80ms" }} className="display-lg mt-6 text-balance">
+            Leituras para compreender o próprio <em className="text-clay">corpo</em>.
+          </h2>
+          <p data-reveal style={{ ["--d" as string]: "160ms" }} className="lead mt-6">
+            Artigos de educação em saúde, com revisão médica, sobre metabolismo, músculo, sono, menopausa e longevidade.
+          </p>
+        </div>
+        <ButtonLink href="/artigos" variant="outline">
+          Ver todos os artigos
+        </ButtonLink>
       </div>
 
-      <ul data-stagger className="grid gap-px overflow-hidden rounded-sm border border-border bg-border lg:grid-cols-3">
-        {articles.map((a, i) => {
-          const date = formatDate(a.dateModified ?? a.datePublished);
-          return (
-            <li key={a.slug} style={{ ["--i" as string]: i }} className="bg-background">
-              <Link
-                href={`/artigos/${a.slug}`}
-                className="blog-card group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-sand/70 md:p-10"
-              >
-                <span className="flex items-center justify-between gap-4">
-                  <span className="eyebrow text-[0.62rem] text-cocoa/80">{areaTitle(a.areaSlug)}</span>
-                  <span aria-hidden="true" className="numeral-outline text-4xl leading-none">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </span>
-                <h3 className="mt-10 font-serif text-2xl leading-snug text-foreground text-balance md:text-[1.7rem]">
-                  {a.title}
-                </h3>
-                <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                <span className="mt-auto flex items-center justify-between gap-4 pt-10 text-xs text-muted-foreground">
-                  {date ? <span>Atualizado em {date}</span> : <span />}
-                  <span className="inline-flex items-center gap-2 text-foreground">
-                    <span className="link-grow">Ler artigo</span>
-                    <ArrowRight size={13} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </span>
-                <span aria-hidden="true" className="blog-card__line" />
-              </Link>
-            </li>
-          );
-        })}
+      <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
+        {articles.map((a, i) => (
+          <li key={a.slug} style={{ ["--i" as string]: i }}>
+            <ArticleCard article={a} areaTitle={areaTitle(a.areaSlug)} headingLevel="h3" showCta index={i + 1} />
+          </li>
+        ))}
       </ul>
     </section>
   );

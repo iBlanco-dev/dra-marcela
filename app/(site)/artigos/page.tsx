@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { ArticleLibrary, type LibraryFilter, type LibraryItem } from "@/components/articles/ArticleLibrary";
 import { readingMinutes } from "@/components/articles/reading";
@@ -7,11 +7,8 @@ import { normalizeSearch } from "@/components/articles/search";
 import { AreaPanel } from "@/components/areas/AreaMotif";
 import { areaTheme, TONE_INK } from "@/components/areas/theme";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
-import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CountUp } from "@/components/ui/CountUp";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { ResponseCurve } from "@/components/ui/ResponseCurve";
 import { getArticle, getArticleSummaries, getAreas } from "@/lib/content";
 import { graph, itemListNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -63,7 +60,12 @@ export default async function ArticlesPage() {
 
   // Destaque: o primeiro texto da ordem editorial (pilar da biblioteca).
   const featured = summaries[0];
-  const featuredTheme = areaTheme(featured?.areaSlug);
+  // O hero já é escuro: um destaque de tom escuro vira terracota para alternar as superfícies.
+  const baseFeaturedTheme = areaTheme(featured?.areaSlug);
+  const featuredTheme = TONE_INK[baseFeaturedTheme.tone].dark
+    ? { ...baseFeaturedTheme, tone: "clay" as const }
+    : baseFeaturedTheme;
+  const featuredInk = TONE_INK[featuredTheme.tone];
 
   const items: LibraryItem[] = summaries.map((s, i) => {
     const full = articles[i];
@@ -87,6 +89,8 @@ export default async function ArticlesPage() {
           headingLevel="h2"
           showCta
           minutes={minutesOf.get(s.slug)}
+          // Ritmo visual: 1 em cada 7 cards vira um tile inteiro no tom da área.
+          variant={i % 7 === 3 ? "tone" : "soft"}
         />
       ),
     };
@@ -116,112 +120,146 @@ export default async function ArticlesPage() {
     }),
   );
 
+  const stats = [
+    { n: summaries.length, label: "artigos publicados" },
+    { n: filters.length + (summaries.some((s) => !s.areaSlug) ? 1 : 0), label: "temas" },
+    { n: planned.length, label: "em preparação" },
+  ];
+
+  const hero = (
+    <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div className="lg:col-span-8">
+        <p className="tag tag-dark tag-dot intro-fade">Caderno de Responsividade</p>
+        <h1 className="display-xl mt-6 max-w-4xl text-balance">
+          <span className="intro-line">
+            <span style={{ ["--d" as string]: "60ms" }}>
+              Artigos da <em className="text-clay-soft">Dra. Marcela</em>
+            </span>
+          </span>
+        </h1>
+        <p
+          className="intro-fade mt-6 max-w-2xl text-lg leading-relaxed text-cream/75 md:text-xl"
+          style={{ ["--d" as string]: "180ms" }}
+        >
+          Ciência, metabolismo e vida real. Uma biblioteca em construção — cada texto é revisado clinicamente antes da
+          publicação.
+        </p>
+      </div>
+      <dl className="intro-fade flex flex-wrap gap-2 lg:col-span-4 lg:justify-end" style={{ ["--d" as string]: "240ms" }}>
+        {stats.map((s) => (
+          <div key={s.label} className="glass-dark flex flex-col-reverse rounded-[1.25rem] px-4 py-3">
+            <dt className="mt-1 text-xs text-cream/70">{s.label}</dt>
+            <dd className="font-display text-3xl leading-none tabular-nums">{s.n}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+
+  const featuredBlock = featured ? (
+    <section aria-labelledby="destaque" className="container-editorial mt-6 md:mt-8">
+      <div className="bento">
+        <Link href={`/artigos/${featured.slug}`} className="group lift block rounded-[1.75rem] md:col-span-6 lg:col-span-4">
+          <AreaPanel
+            theme={featuredTheme}
+            aspect={null}
+            className="flex h-full min-h-[26rem] flex-col md:min-h-[32rem]"
+            motifClassName="opacity-70 [mask-image:linear-gradient(to_right,transparent_35%,#000_80%)]"
+          >
+            <div className="flex h-full flex-col p-7 md:p-12">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={featuredInk.dark ? "tag tag-dark" : "tag glass text-forest"}>Comece por aqui</span>
+                <span className={`inline-flex items-center gap-1.5 text-sm ${featuredInk.muted}`}>
+                  <Clock size={13} aria-hidden="true" />
+                  {minutesOf.get(featured.slug)} min de leitura
+                </span>
+              </div>
+              <div className="mt-auto max-w-2xl pt-16">
+                <p className={`text-sm font-medium ${featuredInk.muted}`}>
+                  {featured.areaSlug ? areaTitle.get(featured.areaSlug) : RB}
+                </p>
+                <h2 id="destaque" className="display-lg mt-3 text-balance">
+                  {featured.title}
+                </h2>
+                <p className={`mt-5 max-w-xl text-lg leading-relaxed text-pretty ${featuredInk.muted}`}>{featured.excerpt}</p>
+                <span className="mt-8 inline-flex items-center gap-3 font-medium">
+                  Ler o texto de abertura
+                  <span aria-hidden="true" className="arrow-dot">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </AreaPanel>
+        </Link>
+        <aside className="card-sage relative isolate flex flex-col justify-between overflow-hidden p-7 md:col-span-6 md:p-10 lg:col-span-2">
+          <div aria-hidden="true" className="orb orb-clay -bottom-24 -right-20 -z-10 size-64 opacity-40" />
+          <p className="tag self-start">O fio condutor</p>
+          <p className="mt-10 font-display text-2xl leading-[1.15] tracking-[-0.03em] text-forest text-balance md:text-[1.75rem]">
+            Um fio conecta todos os textos: a capacidade do organismo de responder, adaptar-se, recuperar-se e
+            encontrar o caminho de volta ao equilíbrio.
+          </p>
+          <Link href="/responsividade-biologica" className="btn btn-primary mt-10 self-start">
+            Entender o conceito
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </aside>
+      </div>
+    </section>
+  ) : null;
+
   return (
     <>
       <JsonLd data={jsonLd} />
       <Breadcrumb items={crumbs} />
-      <PageHero
-        eyebrow="Caderno de Responsividade"
-        title="Artigos da Dra. Marcela"
-        lead="Ciência, metabolismo e vida real. Uma biblioteca em construção — cada texto é revisado clinicamente antes da publicação."
-        aside={
-          <dl className="intro-fade grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-border bg-border" style={{ ["--d" as string]: "200ms" }}>
-            {[
-              { n: summaries.length, label: "artigos publicados" },
-              { n: filters.length + (summaries.some((s) => !s.areaSlug) ? 1 : 0), label: "temas" },
-              { n: planned.length, label: "em preparação" },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col-reverse bg-background p-5 md:p-6">
-                <dt className="mt-2 text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
-                <dd className="font-serif text-4xl leading-none text-foreground md:text-5xl">
-                  <CountUp to={s.n} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        }
-      />
-
-      {featured && (
-        <section aria-labelledby="destaque" className="container-editorial mb-20">
-          <Link
-            href={`/artigos/${featured.slug}`}
-            className="group grid overflow-hidden rounded-sm border border-border bg-sand/40 md:grid-cols-12"
-          >
-            <AreaPanel
-              theme={featuredTheme}
-              aspect={null}
-              frameClassName=""
-              className="img-zoom aspect-[16/9] md:col-span-6 md:aspect-auto md:min-h-[26rem]"
-            >
-              <div className="flex h-full flex-col justify-between p-6 md:p-8">
-                <span className="self-start rounded-full bg-bone/90 px-3 py-1 text-[0.62rem] uppercase tracking-[0.2em] text-graphite">
-                  Comece por aqui
-                </span>
-                <ResponseCurve mode="load" tone={TONE_INK[featuredTheme.tone].dark ? "light" : "gold"} className="w-full opacity-80" />
-              </div>
-            </AreaPanel>
-            <div className="flex flex-col justify-center p-8 md:col-span-6 md:p-12">
-              <p className="eyebrow flex flex-wrap items-center gap-3">
-                <span>{featured.areaSlug ? areaTitle.get(featured.areaSlug) : RB}</span>
-                <span aria-hidden="true" className="h-px w-6 bg-gold/60" />
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock size={12} aria-hidden="true" className="text-gold" />
-                  {minutesOf.get(featured.slug)} min de leitura
-                </span>
-              </p>
-              <h2 id="destaque" className="mt-5 font-serif text-3xl leading-[1.08] text-foreground text-balance md:text-5xl">
-                <span className="link-grow">{featured.title}</span>
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">{featured.excerpt}</p>
-              <span className="mt-8 inline-flex items-center gap-2 text-sm text-foreground">
-                <span className="gold-underline">Ler o texto de abertura</span>
-                <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </div>
-          </Link>
-        </section>
-      )}
-
-      <ArticleLibrary items={items} filters={filters} featuredSlug={featured?.slug} />
+      <div className="mt-6">
+        <ArticleLibrary
+          items={items}
+          filters={filters}
+          featuredSlug={featured?.slug}
+          hero={hero}
+          featured={featuredBlock}
+        />
+      </div>
 
       {planned.length > 0 && (
-        <section className="mt-28 bg-sand/60 py-20 grain">
-          <div className="container-editorial relative z-[2] grid gap-12 lg:grid-cols-12">
+        <section aria-labelledby="em-preparacao" className="panel-bleed mt-24 bg-blush/70 md:mt-32">
+          <div className="container-editorial grid gap-12 py-16 md:py-24 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="eyebrow">Em preparação</p>
-              <p className="mt-4 font-serif text-3xl leading-tight text-foreground">Próximas pautas do caderno.</p>
-              <p className="mt-4 max-w-md text-muted-foreground">
+              <p className="tag tag-clay">Em preparação</p>
+              <h2 id="em-preparacao" className="display-lg mt-6 text-forest text-balance">
+                Próximas pautas do <em className="text-[oklch(48%_0.13_40)]">caderno</em>.
+              </h2>
+              <p className="mt-5 max-w-md text-forest/75">
                 Pautas do planejamento editorial ainda em desenvolvimento. Cada texto passa por revisão médica antes da
                 publicação.
               </p>
             </div>
-            <div data-stagger className="grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:col-span-8">
+            <ul data-stagger className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
               {planned.map((title, i) => (
-                <article
+                <li
                   key={title}
                   style={{ ["--i" as string]: i }}
-                  className="flex gap-5 border-t border-dashed border-cocoa/25 py-5"
+                  className="planned-card flex items-start gap-4 rounded-[1.5rem] bg-paper/75 p-5"
                 >
-                  <span aria-hidden="true" className="mt-1 size-3 shrink-0 rounded-full border border-dashed border-gold" />
+                  <span aria-hidden="true" className="planned-card__dot mt-1.5 size-3 shrink-0 rounded-full" />
                   <div>
-                    <span className="eyebrow text-[0.65rem]">Rascunho · {String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-2 font-serif text-xl text-foreground">{title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">Em revisão médica.</p>
+                    <h3 className="text-lg leading-snug text-forest">{title}</h3>
+                    <p className="mt-1 text-sm text-forest/70">Em revisão médica.</p>
                   </div>
-                </article>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
 
-      <section className="container-editorial mt-20">
-        <div className="max-w-3xl rounded-sm border border-border bg-secondary/40 p-6 text-sm italic text-muted-foreground">
+      <section className="container-editorial mt-16">
+        <p className="card-soft max-w-3xl p-6 text-sm leading-relaxed text-muted-foreground md:p-8">
           Todos os artigos são assinados por Dra. Marcela Verbena — Médica CRM-SP 121036, com data de publicação,
           revisão e referências científicas quando aplicável. O conteúdo tem finalidade informativa e educativa e não
           substitui consulta médica.
-        </div>
+        </p>
       </section>
 
       <CtaBand

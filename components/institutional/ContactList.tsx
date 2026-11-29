@@ -1,28 +1,35 @@
-import { MapPin, MessageCircle } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 import { ClinicAddress } from "./ClinicAddress";
 import { clinic, whatsappUrl } from "@/lib/site";
 
 /** Endereço + WhatsApp + Instagram da Relive (usado em /relive-med-clinic e /agendar). */
 export function ContactList({ dark = false, whatsappText }: { dark?: boolean; whatsappText?: string }) {
-  const muted = dark ? "text-primary-foreground/75" : "text-muted-foreground";
-  const strong = dark ? "text-primary-foreground" : "text-foreground";
-  const icon = dark ? "text-gold-soft" : "text-gold";
+  const muted = dark ? "text-cream/80" : "text-forest/80";
+  const strong = dark ? "text-cream" : "text-forest";
+  const icon = `grid h-9 w-9 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-clay/15 text-[oklch(48%_0.13_40)]"}`;
   return (
-    <ul className="space-y-5 text-base">
-      <li className={`flex gap-4 ${muted}`}>
-        <MapPin size={18} className={`mt-1 shrink-0 ${icon}`} aria-hidden="true" />
+    <ul className="space-y-4 text-base">
+      <li className={`flex items-center gap-4 ${muted}`}>
+        <span className={icon}>
+          <MapPin size={16} aria-hidden="true" />
+        </span>
         <ClinicAddress />
       </li>
-      <li className="flex gap-4">
-        <MessageCircle size={18} className={`mt-1 shrink-0 ${icon}`} aria-hidden="true" />
-        <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" className={`link-grow ${strong}`}>
+      <li className="flex items-center gap-4">
+        <span className={icon}>
+          <WhatsAppGlyph size={16} />
+        </span>
+        <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
           WhatsApp {clinic.phone}
         </a>
       </li>
-      <li className="flex gap-4">
-        <InstagramIcon size={18} className={`mt-1 shrink-0 ${icon}`} />
-        <a href={clinic.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-grow ${strong}`}>
+      <li className="flex items-center gap-4">
+        <span className={icon}>
+          <InstagramIcon size={16} />
+        </span>
+        <a href={clinic.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
           @{clinic.instagram}
         </a>
       </li>

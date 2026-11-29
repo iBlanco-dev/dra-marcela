@@ -4,14 +4,13 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { graph, webPageNode, websiteNode } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
-import { PageHero } from "@/components/layout/PageHero";
 import { readingMinutes } from "@/components/articles/reading";
 import { AreaBody, type AreaNavItem } from "@/components/areas/AreaBody";
 import { AreaMotif } from "@/components/areas/AreaMotif";
 import { AreaRelatedArticles } from "@/components/areas/AreaRelatedArticles";
 import { OtherAreas } from "@/components/areas/OtherAreas";
 import { areaCrumbs, areaSeo } from "@/components/areas/seo";
-import { areaTheme } from "@/components/areas/theme";
+import { areaTheme, slotTone, TONE_INK } from "@/components/areas/theme";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ImageSlot } from "@/components/ui/ImageSlot";
@@ -37,6 +36,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
   const [areas, related] = await Promise.all([getAreas(), getArticlesByArea(area.slug)]);
   const seo = areaSeo(area);
   const theme = areaTheme(area.slug);
+  const ink = TONE_INK[theme.tone];
   const position = areas.findIndex((a) => a.slug === area.slug) + 1;
 
   const relatedFull = await Promise.all(related.map((r) => getArticle(r.slug)));
@@ -49,48 +49,70 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
     { id: "outras-areas", label: "Outras áreas" },
   ];
 
+  const pill = ink.dark ? "tag tag-dark" : "tag glass text-forest";
+
   return (
     <>
       {/* Original: WebSite + WebPage + BreadcrumbList (este último emitido pelo <Breadcrumb/>). */}
       <JsonLd data={graph(websiteNode(), webPageNode({ path: seo.path, name: area.title, description: seo.description }))} />
       <Breadcrumb items={areaCrumbs(area)} />
-      <PageHero
-        eyebrow={area.title}
-        title={area.h1}
-        lead={area.short}
-        aside={
-          <div className="relative mx-auto max-w-sm lg:mr-0">
+
+      <section className={`panel-bleed tone-${theme.tone} relative isolate mt-6 ${ink.text}`}>
+        <AreaMotif
+          motif={theme.motif}
+          className="pointer-events-none absolute inset-y-0 left-0 -z-10 h-full w-full opacity-30 md:w-1/2"
+        />
+        <div className="container-editorial grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="lg:col-span-7">
+            <div className="intro-fade flex flex-wrap gap-2">
+              <span className={pill}>{area.title}</span>
+              <span className={`${pill} tabular-nums`}>
+                Área {String(position).padStart(2, "0")} de {areas.length}
+              </span>
+            </div>
+            <h1 className="display-lg mt-6 max-w-[20ch] text-balance">
+              <span className="intro-line">
+                <span style={{ ["--d" as string]: "60ms" }}>{area.h1}</span>
+              </span>
+            </h1>
+            <p
+              className={`intro-fade mt-6 max-w-2xl text-lg leading-relaxed text-pretty md:text-xl ${ink.muted}`}
+              style={{ ["--d" as string]: "180ms" }}
+            >
+              {area.short}
+            </p>
+            <div className="intro-fade mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "250ms" }}>
+              <ButtonLink href="/agendar" variant={ink.dark ? "light" : "primary"}>
+                Agendar avaliação
+              </ButtonLink>
+              {related.length > 0 && (
+                <ButtonLink href="#artigos" variant={ink.dark ? "ghost-light" : "outline"}>
+                  {related.length} {related.length === 1 ? "artigo" : "artigos"} sobre o tema
+                </ButtonLink>
+              )}
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mr-0">
             <ImageSlot
               id={`area-${area.slug}`}
               suggestion={theme.hero.suggestion}
               alt={theme.hero.alt}
-              tone={theme.tone}
+              tone={slotTone(theme.tone)}
               aspect="4/5"
-              frameClassName="frame-arch"
-              className="intro-fade"
-              sizes="(min-width: 1024px) 24rem, 80vw"
+              frameClassName="rounded-[2rem]"
+              className="shadow-[0_40px_80px_-40px_color-mix(in_oklab,var(--forest)_55%,transparent)]"
+              sizes="(min-width: 1024px) 28rem, 90vw"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-6 -left-6 hidden size-28 overflow-hidden rounded-full border border-gold/40 bg-background text-cocoa sm:block"
+              className={`tone-${theme.tone} absolute -left-3 top-6 size-24 overflow-hidden rounded-full ring-4 ring-cream/70 sm:-left-8 sm:size-28`}
             >
-              <AreaMotif motif={theme.motif} className="h-full w-full opacity-80" />
+              <AreaMotif motif={theme.motif} className="h-full w-full" />
             </div>
-            <p className="absolute -right-2 top-6 rounded-sm bg-background/90 px-3 py-2 text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground shadow-sm backdrop-blur">
-              Área {String(position).padStart(2, "0")} de {areas.length}
-            </p>
           </div>
-        }
-      >
-        <div className="intro-fade flex flex-wrap gap-3" style={{ ["--d" as string]: "250ms" }}>
-          <ButtonLink href="/agendar">Agendar avaliação</ButtonLink>
-          {related.length > 0 && (
-            <ButtonLink href="#artigos" variant="outline">
-              {related.length} {related.length === 1 ? "artigo" : "artigos"} sobre o tema
-            </ButtonLink>
-          )}
         </div>
-      </PageHero>
+      </section>
+
       <AreaBody area={area} nav={nav} />
       <AreaRelatedArticles articles={related} areaTitle={area.title} minutes={minutes} />
       <OtherAreas areas={areas} currentSlug={area.slug} />

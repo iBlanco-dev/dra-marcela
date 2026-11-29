@@ -28,12 +28,14 @@ export function LegalToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="Neste documento" className="legal-toc">
-      <p className="eyebrow mb-5 flex items-center gap-3">
-        <span aria-hidden="true" className="h-px w-6 bg-gold/60" />
+    <nav aria-label="Neste documento" className="legal-toc card-sage p-3">
+      <p className="flex items-center justify-between px-3 pb-3 pt-2 text-sm font-medium text-forest">
         Neste documento
+        <span aria-hidden="true" className="rounded-full bg-paper px-2.5 py-1 text-[0.7rem] tabular-nums text-moss">
+          {items.length}
+        </span>
       </p>
-      <ol className="space-y-1 border-l border-border">
+      <ol className="grid gap-1">
         {items.map((it) => {
           const isActive = active === it.id;
           return (
@@ -41,16 +43,19 @@ export function LegalToc({ items }: { items: TocItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`legal-toc__link -ml-px flex gap-3 border-l py-1.5 pl-4 text-sm leading-snug transition-colors duration-300 ${
-                  isActive
-                    ? "border-gold text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                className={`legal-toc__link flex items-start gap-3 rounded-2xl px-3 py-2.5 text-sm leading-snug transition-colors duration-300 ${
+                  isActive ? "bg-forest text-cream" : "text-forest/75 hover:bg-paper hover:text-forest"
                 }`}
               >
-                <span aria-hidden="true" className="w-5 shrink-0 text-[0.7rem] tabular-nums tracking-wider text-gold pt-[0.15rem]">
-                  {it.num.padStart(2, "0")}
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full text-[0.7rem] tabular-nums transition-colors duration-300 ${
+                    isActive ? "bg-clay text-cream" : "bg-paper text-moss"
+                  }`}
+                >
+                  {it.num || "•"}
                 </span>
-                <span>{it.label}</span>
+                <span className="pt-0.5">{it.label}</span>
               </a>
             </li>
           );

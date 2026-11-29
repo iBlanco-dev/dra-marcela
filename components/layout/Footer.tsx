@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
-import { ResponseCurve } from "@/components/ui/ResponseCurve";
+import { ButtonLink } from "@/components/ui/Button";
 import { clinic, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
@@ -24,152 +25,162 @@ const fullAddress = `${clinic.address.street}, ${clinic.address.neighborhood}, $
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${clinic.name}, ${fullAddress}`)}`;
 
 /**
- * Rodapé editorial: curva de resposta como divisor, chamada grande para agendamento,
- * colunas de navegação/atendimento/contato, aviso médico, documentos e "voltar ao topo".
- * Mantém todo o texto e links do rodapé original.
+ * Rodapé v2: grande painel verde-floresta com orbes, chamada gigante, cartões de contato,
+ * colunas de navegação, aviso médico, documentos e assinatura gigante (via CSS, fora do texto).
+ * Mantém todo o texto e links do rodapé anterior.
  */
 export function Footer() {
   return (
-    <footer className="footer-shell grain relative mt-28 overflow-hidden bg-sand text-foreground md:mt-40">
-      {/* Divisor: a curva desce, vira e volta ao equilíbrio. */}
-      <ResponseCurve className="pointer-events-none relative z-0 -mt-px block h-auto w-full opacity-80" />
+    <footer className="mt-24 pb-[clamp(0.5rem,1.2vw,1rem)] md:mt-36">
+      <div className="panel-bleed section-dark footer-panel relative isolate">
+        <div aria-hidden="true" className="orb orb-clay -right-40 -top-40 h-[34rem] w-[34rem] opacity-35" />
+        <div aria-hidden="true" className="orb orb-sage -left-48 top-1/3 h-[30rem] w-[30rem] opacity-20" />
 
-      <div className="container-editorial relative z-[2] pt-4">
-        <div className="grid gap-14 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p data-reveal="fade" className="eyebrow flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-gold/60" />
-              Próximo passo
-            </p>
-            <Link
-              href="/agendar"
-              data-reveal
-              className="footer-cta group mt-6 inline-flex items-end gap-4 font-serif text-5xl leading-[0.98] text-balance md:text-7xl"
-            >
-              <span className="link-grow">
-                Agende sua <em>avaliação</em>
-              </span>
-              <span
-                aria-hidden="true"
-                className="mb-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-graphite/30 transition-all duration-700 group-hover:-rotate-45 group-hover:border-graphite group-hover:bg-graphite group-hover:text-bone md:mb-3 md:h-14 md:w-14"
+        <div className="container-editorial relative z-[2] pt-20 md:pt-28">
+          {/* Chamada principal */}
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p data-reveal="fade" className="tag tag-dark tag-dot">
+                Próximo passo
+              </p>
+              <p data-reveal className="display-xl mt-7 max-w-[14ch] text-balance text-cream">
+                Vamos conversar sobre o seu <em className="font-accent text-clay-soft">corpo</em>?
+              </p>
+              <p
+                data-reveal
+                style={{ ["--d" as string]: "120ms" }}
+                className="mt-7 max-w-md text-base leading-relaxed text-cream/70"
               >
-                <ArrowRight size={20} />
-              </span>
-            </Link>
-            <p data-reveal style={{ ["--d" as string]: "120ms" }} className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Atendimento presencial na {clinic.name}, em Campinas. O agendamento é feito pela equipe da clínica, via
-              WhatsApp.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5 lg:border-l lg:border-graphite/10 lg:pl-12">
-            <div className="font-serif text-3xl text-foreground">
-              Marcela <span className="italic">Verbena</span>
+                Atendimento presencial na {clinic.name}, em Campinas. O agendamento é feito pela equipe da clínica, via
+                WhatsApp.
+              </p>
             </div>
-            <p className="mt-2 eyebrow">Médica — CRM-SP 121036</p>
-            <p className="mt-6 max-w-md text-sm text-muted-foreground leading-relaxed">
-              Fundadora e diretora médica da Relive Med Clinic. Uma medicina para compreender por que o corpo mudou — e
-              construir sua próxima e melhor fase.
-            </p>
+            <div
+              data-reveal
+              style={{ ["--d" as string]: "200ms" }}
+              className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
+            >
+              <ButtonLink href="/agendar" variant="clay">
+                Agende sua avaliação
+              </ButtonLink>
+              <ButtonLink href={whatsappUrl()} variant="ghost-light" external>
+                WhatsApp
+              </ButtonLink>
+            </div>
           </div>
-        </div>
 
-        <div className="hairline mt-16 md:mt-20" />
+          {/* Bento: marca + navegação + atendimento + contato */}
+          <div className="bento mt-16 md:mt-24">
+            <div className="glass-dark rounded-[1.75rem] p-7 md:col-span-6 md:p-9 lg:col-span-2">
+              <div className="flex items-center gap-3">
+                <BrandMark tone="light" />
+                <span className="font-display text-2xl font-medium tracking-[-0.04em]">Marcela Verbena</span>
+              </div>
+              <p className="mt-4 text-sm font-medium text-clay-soft">Médica — CRM-SP 121036</p>
+              <p className="mt-4 text-sm leading-relaxed text-cream/70">
+                Fundadora e diretora médica da Relive Med Clinic. Uma medicina para compreender por que o corpo mudou — e
+                construir sua próxima e melhor fase.
+              </p>
+            </div>
 
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="eyebrow mb-5">Navegar</h2>
-            <ul className="space-y-2.5 text-sm">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="link-grow text-muted-foreground transition-colors hover:text-foreground">
+            <div className="rounded-[1.75rem] bg-cream/[0.04] p-7 md:col-span-2 md:p-9 lg:col-span-1">
+              <h2 className="footer-heading">
+                Navegar
+              </h2>
+              <ul className="mt-5 space-y-3 text-[0.95rem]">
+                {navLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="footer-link text-cream/85 transition-colors hover:text-cream">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[1.75rem] bg-cream/[0.04] p-7 md:col-span-2 md:p-9 lg:col-span-2">
+              <h2 className="footer-heading">
+                Atendimento
+              </h2>
+              <address className="mt-5 not-italic text-[0.95rem] leading-relaxed text-cream/85">
+                {clinic.name}
+                <br />
+                {clinic.address.street}
+                <br />
+                {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
+              </address>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex items-center gap-2 rounded-full bg-cream/10 py-2 pl-3 pr-4 text-sm text-cream transition-colors hover:bg-cream hover:text-forest"
+              >
+                <MapPin size={15} aria-hidden="true" />
+                Ver no mapa
+                <ArrowUpRight
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+                <span className="sr-only">(abre o Google Maps em nova aba)</span>
+              </a>
+            </div>
+
+            <div className="rounded-[1.75rem] bg-cream/[0.04] p-7 md:col-span-2 md:p-9 lg:col-span-1">
+              <h2 className="footer-heading">
+                Contato
+              </h2>
+              <p className="mt-5 text-[0.95rem]">
+                <a href={whatsappUrl()} className="inline-flex items-center gap-2 text-cream">
+                  <WhatsAppGlyph size={16} className="text-clay-soft" />
+                  <span className="footer-link">WhatsApp {clinic.phone}</span>
+                </a>
+              </p>
+              <p className="mt-3 text-[0.95rem]">
+                <a
+                  href={clinic.instagramUrl}
+                  className="inline-flex items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+                >
+                  <InstagramIcon size={15} className="text-clay-soft" />
+                  <span className="footer-link">@{clinic.instagram}</span>
+                </a>
+              </p>
+            </div>
+          </div>
+
+          {/* Barra inferior */}
+          <div className="mt-6 flex flex-col justify-between gap-6 rounded-[1.75rem] bg-cream/[0.04] px-7 py-6 text-xs text-cream/60 md:flex-row md:items-center md:px-9">
+            <p className="max-w-2xl leading-relaxed">
+              O conteúdo deste site possui finalidade informativa e educativa. Não substitui consulta médica, diagnóstico,
+              prescrição ou tratamento individualizado.
+            </p>
+            <div className="flex flex-col gap-3 md:items-end">
+              <nav aria-label="Documentos institucionais" className="flex flex-wrap gap-x-5 gap-y-2">
+                {legalLinks.map((l) => (
+                  <Link key={l.href} href={l.href} className="footer-link transition-colors hover:text-cream">
                     {l.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-4">
-            <h2 className="eyebrow mb-5">Atendimento</h2>
-            <address className="not-italic text-sm text-muted-foreground leading-relaxed">
-              {clinic.name}
-              <br />
-              {clinic.address.street}
-              <br />
-              {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
-            </address>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-4 inline-flex items-center gap-1.5 text-sm text-foreground"
-            >
-              <span className="link-grow">Ver no mapa</span>
-              <ArrowUpRight
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-              <span className="sr-only">(abre o Google Maps em nova aba)</span>
-            </a>
-          </div>
-
-          <div className="lg:col-span-4">
-            <h2 className="eyebrow mb-5">Contato</h2>
-            <p className="text-sm">
-              <a href={whatsappUrl()} className="inline-flex items-center gap-2 text-foreground">
-                <WhatsAppGlyph size={16} className="text-cocoa" />
-                <span className="gold-underline">WhatsApp {clinic.phone}</span>
-              </a>
-            </p>
-            <p className="mt-3 text-sm">
-              <a
-                href={clinic.instagramUrl}
-                className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <InstagramIcon size={15} className="text-cocoa" />@{clinic.instagram}
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative z-[2] border-t border-graphite/10">
-        <div className="container-editorial py-6 flex flex-col md:flex-row justify-between gap-6 text-xs text-muted-foreground">
-          <p className="max-w-2xl leading-relaxed">
-            O conteúdo deste site possui finalidade informativa e educativa. Não substitui consulta médica, diagnóstico,
-            prescrição ou tratamento individualizado.
-          </p>
-          <div className="flex flex-col gap-3 md:items-end">
-            <nav aria-label="Documentos institucionais" className="flex flex-wrap gap-x-4 gap-y-2">
-              {legalLinks.map((l) => (
-                <Link key={l.href} href={l.href} className="link-grow transition-colors hover:text-foreground">
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex items-center gap-5">
-              <p>© 2026 Dra. Marcela Verbena</p>
-              <a
-                href="#top"
-                className="group inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[0.65rem] text-foreground"
-              >
-                Voltar ao topo
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-graphite/25 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:border-graphite"
-                >
-                  <ArrowUp size={12} />
-                </span>
-              </a>
+                ))}
+              </nav>
+              <div className="flex items-center gap-5">
+                <p>© 2026 Dra. Marcela Verbena</p>
+                <a href="#top" className="group inline-flex items-center gap-2 font-medium text-cream">
+                  Voltar ao topo
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-cream/10 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:bg-clay"
+                  >
+                    <ArrowUp size={13} />
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Assinatura gigante, cortada na base — decorativa e via CSS (::before/::after), fora do texto da página. */}
-      <div aria-hidden="true" className="footer-wordmark pointer-events-none relative z-[1] select-none" />
+        {/* Assinatura gigante, cortada na base — decorativa e via CSS (::before/::after), fora do texto da página. */}
+        <div aria-hidden="true" className="footer-wordmark pointer-events-none relative z-[1] select-none" />
+      </div>
     </footer>
   );
 }

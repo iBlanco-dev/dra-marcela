@@ -6,8 +6,8 @@ import { ArticleCard } from "@/components/articles/ArticleCard";
  * todos os artigos com `areaSlug === area.slug`, na ordem do array de artigos, sem limite;
  * seção omitida quando não há nenhum; rótulo no singular quando há só um.
  *
- * Redesign: faixa horizontal com scroll-snap (CSS puro, sem lib). Com até 2 artigos vira
- * grade normal. Todos os links estão no HTML do servidor.
+ * v2: painel escuro quase sangrando com uma faixa horizontal (`.rail`, scroll-snap em CSS puro).
+ * Com até 2 artigos vira grade. Todos os links estão no HTML do servidor.
  */
 export function AreaRelatedArticles({
   id = "artigos",
@@ -25,39 +25,42 @@ export function AreaRelatedArticles({
   const strip = articles.length > 2;
 
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className="mt-28 scroll-mt-28">
-      <div className="container-editorial flex flex-wrap items-end justify-between gap-6 border-t border-border pt-10">
-        <div>
-          <p className="eyebrow">
-            {articles.length} {articles.length === 1 ? "texto" : "textos"} no caderno
-          </p>
-          <h2 id={`${id}-titulo`} className="mt-3 font-serif text-3xl text-foreground md:text-4xl">
-            {label}
-          </h2>
+    <section id={id} aria-labelledby={`${id}-titulo`} className="panel-bleed section-dark relative isolate mt-24 scroll-mt-24 md:mt-32">
+      <div aria-hidden="true" className="orb orb-clay -right-24 -top-24 -z-10 size-80 opacity-35" />
+      <div className="container-editorial py-16 md:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="tag tag-dark">
+              {articles.length} {articles.length === 1 ? "texto" : "textos"} no caderno
+            </p>
+            <h2 id={`${id}-titulo`} className="display-lg mt-4">
+              {label}
+            </h2>
+          </div>
+          {strip && (
+            <p aria-hidden="true" className="hidden text-sm text-cream/60 md:block">
+              Deslize para ver mais →
+            </p>
+          )}
         </div>
-        {strip && (
-          <p aria-hidden="true" className="hidden text-xs uppercase tracking-[0.18em] text-muted-foreground md:block">
-            Deslize para ver mais →
-          </p>
-        )}
-      </div>
-      {strip ? (
-        <div className="snap-row mt-10" role="region" aria-label={label} tabIndex={0}>
-          <ul className="snap-row__track">
+        {strip ? (
+          <ul className="rail content-rail mt-10" aria-label={label} tabIndex={0}>
             {articles.map((a) => (
-              <li key={a.slug} className="snap-row__item w-[82vw] sm:w-[22rem] lg:w-[24rem]">
+              <li key={a.slug}>
                 <ArticleCard article={a} areaTitle={areaTitle} minutes={minutes?.get(a.slug)} showCta />
               </li>
             ))}
           </ul>
-        </div>
-      ) : (
-        <div className="container-editorial mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {articles.map((a) => (
-            <ArticleCard key={a.slug} article={a} areaTitle={areaTitle} minutes={minutes?.get(a.slug)} showCta />
-          ))}
-        </div>
-      )}
+        ) : (
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {articles.map((a) => (
+              <li key={a.slug}>
+                <ArticleCard article={a} areaTitle={areaTitle} minutes={minutes?.get(a.slug)} showCta />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }
