@@ -42,9 +42,6 @@ problema de publicidade médica. Recomendo uma **sessão de fotos de meio dia na
 | `relive-fachada` | /relive-med-clinic | Fachada real, Rua Sir Alexander Fleming, 686 (21:9) |
 | `home-clinica-fachada` | / (Onde atendo) | Recepção ou fachada real (4:3) |
 | `relive-detalhe-logo-parede` | /relive-med-clinic | Logo da Relive na parede (4:5) |
-| `sobre-conversa-consulta` | /sobre | Dra. Marcela em consulta, paciente de costas (16:9) |
-| `sobre-estudo-mesa` | /sobre | Mãos da Dra. Marcela anotando (4:3) |
-| `sobre-detalhe-jaleco` | /sobre | Jaleco com o nome bordado (4:3) |
 | `area-saude-hormonal` | /areas/saude-hormonal | Dra. Marcela analisando exames (4:5) |
 
 Os ambientes internos da Relive (recepção, consultório, sala de avaliação, detalhes) também ficam melhores

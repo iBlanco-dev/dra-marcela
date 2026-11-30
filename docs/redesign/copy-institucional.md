@@ -21,7 +21,6 @@ Rótulos curtos em pílula (`tag`) e chips de vidro são texto de interface — 
     Pós-graduação "Endocrinologia" · Pós-graduação "Nutriendocrinologia Funcional" · Atuação "Fundadora e diretora médica da Relive Med Clinic, Campinas"
   - Nota de compliance: "Pós-graduações lato sensu são formação complementar e não equivalem a título de especialista (RQE)."
     ⚠️ Confirmar com a cliente que as duas pós-graduações (de `lib/site.ts`) são lato sensu e que ela aceita a nota.
-- Bastidores: pílula "Bastidores"; título "Entre o consultório, o estudo e a *escuta*."
 - CTA final (CtaBand): eyebrow "Próximo passo" + título original "Uma consulta pensada para escutar sua história — não apenas seus exames."
 
 ## /abordagem

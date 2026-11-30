@@ -7,7 +7,6 @@ import { GlassChip } from "@/components/institutional/GlassChip";
 import { PortraitCard } from "@/components/institutional/PortraitCard";
 import { CountUp } from "@/components/ui/CountUp";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { ImageSlot } from "@/components/ui/ImageSlot";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { clinicNode, graph, ids, physicianNode, webPageNode, websiteNode } from "@/lib/seo/jsonld";
@@ -291,48 +290,6 @@ export default function SobrePage() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      {/* Bastidores — bento de fotos */}
-      <section aria-labelledby="sobre-bastidores" className="container-editorial mt-24 md:mt-32">
-        <div className="bento">
-          <div className="card-blush flex flex-col justify-between p-8 md:col-span-2 md:p-10">
-            <span className="tag self-start">Bastidores</span>
-            <h2 id="sobre-bastidores" className="display-md mt-10 text-balance text-forest">
-              Entre o consultório, o estudo e a <em>escuta</em>.
-            </h2>
-          </div>
-          <div data-reveal="scale" className="md:col-span-4">
-            <ImageSlot
-              id="sobre-conversa-consulta"
-              suggestion="Dra. Marcela conversando com paciente na mesa do consultório da Relive, paciente de costas e não identificável; plano médio horizontal, luz natural, clima de escuta atenta."
-              alt="Dra. Marcela Verbena conversando com uma paciente durante consulta na Relive Med Clinic"
-              aspect="16/9"
-              tone="moss"
-              sizes="(min-width: 768px) 66vw, 100vw"
-            />
-          </div>
-          <div data-reveal="scale" className="md:col-span-3">
-            <ImageSlot
-              id="sobre-estudo-mesa"
-              suggestion="Close das mãos da Dra. Marcela anotando em caderno sobre a mesa do consultório, com artigos científicos ao lado; luz natural lateral, lente 50 mm, fundo desfocado."
-              alt="Mãos da Dra. Marcela Verbena fazendo anotações clínicas sobre a mesa do consultório"
-              aspect="4/3"
-              tone="cream"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-          <div data-reveal="scale" style={{ ["--d" as string]: "120ms" }} className="md:col-span-3">
-            <ImageSlot
-              id="sobre-detalhe-jaleco"
-              suggestion="Detalhe do jaleco branco com bordado do nome e estetoscópio apoiado na cadeira; tons neutros, luz suave da janela, enquadramento horizontal fechado."
-              alt="Detalhe do jaleco da Dra. Marcela Verbena com estetoscópio"
-              aspect="4/3"
-              tone="sage"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
         </div>
       </section>
 
