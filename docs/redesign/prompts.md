@@ -224,3 +224,65 @@ Alt (se gerada): Balcão de recepção com celular e agenda para marcar consulta
 
 ### Já existem (não gerar)
 `marcela-portrait.jpg`, `marcela-office.jpg`, `marcela-stool.png` (fotos reais da Dra. Marcela) e `relive-logo.jpg`.
+
+---
+
+## Home · trilho "Minhas principais áreas de interesse clínico" (cards 05–13) · todas 4:5
+
+Os cards 01–04 já têm foto (prato, caminhada, halteres, kettlebell). Estes seguem a mesma linguagem:
+**detalhe, gesto ou natureza-morta**, sem repetir a foto do topo de cada área. O assunto vai **centralizado**
+(o card tem título e texto abaixo da foto, não sobre ela). Salvar como `public/images/slots/home-area-<slug>.webp`.
+
+### 05 · `home-area-resistencia-insulinica`
+```
+A mature woman climbing a few outdoor stone steps after a meal, cropped from the knees down, light linen trousers and white sneakers, warm afternoon sun, soft shadows on pale stone, sense of light movement, vertical
+```
+Alt: Mulher madura subindo degraus ao ar livre em uma caminhada leve
+
+### 06 · `home-area-saude-hormonal`
+```
+A woman in her late 40s writing in a linen-covered journal at a wooden table by a window, face out of frame, focus on her hand and the pen, a ceramic cup of tea beside the notebook, soft morning light, vertical
+```
+Alt: Mulher anotando em um diário à mesa, junto à janela, em luz da manhã
+
+### 07 · `home-area-tireoide`
+```
+A woman in her 40s stretching her arms gently upward beside a window in early morning light, seen from behind at shoulder height, ivory knit sweater, soft glow, calm sense of energy returning, vertical
+```
+Alt: Mulher se espreguiçando junto à janela no início da manhã
+
+### 08 · `home-area-sono`
+```
+Close-up of a hand reaching to switch off a warm bedside lamp at night, ivory linen pillow softly out of focus, graphite and amber tones, quiet and intimate, vertical
+```
+Alt: Mão apagando o abajur ao lado da cama, à noite
+
+### 09 · `home-area-fadiga`
+```
+Close-up of a woman's hand opening a linen curtain to let soft morning light into a calm room, light falling across her forearm and the fabric, ivory and sand tones, vertical
+```
+Alt: Mão abrindo a cortina de linho para a luz da manhã entrar
+
+### 10 · `home-area-libido-e-saude-feminina`
+```
+A breakfast tray on an unmade ivory linen bed with two ceramic cups of coffee, morning light, two hands just touching at the edge of the frame, no faces, warm and discreet, vertical
+```
+Alt: Bandeja de café da manhã com duas xícaras sobre a cama, em luz da manhã
+
+### 11 · `home-area-nutricao`
+```
+Close-up of a mature woman's hands chopping fresh herbs and vegetables on a wooden cutting board in a bright kitchen, natural low-saturation colors, soft window light, vertical
+```
+Alt: Mãos preparando legumes e ervas frescas sobre uma tábua de madeira
+
+### 12 · `home-area-longevidade`
+```
+Close-up of an older woman's hands repotting a small plant into a terracotta-free ceramic pot on a sunlit garden table, soil on her fingers, natural textures, sense of care and autonomy, vertical
+```
+Alt: Mãos de uma mulher mais velha replantando uma muda em um vaso de cerâmica
+
+### 13 · `home-area-saude-intestinal-e-inflamacao`
+```
+Overhead view of a ceramic bowl of plain yogurt topped with seeds and a few berries, a wooden spoon resting on a linen napkin, light stone surface, soft daylight, minimalist, vertical
+```
+Alt: Tigela de iogurte natural com sementes sobre mesa clara
