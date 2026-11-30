@@ -102,6 +102,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
               frameClassName="rounded-[2rem]"
               className="shadow-[0_40px_80px_-40px_color-mix(in_oklab,var(--forest)_55%,transparent)]"
               sizes="(min-width: 1024px) 28rem, 90vw"
+              preload
             />
             <div
               aria-hidden="true"

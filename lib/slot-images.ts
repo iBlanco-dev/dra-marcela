@@ -1,0 +1,35 @@
+/**
+ * Fotos já produzidas para os `ImageSlot` (por `id`). Quando um id está aqui, o slot mostra a foto
+ * em vez do painel de sugestão — sem precisar passar `src` em cada página.
+ * Arquivos em public/images/slots/<id>.webp, já recortados na proporção do slot.
+ * Imagens geradas por IA (Magnific, 30/11/2026) — ver docs/redesign/prompts.md.
+ * `alt` aqui sobrescreve o alt do slot (quando a foto difere da sugestão original).
+ */
+export type SlotImage = { src: string; width: number; height: number; alt?: string };
+
+const p = (id: string, width = 768, height = 960, alt?: string): [string, SlotImage] => [
+  id,
+  { src: `/images/slots/${id}.webp`, width, height, alt },
+];
+
+export const SLOT_IMAGES: Record<string, SlotImage> = Object.fromEntries([
+  // Home
+  p("home-novo-olhar"),
+  p("home-consultorio", 1229, 768, "Mesa de consultório preparada para uma consulta, com caderno, exames e duas cadeiras frente a frente"),
+  p("home-area-emagrecimento-e-saude-metabolica", 614, 768, "Refeição equilibrada sobre mesa de linho clara, em luz natural"),
+  p("home-area-menopausa-e-saude-da-mulher"),
+  p("home-area-composicao-corporal"),
+  // Áreas (hero)
+  p("area-emagrecimento-e-saude-metabolica"),
+  p("area-menopausa-e-saude-da-mulher"),
+  p("area-composicao-corporal"),
+  p("area-massa-muscular"),
+  p("area-resistencia-insulinica"),
+  p("area-saude-hormonal", 768, 960, "Exames laboratoriais impressos e óculos sobre a mesa do consultório"),
+  p("area-tireoide"),
+  p("area-sono"),
+  p("area-fadiga"),
+  p("area-nutricao"),
+  p("area-longevidade"),
+  p("area-saude-intestinal-e-inflamacao"),
+]);

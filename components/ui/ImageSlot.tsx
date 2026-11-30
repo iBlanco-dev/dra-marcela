@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Camera } from "lucide-react";
+import { SLOT_IMAGES } from "@/lib/slot-images";
 
 type Tone = "cream" | "sage" | "moss" | "clay" | "blush" | "sand" | "champagne" | "graphite" | "olive" | "cocoa";
 
@@ -59,6 +60,7 @@ export function ImageSlot({
   className = "",
   frameClassName = "rounded-[1.75rem]",
   showCaption = true,
+  preload = false,
 }: {
   /** Identificador estável (ex.: "home-consultorio"), usado no catálogo de imagens. */
   id: string;
@@ -76,11 +78,24 @@ export function ImageSlot({
   /** Classes da moldura (ex.: "frame-arch", "rounded-sm"). */
   frameClassName?: string;
   showCaption?: boolean;
+  /** Foto acima da dobra (LCP): pré-carrega com prioridade alta. */
+  preload?: boolean;
 }) {
-  if (src) {
+  const registered = src ? undefined : SLOT_IMAGES[id];
+  if (src || registered) {
+    const img = registered ?? { src: src!, width, height, alt: undefined };
     return (
       <div className={`relative overflow-hidden ${frameClassName} ${className}`} style={{ aspectRatio: aspect }}>
-        <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className="h-full w-full object-cover" />
+        <Image
+          src={img.src}
+          alt={img.alt ?? alt}
+          width={img.width}
+          height={img.height}
+          sizes={sizes}
+          preload={preload}
+          fetchPriority={preload ? "high" : undefined}
+          className="h-full w-full object-cover"
+        />
       </div>
     );
   }
