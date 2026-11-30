@@ -8,9 +8,26 @@
  */
 export type SlotImage = { src: string; width: number; height: number; alt?: string };
 
+// Fotos substituídas ganham sufixo de versão no arquivo (evita cache antigo do CDN/navegador).
+const VERSIONED: Record<string, string> = Object.fromEntries(
+  [
+    "area-menopausa-e-saude-da-mulher",
+    "home-area-massa-muscular",
+    "area-libido-e-saude-feminina",
+    "area-fadiga",
+    "home-novo-olhar",
+    "area-emagrecimento-e-saude-metabolica",
+    "area-massa-muscular",
+    "area-longevidade",
+    "area-tireoide",
+    "home-area-composicao-corporal",
+    "home-area-menopausa-e-saude-da-mulher",
+  ].map((id) => [id, "-v2"]),
+);
+
 const p = (id: string, width = 768, height = 960, alt?: string): [string, SlotImage] => [
   id,
-  { src: `/images/slots/${id}.webp`, width, height, alt },
+  { src: `/images/slots/${id}${VERSIONED[id] ?? ""}.webp`, width, height, alt },
 ];
 
 export const SLOT_IMAGES: Record<string, SlotImage> = Object.fromEntries([

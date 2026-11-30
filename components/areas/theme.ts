@@ -87,7 +87,7 @@ export const AREA_THEMES: Record<string, AreaTheme> = {
     hero: {
       suggestion:
         "Retrato sereno de mulher de 50 anos olhando pela janela, luz quente de fim de tarde, roupas em tons rosados e creme, plano médio.",
-      alt: "Mulher de cerca de 50 anos olhando pela janela em um fim de tarde",
+      alt: "Mulher olhando pela janela em um fim de tarde, com expressão serena",
     },
   },
   "composicao-corporal": {
@@ -106,8 +106,8 @@ export const AREA_THEMES: Record<string, AreaTheme> = {
     group: "metabolismo",
     hero: {
       suggestion:
-        "Mulher madura fazendo agachamento com halter em estúdio claro com plantas, luz lateral, foco nos braços e na postura, 35 mm.",
-      alt: "Mulher madura fazendo exercício de força com halter em estúdio claro",
+        "Mulher fazendo agachamento com halter em estúdio claro com plantas, luz lateral, foco nos braços e na postura, 35 mm.",
+      alt: "Mulher fazendo agachamento com halter em estúdio claro",
     },
   },
   "resistencia-insulinica": {
@@ -157,7 +157,7 @@ export const AREA_THEMES: Record<string, AreaTheme> = {
     hero: {
       suggestion:
         "Mulher sentada no sofá segurando uma xícara, olhar distante, luz fria de janela contrastando com interior quente, plano médio.",
-      alt: "Mulher sentada no sofá segurando uma xícara, com expressão cansada",
+      alt: "Mulher sentada no sofá segurando uma xícara, em um momento de pausa",
     },
   },
   "libido-e-saude-feminina": {
@@ -187,7 +187,7 @@ export const AREA_THEMES: Record<string, AreaTheme> = {
     hero: {
       suggestion:
         "Mulher de 60 anos caminhando em parque arborizado de Campinas ao amanhecer, plano aberto, luz contra, tons verdes e quentes.",
-      alt: "Mulher de cerca de 60 anos caminhando em um parque arborizado ao amanhecer",
+      alt: "Mulher caminhando em um parque arborizado ao amanhecer",
     },
   },
   "saude-intestinal-e-inflamacao": {

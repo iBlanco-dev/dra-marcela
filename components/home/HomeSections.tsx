@@ -147,7 +147,7 @@ export function SymptomsSection() {
             className="h-full md:aspect-auto! md:min-h-full"
             sizes="(min-width: 768px) 33vw, 100vw"
             suggestion="Mulher de 45–55 anos, de perfil junto a uma janela ampla, luz natural lateral da manhã, roupa clara; olhar pensativo, sem pose."
-            alt="Mulher madura de perfil junto à janela, em luz natural da manhã, em um momento de reflexão sobre a própria saúde"
+            alt="Mulher de perfil junto à janela, em luz natural da manhã, em um momento de reflexão sobre a própria saúde"
           />
         </li>
         <li style={idx(5)} className="md:col-span-2">
@@ -389,19 +389,19 @@ const featuredAreas: Record<string, { tone: "sage" | "clay" | "blush"; suggestio
     tone: "clay",
     suggestion:
       "Mulher de 50 e poucos anos caminhando ao ar livre ao entardecer, plano médio, luz quente lateral, expressão serena.",
-    alt: "Mulher na faixa dos 50 anos caminhando ao ar livre ao entardecer, com expressão serena",
+    alt: "Mulher caminhando sorridente em uma trilha arborizada ao entardecer",
   },
   "composicao-corporal": {
     tone: "blush",
     suggestion:
       "Detalhe de mãos femininas segurando halteres leves em estúdio claro, luz suave, foco no movimento — sem exposição do corpo.",
-    alt: "Mãos femininas segurando halteres leves durante um exercício de força, em ambiente claro",
+    alt: "Mão feminina segurando um halter leve durante um exercício de força, em ambiente claro",
   },
   "massa-muscular": {
     tone: "sage",
     suggestion:
-      "Mão de mulher madura segurando a alça de um kettlebell sobre piso de madeira clara, luz de janela, estúdio minimalista.",
-    alt: "Mão de uma mulher madura segurando um kettlebell sobre piso de madeira clara",
+      "Mão de mulher segurando a alça de um kettlebell sobre piso de madeira clara, luz de janela, estúdio minimalista.",
+    alt: "Mão de mulher segurando um kettlebell sobre piso de madeira clara",
   },
 };
 
