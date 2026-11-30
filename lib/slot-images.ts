@@ -32,4 +32,8 @@ export const SLOT_IMAGES: Record<string, SlotImage> = Object.fromEntries([
   p("area-nutricao"),
   p("area-longevidade"),
   p("area-saude-intestinal-e-inflamacao"),
+  p("area-libido-e-saude-feminina"),
+  // Institucionais
+  p("abordagem-mesa-consulta", 1024, 768),
+  p("agendar-recepcao-boas-vindas", 768, 960, "Balcão de recepção com celular e agenda de papel para marcar consultas"),
 ]);

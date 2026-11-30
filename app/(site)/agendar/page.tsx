@@ -115,6 +115,8 @@ export default function AgendarPage() {
               tone="sage"
               frameClassName="rounded-[2rem] md:rounded-[2.5rem]"
               showCaption={false}
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              preload
             />
             <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
               <GlassChip dot>Atendimento presencial</GlassChip>
