@@ -44,3 +44,6 @@ next-env.d.ts
 /migration/lovable-src/
 
 !.env.example
+
+.vercel
+.env*
