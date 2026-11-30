@@ -82,9 +82,19 @@ Alt: Mulher na faixa dos 50 anos caminhando ao ar livre ao entardecer, com expre
 
 ### `home-area-composicao-corporal` · 4:5 · trilho de áreas
 ```
-Close-up of a mature woman's hands holding a pair of light sand-colored dumbbells during a strength exercise, bright minimalist studio with pale walls and wooden floor, soft light, focus on the gesture and the grip, body mostly out of frame, vertical
+v3 (pilates, para não repetir o halter do card 04):
 ```
-Alt: Mãos femininas segurando halteres leves durante um exercício de força, em ambiente claro
+A fit, youthful-looking woman in her 40s doing a controlled leg exercise on a light wooden pilates reformer in a bright minimalist studio, toned healthy body in fitted full-length sand-colored activewear, smooth glowing skin, sleek low bun, calm focused expression, soft side light from tall windows, medium shot from a three-quarter angle, subject centered with breathing room around her, vertical
+```
+Alt: Mulher fazendo exercício de pilates no reformer em estúdio claro
+
+Alternativa (hidratação depois do treino):
+```
+A fit, youthful-looking woman in her 40s sitting on a pale wooden bench after a workout, drinking water from a clear glass bottle, fitted graphite activewear, smooth glowing skin, a rolled sand-colored yoga mat beside her, relaxed confident expression, soft window light in a minimalist studio, medium shot, vertical
+```
+Alt: Mulher bebendo água sentada em um banco depois do treino
+
+Negativo extra: `dumbbell, dumbbells, kettlebell, weights, barbell, gym machines`
 
 ---
 
