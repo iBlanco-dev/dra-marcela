@@ -7,7 +7,6 @@ import { PortraitCard } from "@/components/institutional/PortraitCard";
 import { StackSteps, type Step } from "@/components/institutional/StackSteps";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { ImageSlot } from "@/components/ui/ImageSlot";
 import { ResponseCurve } from "@/components/ui/ResponseCurve";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -115,29 +114,15 @@ export default function AbordagemPage() {
 
       {/* O método — cards empilhados ao rolar */}
       <section id="metodo" className="container-editorial mt-16 scroll-mt-28 md:mt-24">
-        <div className="bento items-end">
-          <div className="md:col-span-4">
-            <SectionHeading
-              eyebrow="O método"
-              title={
-                <>
-                  Oito movimentos de uma mesma <em className="text-clay">consulta</em>.
-                </>
-              }
-              lead="Não é uma sequência rígida nem um protocolo pronto: são as camadas que, juntas, permitem entender como o seu corpo está respondendo agora."
-            />
-          </div>
-          <div data-reveal="scale" className="hidden md:col-span-2 md:block">
-            <ImageSlot
-              id="abordagem-mesa-consulta"
-              suggestion="Mesa do consultório vista de cima: prontuário aberto, exames impressos marcados a lápis, caneta e xícara de chá; luz natural da manhã, tons claros, lente 35 mm."
-              alt="Mesa de consultório com prontuário e exames organizados para uma avaliação médica individualizada"
-              aspect="4/3"
-              tone="sage"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
-          </div>
-        </div>
+        <SectionHeading
+          eyebrow="O método"
+          title={
+            <>
+              Oito movimentos de uma mesma <em className="text-clay">consulta</em>.
+            </>
+          }
+          lead="Não é uma sequência rígida nem um protocolo pronto: são as camadas que, juntas, permitem entender como o seu corpo está respondendo agora."
+        />
         <div className="mx-auto mt-14 max-w-5xl">
           <StackSteps steps={steps} />
         </div>
