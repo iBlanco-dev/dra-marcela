@@ -51,14 +51,35 @@
     filter: blur(12px);
     transform: translate3d(0, 12px, 0);
   }
-  /* Máscara: imagem "abre" de baixo para cima. Não mexe em opacidade (bom para LCP). */
+  /* Máscara: uma "cortina" na cor do fundo recolhe para cima e revela a imagem.
+     Não usa clip-path no próprio elemento: o IntersectionObserver do Chrome considera o recorte
+     do alvo, e um elemento 100% recortado nunca "entra na tela" (a foto ficava invisível).
+     Não mexe em opacidade (bom para LCP). Cor da cortina: --mask-bg (padrão = fundo da página). */
+  html.js [data-reveal="mask"] {
+    position: relative;
+  }
   html.js [data-reveal="mask"]:not(.is-in) {
     opacity: 1;
-    clip-path: inset(100% 0 0 0);
-    transform: scale(1.04);
+    transform: none;
   }
-  html.js [data-reveal="mask"].is-in {
-    clip-path: inset(0 0 0 0);
+  html.js [data-reveal="mask"]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 5;
+    pointer-events: none;
+    background: var(--mask-bg, var(--background));
+    transform-origin: 50% 0;
+    transition: transform 1.2s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  html.js [data-reveal="mask"].is-in::after {
+    transform: scaleY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal="mask"]::after {
+      display: none;
+    }
   }
 
   /* Stagger automático para filhos: <ul data-stagger> (defina style={{"--i": n}} nos filhos) */

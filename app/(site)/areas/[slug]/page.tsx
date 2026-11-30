@@ -57,7 +57,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
       <JsonLd data={graph(websiteNode(), webPageNode({ path: seo.path, name: area.title, description: seo.description }))} />
       <Breadcrumb items={areaCrumbs(area)} />
 
-      <section className={`panel-bleed bleed-full tone-${theme.tone} relative isolate mt-6 ${ink.text}`}>
+      <section data-hero-top="" className={`panel-bleed bleed-full tone-${theme.tone} relative isolate ${ink.text}`}>
         <AreaMotif
           motif={theme.motif}
           className="pointer-events-none absolute inset-y-0 left-0 -z-10 h-full w-full opacity-30 md:w-1/2"

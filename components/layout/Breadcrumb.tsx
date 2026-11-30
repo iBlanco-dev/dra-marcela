@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, type Crumb } from "@/lib/seo/jsonld";
  */
 export function Breadcrumb({ items, withJsonLd = true }: { items: Crumb[]; withJsonLd?: boolean }) {
   return (
-    <div className="pt-6 md:pt-8">
+    <div className="crumbs-root pt-6 md:pt-8">
       <nav aria-label="Trilha de navegação" className="container-editorial intro-fade">
         <ol className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 rounded-full bg-moss/[0.06] px-2 py-1.5 text-[0.8rem] text-muted-foreground">
           {items.map((item, i) => (

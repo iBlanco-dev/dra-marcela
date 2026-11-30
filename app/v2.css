@@ -1212,3 +1212,66 @@ details > summary:focus-visible {
     transition: none;
   }
 }
+
+/* ---------- Header sobreposto ao hero ----------
+   O header (sticky) não reserva espaço: a margem negativa deixa o conteúdo subir por baixo dele.
+   Páginas com hero de topo ([data-hero-top]) começam em y=0 e o hero ganha respiro interno;
+   o breadcrumb dessas páginas flutua dentro do hero como chip de vidro.
+   Páginas sem hero de topo (ex.: documentos legais) recebem padding = altura do header. */
+:root {
+  --header-h: 4.75rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --header-h: 5.5rem;
+  }
+}
+.site-header {
+  margin-bottom: calc(-1 * var(--header-h));
+}
+#conteudo {
+  padding-top: var(--header-h);
+}
+#conteudo:has([data-hero-top]) {
+  padding-top: 0;
+}
+[data-hero-top] {
+  padding-top: var(--header-h);
+}
+#conteudo:has(.crumbs-root) [data-hero-top] {
+  padding-top: calc(var(--header-h) + 3.25rem);
+}
+#conteudo:has([data-hero-top]) .crumbs-root {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--header-h);
+  z-index: 3;
+  padding-top: 0.75rem;
+}
+#conteudo:has([data-hero-top]) .crumbs-root ol {
+  background: color-mix(in oklab, var(--paper) 14%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: color-mix(in oklab, var(--cream) 80%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cream) 14%, transparent);
+}
+#conteudo:has([data-hero-top]) .crumbs-root ol a:hover {
+  color: var(--cream);
+  background: color-mix(in oklab, var(--cream) 12%, transparent);
+}
+/* Hero de topo em tom claro (artigos/áreas): breadcrumb em vidro claro com texto escuro. */
+#conteudo:has(:is(.tone-cream, .tone-sage, .tone-blush)[data-hero-top]) .crumbs-root ol {
+  background: color-mix(in oklab, var(--paper) 72%, transparent);
+  color: var(--muted-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--forest) 8%, transparent);
+}
+#conteudo:has(:is(.tone-cream, .tone-sage, .tone-blush)[data-hero-top]) .crumbs-root ol a:hover {
+  color: var(--forest);
+  background: color-mix(in oklab, var(--forest) 8%, transparent);
+}
+/* Pílula do topo sobre hero escuro: vidro claro e limpo (sem aspecto acinzentado). */
+.site-header:not([data-scrolled="true"]) .site-pill {
+  background: color-mix(in oklab, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}

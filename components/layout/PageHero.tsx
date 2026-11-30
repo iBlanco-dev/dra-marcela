@@ -135,8 +135,8 @@ export function PageHero({
 
   if (dark) {
     return (
-      <section className="page-hero page-hero--dark mt-4">
-        <div className="panel-bleed bleed-full section-dark relative isolate">{content}</div>
+      <section className="page-hero page-hero--dark">
+        <div data-hero-top="" className="panel-bleed bleed-full section-dark relative isolate">{content}</div>
       </section>
     );
   }

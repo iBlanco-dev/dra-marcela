@@ -485,7 +485,7 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
     <section aria-labelledby="sobre-title" className="mt-24 bg-mist md:mt-32">
       {/* Largura total: foto encostada na borda esquerda, texto alinhado ao container à direita. */}
       <div className="grid lg:grid-cols-2">
-        <div data-reveal="mask" className="relative min-h-[26rem] overflow-hidden bg-moss sm:min-h-[34rem] lg:min-h-full">
+        <div data-reveal="mask" className="relative min-h-[26rem] overflow-hidden bg-moss [--mask-bg:var(--mist)] sm:min-h-[34rem] lg:min-h-full">
           <Image
             src="/images/marcela-office.jpg"
             alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"

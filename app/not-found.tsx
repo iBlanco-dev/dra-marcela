@@ -61,9 +61,9 @@ export default function NotFound() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
-        <section className="mt-4">
-          <div className="panel-bleed bleed-full section-dark relative isolate">
+      <main id="conteudo" tabIndex={-1} className="relative flex-1 outline-none">
+        <section>
+          <div data-hero-top="" className="panel-bleed bleed-full section-dark relative isolate">
             <div aria-hidden="true" className="orb orb-clay -right-32 -top-32 h-[34rem] w-[34rem] opacity-45" />
             <div aria-hidden="true" className="orb orb-sage -bottom-48 -left-40 h-[30rem] w-[30rem] opacity-25" />
 

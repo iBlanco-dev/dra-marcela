@@ -212,7 +212,7 @@ export default async function ArticlesPage() {
     <>
       <JsonLd data={jsonLd} />
       <Breadcrumb items={crumbs} />
-      <div className="mt-6">
+      <div>
         <ArticleLibrary
           items={items}
           filters={filters}
