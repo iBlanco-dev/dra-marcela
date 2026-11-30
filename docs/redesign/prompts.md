@@ -277,7 +277,7 @@ Alt: Mãos preparando legumes e ervas frescas sobre uma tábua de madeira
 
 ### 12 · `home-area-longevidade`
 ```
-Close-up of an older woman's hands repotting a small plant into a terracotta-free ceramic pot on a sunlit garden table, soil on her fingers, natural textures, sense of care and autonomy, vertical
+Close-up of an older woman's hands repotting a small plant into a matte sand-colored ceramic pot on a sunlit garden table, soil on her fingers, natural textures, sense of care and autonomy, vertical
 ```
 Alt: Mãos de uma mulher mais velha replantando uma muda em um vaso de cerâmica
 
