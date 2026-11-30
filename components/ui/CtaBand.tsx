@@ -1,3 +1,4 @@
+import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 import type { ReactNode } from "react";
 import { ButtonLink } from "./Button";
 import { whatsappUrl } from "@/lib/site";
@@ -56,6 +57,7 @@ export function CtaBand({
               </ButtonLink>
               {showWhatsapp && (
                 <ButtonLink href={whatsappUrl()} variant="ghost-light" external className="btn-glass">
+                  <WhatsAppGlyph size={17} />
                   Conversar no WhatsApp
                 </ButtonLink>
               )}

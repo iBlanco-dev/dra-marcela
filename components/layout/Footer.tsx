@@ -98,53 +98,52 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="rounded-[1.75rem] bg-cream/[0.04] p-7 md:col-span-2 md:p-9 lg:col-span-2">
-              <h2 className="footer-heading">
-                Atendimento
-              </h2>
-              <address className="mt-5 not-italic text-[0.95rem] leading-relaxed text-cream/85">
-                {clinic.name}
-                <br />
-                {clinic.address.street}
-                <br />
-                {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
-              </address>
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-6 inline-flex items-center gap-2 rounded-full bg-cream/10 py-2 pl-3 pr-4 text-sm text-cream transition-colors hover:bg-cream hover:text-forest"
-              >
-                <MapPin size={15} aria-hidden="true" />
-                Ver no mapa
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-                <span className="sr-only">(abre o Google Maps em nova aba)</span>
-              </a>
-            </div>
-
-            <div className="rounded-[1.75rem] bg-cream/[0.04] p-7 md:col-span-2 md:p-9 lg:col-span-1">
-              <h2 className="footer-heading">
-                Contato
-              </h2>
-              <p className="mt-5 text-[0.95rem]">
-                <a href={whatsappUrl()} className="inline-flex items-center gap-2 text-cream">
-                  <WhatsAppGlyph size={16} className="text-clay-soft" />
-                  <span className="footer-link">WhatsApp {clinic.phone}</span>
-                </a>
-              </p>
-              <p className="mt-3 text-[0.95rem]">
+            {/* Atendimento + Contato no mesmo card */}
+            <div className="grid gap-8 rounded-[1.75rem] bg-cream/[0.04] p-7 sm:grid-cols-2 sm:gap-0 md:col-span-4 md:p-9 lg:col-span-3">
+              <div className="sm:pr-8">
+                <h2 className="footer-heading">Atendimento</h2>
+                <address className="mt-5 not-italic text-[0.95rem] leading-relaxed text-cream/85">
+                  {clinic.name}
+                  <br />
+                  {clinic.address.street}
+                  <br />
+                  {clinic.address.neighborhood} — {clinic.address.city}/{clinic.address.state}
+                </address>
                 <a
-                  href={clinic.instagramUrl}
-                  className="inline-flex items-center gap-2 text-cream/85 transition-colors hover:text-cream"
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-6 inline-flex items-center gap-2 rounded-full bg-cream/10 py-2 pl-3 pr-4 text-sm text-cream transition-colors hover:bg-cream hover:text-forest"
                 >
-                  <InstagramIcon size={15} className="text-clay-soft" />
-                  <span className="footer-link">@{clinic.instagram}</span>
+                  <MapPin size={15} aria-hidden="true" />
+                  Ver no mapa
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                  <span className="sr-only">(abre o Google Maps em nova aba)</span>
                 </a>
-              </p>
+              </div>
+
+              <div className="border-t border-cream/10 pt-8 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+                <h2 className="footer-heading">Contato</h2>
+                <p className="mt-5 text-[0.95rem]">
+                  <a href={whatsappUrl()} className="inline-flex items-center gap-2.5 text-cream">
+                    <WhatsAppGlyph size={18} className="shrink-0 text-clay-soft" />
+                    <span className="footer-link">WhatsApp {clinic.phone}</span>
+                  </a>
+                </p>
+                <p className="mt-3 text-[0.95rem]">
+                  <a
+                    href={clinic.instagramUrl}
+                    className="inline-flex items-center gap-2.5 text-cream/85 transition-colors hover:text-cream"
+                  >
+                    <InstagramIcon size={16} className="shrink-0 text-clay-soft" />
+                    <span className="footer-link">@{clinic.instagram}</span>
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Check, Link2, MessageCircle, Share2 } from "lucide-react";
+import { Check, Link2, Share2 } from "lucide-react";
+import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 
 const noopSubscribe = () => () => {};
 
@@ -49,7 +50,7 @@ export function ShareButtons({ url, title, className = "" }: { url: string; titl
         rel="noopener noreferrer"
         className={btn}
       >
-        <MessageCircle size={14} aria-hidden="true" />
+        <WhatsAppGlyph size={15} />
         WhatsApp
       </a>
       <button type="button" onClick={copy} className={btn}>

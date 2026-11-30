@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { ImageSlot } from "@/components/ui/ImageSlot";
@@ -55,7 +56,7 @@ export function ClinicSection() {
                 </span>
               </li>
               <li className="flex gap-3">
-                <MessageCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-clay-soft" />
+                <WhatsAppGlyph size={18} className="mt-0.5 shrink-0 text-clay-soft" />
                 <a href={whatsappUrl()} className="text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-clay-soft">
                   WhatsApp {clinic.phone}
                 </a>
