@@ -311,7 +311,10 @@
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--forest);
-    white-space: nowrap;
+    /* Mobile: o rótulo pode quebrar (ex.: "Composição corporal" em 2 colunas estreitas). */
+    min-height: 2.9rem;
+    border-radius: 1.4rem;
+    line-height: 1.2;
     box-shadow: 0 14px 30px -20px color-mix(in oklab, var(--forest) 45%, transparent);
     transition:
       transform 0.5s var(--ease-out-expo),
@@ -319,6 +322,7 @@
       color 0.3s;
   }
   .home-orbit__num {
+    flex-shrink: 0;
     display: inline-grid;
     place-items: center;
     width: 2rem;
@@ -363,6 +367,9 @@
     }
     .home-orbit__pill {
       width: auto;
+      min-height: 0;
+      border-radius: 999px;
+      white-space: nowrap;
     }
   }
 
@@ -1276,3 +1283,20 @@ details > summary:focus-visible {
   backdrop-filter: blur(16px) saturate(1.2);
 }
 
+
+/* 12 dimensões: telas bem estreitas (≤400px) — rótulos de uma palavra longa ("Comportamento") cabem. */
+@media (max-width: 400px) {
+  .home-orbit__list {
+    gap: 0.5rem;
+  }
+  .home-orbit__pill {
+    gap: 0.45rem;
+    padding-right: 0.7rem;
+    font-size: 0.84rem;
+  }
+  .home-orbit__num {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.66rem;
+  }
+}

@@ -293,7 +293,7 @@ export function EvaluationSection() {
               <span className="ring absolute inset-0" style={{ ["--p" as string]: 100, ["--w" as string]: "1.5px" }} />
               <span className="ring absolute inset-[18%] opacity-60" style={{ ["--p" as string]: 100, ["--w" as string]: "1px" }} />
               <span className="relative text-center">
-                <span className="block font-display text-5xl tracking-[-0.05em] text-forest">12 dimensões</span>
+                <span className="block font-display text-[clamp(2rem,4.4vw,3rem)] tracking-[-0.05em] text-forest">12 dimensões</span>
                 <span className="mt-1 block font-accent text-2xl italic text-moss">uma só pessoa</span>
               </span>
             </div>
