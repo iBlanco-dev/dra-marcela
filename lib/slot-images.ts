@@ -20,6 +20,7 @@ export const SLOT_IMAGES: Record<string, SlotImage> = Object.fromEntries([
   p("home-area-emagrecimento-e-saude-metabolica", 614, 768, "Refeição equilibrada sobre mesa de linho clara, em luz natural"),
   p("home-area-menopausa-e-saude-da-mulher"),
   p("home-area-composicao-corporal"),
+  p("home-area-massa-muscular"),
   // Áreas (hero)
   p("area-emagrecimento-e-saude-metabolica"),
   p("area-menopausa-e-saude-da-mulher"),

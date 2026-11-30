@@ -397,6 +397,12 @@ const featuredAreas: Record<string, { tone: "sage" | "clay" | "blush"; suggestio
       "Detalhe de mãos femininas segurando halteres leves em estúdio claro, luz suave, foco no movimento — sem exposição do corpo.",
     alt: "Mãos femininas segurando halteres leves durante um exercício de força, em ambiente claro",
   },
+  "massa-muscular": {
+    tone: "sage",
+    suggestion:
+      "Mão de mulher madura segurando a alça de um kettlebell sobre piso de madeira clara, luz de janela, estúdio minimalista.",
+    alt: "Mão de uma mulher madura segurando um kettlebell sobre piso de madeira clara",
+  },
 };
 
 const railTones = [
