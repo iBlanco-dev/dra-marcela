@@ -47,6 +47,32 @@ export function Header() {
     setHidden(false);
   }
 
+  // Navegação nova (clique em link): abre a página no topo. O scroll automático do Next mirava o
+  // primeiro elemento da página (o breadcrumb, que fica sob o header flutuante) e a página abria
+  // ~80px rolada — header já "cheio" e breadcrumb escondido. Voltar/avançar (popstate) mantém a
+  // restauração do navegador; links com âncora (#) seguem para a âncora.
+  const popNav = useRef(false);
+  useEffect(() => {
+    const onPop = () => {
+      popNav.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const firstPath = useRef(true);
+  useEffect(() => {
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    if (popNav.current) {
+      popNav.current = false;
+      return;
+    }
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   useEffect(() => {
     let raf = 0;
     const update = () => {
