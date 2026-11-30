@@ -21,7 +21,7 @@ export function ContactList({ dark = false, whatsappText }: { dark?: boolean; wh
         <span className={icon}>
           <WhatsAppGlyph size={16} />
         </span>
-        <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
+        <a href={whatsappUrl(whatsappText)} target="_blank" rel="noopener noreferrer" className={`link-grow -my-2 inline-block py-2 font-medium ${strong}`}>
           WhatsApp {clinic.phone}
         </a>
       </li>
@@ -29,7 +29,7 @@ export function ContactList({ dark = false, whatsappText }: { dark?: boolean; wh
         <span className={icon}>
           <InstagramIcon size={16} />
         </span>
-        <a href={clinic.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-grow font-medium ${strong}`}>
+        <a href={clinic.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link-grow -my-2 inline-block py-2 font-medium ${strong}`}>
           @{clinic.instagram}
         </a>
       </li>

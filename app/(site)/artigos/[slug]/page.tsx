@@ -275,7 +275,7 @@ export default async function ArticlePage({ params }: Props) {
               </h2>
               <ol className="mt-6 space-y-4 text-sm text-muted-foreground">
                 {article.references.map((r, i) => (
-                  <li key={i} className="grid grid-cols-[2rem_1fr] gap-3 leading-relaxed">
+                  <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 leading-relaxed">
                     <span
                       aria-hidden="true"
                       className="grid size-7 place-items-center rounded-full bg-paper text-[0.7rem] tabular-nums text-forest"

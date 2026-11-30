@@ -57,7 +57,7 @@ export function ClinicSection() {
               </li>
               <li className="flex gap-3">
                 <WhatsAppGlyph size={18} className="mt-0.5 shrink-0 text-clay-soft" />
-                <a href={whatsappUrl()} className="text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-clay-soft">
+                <a href={whatsappUrl()} className="-my-2 inline-block py-2 text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-clay-soft">
                   WhatsApp {clinic.phone}
                 </a>
               </li>
@@ -65,7 +65,7 @@ export function ClinicSection() {
                 <InstagramIcon size={18} className="mt-0.5 shrink-0 text-clay-soft" />
                 <a
                   href={clinic.instagramUrl}
-                  className="text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-clay-soft"
+                  className="-my-2 inline-block py-2 text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-clay-soft"
                 >
                   @{clinic.instagram}
                 </a>
