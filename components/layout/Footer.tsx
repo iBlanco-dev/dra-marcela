@@ -129,15 +129,15 @@ export function Footer() {
               <div className="border-t border-cream/10 pt-8 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
                 <h2 className="footer-heading">Contato</h2>
                 <p className="mt-5 text-[0.95rem]">
-                  <a href={whatsappUrl()} className="inline-flex items-center gap-2.5 text-cream">
+                  <a href={whatsappUrl()} className="inline-flex items-center gap-2.5 py-2 text-cream">
                     <WhatsAppGlyph size={18} className="shrink-0 text-clay-soft" />
                     <span className="footer-link">WhatsApp {clinic.phone}</span>
                   </a>
                 </p>
-                <p className="mt-3 text-[0.95rem]">
+                <p className="mt-1 text-[0.95rem]">
                   <a
                     href={clinic.instagramUrl}
-                    className="inline-flex items-center gap-2.5 text-cream/85 transition-colors hover:text-cream"
+                    className="inline-flex items-center gap-2.5 py-2 text-cream/85 transition-colors hover:text-cream"
                   >
                     <InstagramIcon size={16} className="shrink-0 text-clay-soft" />
                     <span className="footer-link">@{clinic.instagram}</span>
@@ -154,9 +154,9 @@ export function Footer() {
               prescrição ou tratamento individualizado.
             </p>
             <div className="flex flex-col gap-3 md:items-end">
-              <nav aria-label="Documentos institucionais" className="flex flex-wrap gap-x-5 gap-y-2">
+              <nav aria-label="Documentos institucionais" className="flex flex-wrap gap-x-5">
                 {legalLinks.map((l) => (
-                  <Link key={l.href} href={l.href} className="footer-link transition-colors hover:text-cream">
+                  <Link key={l.href} href={l.href} className="footer-link inline-block py-2.5 transition-colors hover:text-cream">
                     {l.label}
                   </Link>
                 ))}

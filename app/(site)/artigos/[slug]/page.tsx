@@ -150,7 +150,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="container-editorial py-14 md:py-24">
           <Link
             href={themeHref}
-            className={`intro-fade ${ink.dark ? "tag tag-dark" : "tag glass text-forest"}`}
+            className={`intro-fade py-2.5 ${ink.dark ? "tag tag-dark" : "tag glass text-forest"}`}
           >
             <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
             {themeTitle}
@@ -287,7 +287,7 @@ export default async function ArticlePage({ params }: Props) {
                         href={r.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="break-words text-forest underline decoration-clay/40 underline-offset-4 hover:decoration-clay"
+                        className="break-words [overflow-wrap:anywhere] text-forest underline decoration-clay/40 underline-offset-4 hover:decoration-clay"
                       >
                         {r.label}
                       </a>

@@ -1297,6 +1297,37 @@ details > summary:focus-visible {
   .home-orbit__num {
     width: 1.75rem;
     height: 1.75rem;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------- ScrollRow: linha rolável com indicação (components/ui/ScrollRow.tsx) ---------- */
+@media (max-width: 767px) {
+  .scroll-row__track[data-right] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+  .scroll-row__track[data-left] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4rem);
+    mask-image: linear-gradient(to right, transparent, #000 4rem);
+  }
+  .scroll-row__track[data-left][data-right] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+  }
+  .scroll-row__track > * {
+    scroll-snap-align: start;
+  }
+}
+@keyframes scroll-row-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+.scroll-row__nudge {
+  animation: scroll-row-nudge 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-row__nudge {
+    animation: none;
   }
 }

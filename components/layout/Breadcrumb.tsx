@@ -17,13 +17,13 @@ export function Breadcrumb({ items, withJsonLd = true }: { items: Crumb[]; withJ
               {i === items.length - 1 ? (
                 <span
                   aria-current="page"
-                  className="block max-w-[26ch] truncate rounded-full bg-paper px-3 py-1 font-medium text-forest shadow-[0_1px_0_oklch(21%_0.014_75/0.05)] sm:max-w-[48ch]"
+                  className="block max-w-[26ch] truncate rounded-full bg-paper px-3 py-2 font-medium text-forest shadow-[0_1px_0_oklch(21%_0.014_75/0.05)] sm:max-w-[48ch]"
                 >
                   {item.name}
                 </span>
               ) : (
                 <>
-                  <Link href={item.path} className="rounded-full px-2.5 py-1 transition-colors hover:bg-moss/10 hover:text-forest">
+                  <Link href={item.path} className="inline-block rounded-full px-2.5 py-2 transition-colors hover:bg-moss/10 hover:text-forest">
                     {item.name}
                   </Link>
                   <ChevronRight size={13} aria-hidden="true" className="shrink-0 text-clay" />

@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
+  // Ambientes de prévia/homologação (SITE_NOINDEX=1): nada indexável, para não competir com o
+  // site oficial por conteúdo duplicado. Em produção no domínio próprio, não definir a variável.
+  async headers() {
+    if (process.env.SITE_NOINDEX !== "1") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {

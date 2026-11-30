@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import { normalizeSearch } from "./search";
+import { ScrollRow } from "@/components/ui/ScrollRow";
 
 /**
  * Biblioteca /artigos (v2): painel escuro com a busca num grande campo de vidro + filtros em pílula,
@@ -98,15 +99,15 @@ export function ArticleLibrary({
               <Search
                 size={22}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-cream/70"
+                className="pointer-events-none absolute left-5 top-1/2 sm:left-6 -translate-y-1/2 text-cream/70"
               />
               <input
                 id="busca-artigos"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar por tema, sintoma ou palavra-chave…"
-                className="w-full rounded-full bg-transparent py-5 pl-16 pr-14 text-lg text-cream placeholder:text-cream/55 focus:outline-none md:py-6 md:text-xl"
+                placeholder="Buscar por tema ou sintoma…"
+                className="w-full rounded-full bg-transparent py-5 pl-14 pr-14 text-base sm:pl-16 sm:text-lg text-cream placeholder:text-cream/55 focus:outline-none md:py-6 md:text-xl"
               />
               {query && (
                 <button
@@ -122,11 +123,7 @@ export function ArticleLibrary({
           </div>
 
           {filters.length > 0 && (
-            <div
-              role="group"
-              aria-label="Filtrar por tema"
-              className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-            >
+            <ScrollRow label="Filtrar por tema" hint="Deslize para ver mais temas" className="mt-6" activeKey={area}>
               <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip(area === null)}>
                 Todos <span className="opacity-85">· {items.length}</span>
               </button>
@@ -151,7 +148,7 @@ export function ArticleLibrary({
                   Responsividade Biológica™ <span className="opacity-85">· {noAreaCount}</span>
                 </button>
               )}
-            </div>
+            </ScrollRow>
           )}
         </div>
       </section>

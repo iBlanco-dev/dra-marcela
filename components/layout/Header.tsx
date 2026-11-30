@@ -164,7 +164,7 @@ export function Header() {
               <span className="font-display text-[1.08rem] font-medium tracking-[-0.035em] text-forest md:text-[1.2rem]">
                 Marcela Verbena
               </span>
-              <span className="mt-1 text-[0.66rem] font-medium text-muted-foreground">Médica · CRM-SP 121036</span>
+              <span className="mt-1 text-[0.75rem] font-medium text-muted-foreground">Médica · CRM-SP 121036</span>
             </span>
           </Link>
 
@@ -240,7 +240,7 @@ export function Header() {
                   <span className="font-display text-[1.08rem] font-medium tracking-[-0.035em] md:text-[1.2rem]">
                     Marcela Verbena
                   </span>
-                  <span className="mt-1 text-[0.66rem] font-medium text-cream/70">Médica · CRM-SP 121036</span>
+                  <span className="mt-1 text-[0.75rem] font-medium text-cream/70">Médica · CRM-SP 121036</span>
                 </span>
               </Link>
               <button
