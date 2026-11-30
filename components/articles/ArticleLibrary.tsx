@@ -84,7 +84,7 @@ export function ArticleLibrary({
 
   return (
     <>
-      <section aria-label="Buscar e filtrar artigos" className="panel-bleed section-dark relative isolate">
+      <section aria-label="Buscar e filtrar artigos" className="panel-bleed bleed-full section-dark relative isolate">
         <div aria-hidden="true" className="orb orb-clay -right-24 -top-32 -z-10 size-[28rem]" />
         <div aria-hidden="true" className="orb orb-sage -bottom-40 -left-24 -z-10 size-[26rem] opacity-40" />
         <div className="container-editorial relative py-14 md:py-20">

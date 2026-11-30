@@ -142,7 +142,7 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <Breadcrumb items={crumbs} />
 
-      <header className={`article-hero panel-bleed tone-${theme.tone} relative isolate mt-6 ${ink.text}`}>
+      <header className={`article-hero panel-bleed bleed-full tone-${theme.tone} relative isolate mt-6 ${ink.text}`}>
         <AreaMotif
           motif={theme.motif}
           className="article-hero__motif pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-full md:w-[62%]"

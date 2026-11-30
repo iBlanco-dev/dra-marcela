@@ -69,7 +69,7 @@ export default async function AreasIndexPage() {
       />
       <Breadcrumb items={areaCrumbs()} />
 
-      <section className="panel-bleed section-dark relative isolate mt-6">
+      <section className="panel-bleed bleed-full section-dark relative isolate mt-6">
         <div aria-hidden="true" className="orb orb-clay -left-32 -top-40 -z-10 size-[30rem] opacity-40" />
         <div aria-hidden="true" className="orb orb-sage -bottom-40 right-1/3 -z-10 size-[26rem] opacity-30" />
         <div className="container-editorial grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center">

@@ -31,8 +31,8 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
  */
 export function Footer() {
   return (
-    <footer className="mt-24 pb-[clamp(0.5rem,1.2vw,1rem)] md:mt-36">
-      <div className="panel-bleed section-dark footer-panel relative isolate">
+    <footer className="mt-24 md:mt-36">
+      <div className="panel-bleed bleed-full section-dark footer-panel relative isolate">
         <div aria-hidden="true" className="orb orb-clay -right-40 -top-40 h-[34rem] w-[34rem] opacity-35" />
         <div aria-hidden="true" className="orb orb-sage -left-48 top-1/3 h-[30rem] w-[30rem] opacity-20" />
 

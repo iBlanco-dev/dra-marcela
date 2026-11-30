@@ -482,32 +482,33 @@ export function AreasSection({ areas }: { areas: AreaCard[] }) {
 /* -------------------------------------------------------------------------- */
 export function AboutSection({ areaCount, articleCount }: { areaCount: number; articleCount: number }) {
   return (
-    <section aria-labelledby="sobre-title" className="container-editorial mt-24 md:mt-32">
-      <div className="bento">
-        <div data-reveal="mask" className="relative min-h-[28rem] overflow-hidden rounded-[2rem] bg-moss md:col-span-3 md:row-span-2">
+    <section aria-labelledby="sobre-title" className="mt-24 bg-mist md:mt-32">
+      {/* Largura total: foto encostada na borda esquerda, texto alinhado ao container à direita. */}
+      <div className="grid lg:grid-cols-2">
+        <div data-reveal="mask" className="relative min-h-[26rem] overflow-hidden bg-moss sm:min-h-[34rem] lg:min-h-full">
           <Image
             src="/images/marcela-office.jpg"
             alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
             width={1080}
             height={1920}
-            sizes="(min-width: 1320px) 640px, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
           />
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest/60 to-transparent" />
-          <span className="glass absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-forest">
+          <span className="glass absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-forest md:left-10">
             <BadgeCheck size={14} aria-hidden="true" className="text-moss" />
             Médica · CRM-SP 121036
           </span>
         </div>
 
-        <div className="card-soft p-8 md:col-span-3 md:p-11">
-          <p data-reveal="fade" className="tag tag-dot">
+        <div className="flex flex-col justify-center px-[clamp(1.25rem,3vw,2.5rem)] py-16 md:py-24 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] xl:pl-24">
+          <p data-reveal="fade" className="tag tag-dot self-start">
             Conheça a Dra. Marcela
           </p>
-          <h2 id="sobre-title" data-reveal style={d(80)} className="display-md mt-6 text-balance md:text-[2.6rem]">
+          <h2 id="sobre-title" data-reveal style={d(80)} className="display-md mt-6 max-w-[18ch] text-balance md:text-[2.8rem]">
             Uma médica com uma pergunta que orientou toda a sua <em className="text-clay">trajetória</em>.
           </h2>
-          <div className="mt-7 space-y-4 text-base leading-relaxed text-muted-foreground">
+          <div className="mt-7 max-w-[58ch] space-y-4 text-base leading-relaxed text-muted-foreground">
             <p data-reveal style={d(150)}>
               A Dra. Marcela Verbena é médica, formada em 2005 pela Universidade Metropolitana de Santos — UNIMES,
               fundadora e diretora médica da Relive Med Clinic.
@@ -524,25 +525,25 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
           <div className="mt-8">
             <ButtonLink href="/sobre">Conheça minha história</ButtonLink>
           </div>
-        </div>
 
-        <dl data-stagger className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:col-span-3 md:gap-5">
-          {[
-            { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", card: "card-sage", dur: 1800 },
-            { to: areaCount, label: "Áreas de interesse clínico", text: "Áreas de interesse clínico", card: "card-clay", dur: 1600 },
-            { to: articleCount, label: "Artigos publicados", text: "Artigos de educação em saúde", card: "card-moss", dur: 1600 },
-          ].map((f, i) => (
-            <div key={f.label} style={idx(i)} className={`${f.card} flex min-h-[11rem] flex-col justify-between p-6`}>
-              <dt className="sr-only">{f.label}</dt>
-              <dd className="font-display text-5xl tracking-[-0.05em]">
-                <CountUp to={f.to} duration={f.dur} />
-              </dd>
-              <dd className={`mt-4 text-sm leading-snug ${f.card === "card-sage" ? "text-forest/75" : "text-cream/80"}`}>
-                {f.text}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          <dl data-stagger className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4">
+            {[
+              { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", card: "card-sage", dur: 1800 },
+              { to: areaCount, label: "Áreas de interesse clínico", text: "Áreas de interesse clínico", card: "card-clay", dur: 1600 },
+              { to: articleCount, label: "Artigos publicados", text: "Artigos de educação em saúde", card: "card-moss", dur: 1600 },
+            ].map((f, i) => (
+              <div key={f.label} style={idx(i)} className={`${f.card} flex min-h-[9.5rem] flex-col justify-between p-5`}>
+                <dt className="sr-only">{f.label}</dt>
+                <dd className="font-display text-4xl tracking-[-0.05em] md:text-[2.6rem]">
+                  <CountUp to={f.to} duration={f.dur} />
+                </dd>
+                <dd className={`mt-3 text-sm leading-snug ${f.card === "card-sage" ? "text-forest/75" : "text-cream/90"}`}>
+                  {f.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

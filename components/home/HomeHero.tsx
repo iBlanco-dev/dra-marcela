@@ -13,7 +13,7 @@ const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
  */
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-title" className="home-hero panel-bleed section-dark relative isolate mt-2">
+    <section aria-labelledby="home-title" className="home-hero panel-bleed bleed-full section-dark relative isolate mt-2">
       {/* Atmosfera (decorativa, sempre atrás do conteúdo) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <span className="orb orb-clay -right-[10%] -top-[15%] h-[34rem] w-[34rem]" />

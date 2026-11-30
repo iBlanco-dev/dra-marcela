@@ -27,7 +27,7 @@ function prefersReducedMotion() {
  * Header v2 — pílula de vidro flutuante, centralizada e destacada do topo.
  * - O wrapper é `sticky` e transparente (ocupa o espaço da barra; a pílula flutua sobre o conteúdo ao rolar).
  * - Vidro legível sobre fundos claros e escuros; fica um pouco mais opaco após rolar.
- * - Esconde ao rolar para baixo / volta ao rolar para cima (ou ao receber foco).
+ * - Ao rolar, a pílula se abre numa barra de largura total, fixa no topo (sempre visível).
  * - Menu mobile em tela cheia verde-floresta (Esc fecha, foco preso, scroll travado).
  */
 export function Header() {
@@ -48,16 +48,12 @@ export function Header() {
   }
 
   useEffect(() => {
-    let lastY = window.scrollY;
     let raf = 0;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      setScrolled(y > 8);
-      if (y < 120) setHidden(false);
-      else if (y > lastY + 6) setHidden(true);
-      else if (y < lastY - 6) setHidden(false);
-      lastY = y;
+      // Ao rolar, a pílula se expande para uma barra de largura total (CSS em app/v2.css).
+      setScrolled(y > 24);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
