@@ -141,5 +141,9 @@ export function PageHero({
     );
   }
 
-  return <section className="page-hero relative isolate overflow-hidden">{content}</section>;
+  return (
+    <section data-hero-top="" className="page-hero page-hero--light relative isolate overflow-hidden">
+      {content}
+    </section>
+  );
 }

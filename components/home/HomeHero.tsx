@@ -20,7 +20,7 @@ export function HomeHero() {
         <span className="orb orb-sage -bottom-[25%] -left-[12%] h-[30rem] w-[30rem]" style={{ animationDelay: "-6s" }} />
       </div>
 
-      <div className="container-editorial relative pb-10 pt-24 md:pb-14 md:pt-32 lg:pt-36">
+      <div className="container-editorial relative pb-10 pt-10 md:pb-14 md:pt-14 lg:pt-16">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <p className="tag tag-dark tag-dot intro-fade" style={d(0)}>
