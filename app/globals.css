@@ -15,8 +15,8 @@
      Os nomes v2 foram mantidos para não reescrever componentes. */
   --cream: #fcfaf6;                    /* fundo marfim */
   --paper: oklch(99.4% 0.003 85);      /* cards */
-  --moss: oklch(31% 0.008 60);         /* grafite quente (primário) */
-  --forest: oklch(21% 0.006 60);       /* quase preto quente */
+  --moss: #4a3b32;                     /* marrom médio (primário) */
+  --forest: #3a2c24;                  /* marrom café (fundo escuro e títulos) */
   --clay: oklch(47% 0.035 70);          /* bronze-taupe discreto (acento; AA com texto claro) */
   --clay-soft: oklch(90% 0.02 78);     /* champanhe claro */
   --sage: oklch(76% 0.012 70);         /* cinza areia */
