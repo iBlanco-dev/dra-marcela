@@ -8,7 +8,7 @@
   /* ---------- Tipografia display (clamp fluido) ---------- */
   .display-2xl {
     font-family: var(--font-display);
-    font-size: clamp(3.2rem, 9vw, 8.5rem);
+    font-size: clamp(2.75rem, 6.8vw, 6.25rem);
     line-height: 0.92;
     letter-spacing: -0.055em;
     font-weight: 500;
@@ -1329,5 +1329,75 @@ details > summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .scroll-row__nudge {
     animation: none;
+  }
+}
+
+/* ---------- SwipeDeck: "O que mudou no seu corpo?" vira baralho deslizante no mobile ---------- */
+@media (max-width: 767px) {
+  .swipe-deck {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1.25rem;
+    padding: 0.5rem 1.25rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .swipe-deck::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-deck > li {
+    flex: 0 0 82%;
+    min-height: 23rem;
+    scroll-snap-align: center;
+    scale: 0.93;
+    filter: saturate(0.85) brightness(0.98);
+    transition:
+      scale 0.6s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+      filter 0.6s ease;
+  }
+  .swipe-deck > li[data-active],
+  html:not(.js) .swipe-deck > li {
+    scale: 1;
+    filter: none;
+  }
+  .swipe-deck > li > a,
+  .swipe-deck > li > div {
+    height: 100%;
+  }
+  /* Itens do card ativo entram em cascata; ícone "respira". */
+  .swipe-deck .deck-item {
+    opacity: 0.25;
+    translate: 0 10px;
+    transition:
+      opacity 0.5s ease,
+      translate 0.6s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+    transition-delay: calc(var(--j, 0) * 90ms + 120ms);
+  }
+  .swipe-deck > li[data-active] .deck-item {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .swipe-deck > li[data-active] .deck-icon {
+    animation: deck-breathe 2.8s ease-in-out infinite;
+  }
+}
+@keyframes deck-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-deck > li,
+  .swipe-deck .deck-item {
+    transition: none !important;
+  }
+  .swipe-deck .deck-item {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .swipe-deck .deck-icon {
+    animation: none !important;
   }
 }

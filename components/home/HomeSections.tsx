@@ -23,6 +23,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { ImageSlot } from "@/components/ui/ImageSlot";
 import { Marquee } from "@/components/ui/Marquee";
 import { ResponseCurve } from "@/components/ui/ResponseCurve";
+import { SwipeDeck } from "@/components/ui/SwipeDeck";
 import {
   consultationSteps,
   evaluationItems,
@@ -91,22 +92,23 @@ export function SymptomsSection() {
           <h3 className={t.big ? "display-md" : "text-2xl"}>{g.title}</h3>
           <span
             aria-hidden="true"
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-forest/[0.06] text-moss"}`}
+            className={`deck-icon grid h-12 w-12 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-forest/[0.06] text-moss"}`}
           >
             <t.Icon size={22} strokeWidth={1.6} />
           </span>
         </div>
         <ul className={t.big ? "space-y-3" : "flex flex-wrap gap-2"}>
-          {g.items.map((s) =>
+          {g.items.map((s, j) =>
             t.big ? (
-              <li key={s} className="flex items-center gap-3 font-display text-xl tracking-[-0.02em] md:text-3xl">
+              <li key={s} style={{ ["--j" as string]: j }} className="deck-item flex items-center gap-3 font-display text-xl tracking-[-0.02em] md:text-3xl">
                 <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-clay" />
                 {s}
               </li>
             ) : (
               <li
                 key={s}
-                className={`rounded-full px-4 py-2 text-sm font-medium ${dark ? "bg-cream/10 text-cream" : "bg-paper/70 text-forest"}`}
+                style={{ ["--j" as string]: j }}
+                className={`deck-item rounded-full px-4 py-2 text-sm font-medium ${dark ? "bg-cream/10 text-cream" : "bg-paper/70 text-forest"}`}
               >
                 {s}
               </li>
@@ -134,7 +136,7 @@ export function SymptomsSection() {
         </p>
       </div>
 
-      <ul data-stagger className="bento mt-12 md:mt-16">
+      <SwipeDeck count={6} label="Navegar pelos sinais" className="bento mt-12 md:mt-16">
         {tile(metabolismo, 0)}
         {tile(musculo, 1)}
         {tile(hormonios, 2)}
@@ -166,7 +168,7 @@ export function SymptomsSection() {
             </span>
           </Link>
         </li>
-      </ul>
+      </SwipeDeck>
     </section>
   );
 }

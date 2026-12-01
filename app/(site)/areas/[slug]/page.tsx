@@ -13,6 +13,7 @@ import { areaCrumbs, areaSeo } from "@/components/areas/seo";
 import { areaTheme, slotTone, TONE_INK } from "@/components/areas/theme";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { SLOT_IMAGES } from "@/lib/slot-images";
 import { ImageSlot } from "@/components/ui/ImageSlot";
 
 export async function generateStaticParams() {
@@ -94,7 +95,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
           </div>
           <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mr-0">
             <ImageSlot
-              id={`area-${area.slug}`}
+              id={SLOT_IMAGES[`home-area-${area.slug}`] ? `home-area-${area.slug}` : `area-${area.slug}`}
               suggestion={theme.hero.suggestion}
               alt={theme.hero.alt}
               tone={slotTone(theme.tone)}

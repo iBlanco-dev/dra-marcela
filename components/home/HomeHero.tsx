@@ -38,14 +38,10 @@ export function HomeHero() {
               </span>
             </h1>
 
-            <div className="mt-10 max-w-xl space-y-4">
+            <div className="mt-10 max-w-xl">
               <p className="intro-fade text-lg leading-relaxed text-cream/85 md:text-xl" style={d(420)}>
                 Uma abordagem médica para compreender metabolismo, composição corporal, saúde hormonal, energia, sono
                 e envelhecimento.
-              </p>
-              <p className="intro-fade text-base leading-relaxed text-cream/65" style={d(500)}>
-                Nem sempre o problema é falta de esforço. Muitas vezes, é preciso compreender o que mudou na forma
-                como o organismo responde.
               </p>
             </div>
 

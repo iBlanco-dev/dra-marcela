@@ -35,9 +35,9 @@ export const SLOT_IMAGES: Record<string, SlotImage> = Object.fromEntries([
   p("home-novo-olhar"),
   p("home-consultorio", 1229, 768, "Mesa de consultório preparada para uma consulta, com caderno, exames e duas cadeiras frente a frente"),
   p("home-area-emagrecimento-e-saude-metabolica", 614, 768, "Refeição equilibrada sobre mesa de linho clara, em luz natural"),
-  p("home-area-menopausa-e-saude-da-mulher"),
-  p("home-area-composicao-corporal"),
-  p("home-area-massa-muscular"),
+  p("home-area-menopausa-e-saude-da-mulher", 768, 960, "Mulher caminhando sorridente em uma trilha arborizada ao entardecer"),
+  p("home-area-composicao-corporal", 768, 960, "Mão feminina segurando um halter leve durante um exercício de força, em ambiente claro"),
+  p("home-area-massa-muscular", 768, 960, "Mão de mulher segurando um kettlebell sobre piso de madeira clara"),
   // Áreas (hero)
   p("area-emagrecimento-e-saude-metabolica"),
   p("area-menopausa-e-saude-da-mulher"),
