@@ -13,7 +13,7 @@
 
   /* Paleta neutra (minimalista, tons quentes discretos — sem verde/terracota).
      Os nomes v2 foram mantidos para não reescrever componentes. */
-  --cream: oklch(97.6% 0.006 80);      /* fundo marfim */
+  --cream: #fcfaf6;                    /* fundo marfim */
   --paper: oklch(99.4% 0.003 85);      /* cards */
   --moss: oklch(31% 0.008 60);         /* grafite quente (primário) */
   --forest: oklch(21% 0.006 60);       /* quase preto quente */
