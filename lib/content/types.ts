@@ -32,7 +32,12 @@ export type ArticleSummary = {
   datePublished: string | null;
   dateModified: string | null;
   medicalReviewStatus: "revisado" | "pendente";
+  /** “Esconder do Google” (SEO no Studio): fica fora do sitemap e recebe noindex. */
+  noindex: boolean;
 };
+
+/** Imagem de compartilhamento (og:image) já recortada em 1200×630. */
+export type OgImage = { url: string; width: number; height: number; alt: string | null };
 
 export type Article = ArticleSummary & {
   medicalReviewDate: string | null;
@@ -42,6 +47,7 @@ export type Article = ArticleSummary & {
   metaDescription: string | null;
   seoIntent: string | null;
   medicalConditionName: string | null;
+  ogImage: OgImage | null;
   /** Corpo em Portable Text. Seções originais viram `h2` + parágrafos. */
   body: PortableTextBlock[];
   faq: FaqItem[];

@@ -26,8 +26,18 @@ const summaryProjection = /* groq */ `
   "pillarSlug": pillar->slug.current,
   datePublished,
   dateModified,
-  medicalReviewStatus
+  medicalReviewStatus,
+  "noindex": coalesce(seo.noindex, false)
 `;
+
+/** Texto rico (tópicos e corpo antigo): imagens com URL e dimensões do asset. */
+const richText = /* groq */ `{
+  ...,
+  _type == "image" => {
+    ...,
+    "asset": asset->{ _id, url, "metadata": { "dimensions": metadata.dimensions, "lqip": metadata.lqip } }
+  }
+}`;
 
 export const articleSummariesQuery = /* groq */ `
   *[${articleFilter}] | ${articleOrder} {
@@ -35,8 +45,8 @@ export const articleSummariesQuery = /* groq */ `
   }
 `;
 
-export const articleBySlugQuery = /* groq */ `
-  *[${articleFilter} && slug.current == $slug][0] {
+/** Campos completos de um artigo (página do artigo e prévia do painel). */
+const articleProjection = /* groq */ `{
     ${summaryProjection},
     medicalReviewDate,
     areaLinkOverride,
@@ -44,16 +54,25 @@ export const articleBySlugQuery = /* groq */ `
     "metaDescription": seo.metaDescription,
     seoIntent,
     medicalConditionName,
-    "body": coalesce(body[] {
-      ...,
-      _type == "image" => {
-        ...,
-        "asset": asset->{ _id, url, "dimensions": metadata.dimensions, "lqip": metadata.lqip }
-      }
-    }, []),
+    "ogImage": seo.ogImage { alt, asset, crop, hotspot },
+    // Tópicos do Studio (heading + content). O site os achata em h2 + blocos (lib/sanity/source.ts).
+    "sections": coalesce(sections[] { _key, heading, "content": coalesce(content[] ${richText}, []) }, []),
+    // Formato antigo (corpo único em Portable Text), usado só se não houver tópicos.
+    "body": coalesce(body[] ${richText}, []),
     "faq": coalesce(faq[] { question, answer }, []),
     "references": coalesce(references[] { label, url }, [])
-  }
+  }`;
+
+export const articleBySlugQuery = /* groq */ `
+  *[${articleFilter} && slug.current == $slug][0] ${articleProjection}
+`;
+
+/**
+ * Prévia do painel: um artigo pelo _id. Com perspective "drafts" o rascunho aparece no lugar do
+ * publicado (sem exigir endereço preenchido).
+ */
+export const articleByIdQuery = /* groq */ `
+  *[_type == "article" && _id == $id][0] ${articleProjection}
 `;
 
 export const areasQuery = /* groq */ `

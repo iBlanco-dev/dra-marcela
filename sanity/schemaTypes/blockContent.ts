@@ -2,8 +2,9 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { altField } from "./objects";
 
 /**
- * Corpo dos artigos (Portable Text). A importação grava cada seção original como
- * um bloco `h2` seguido de parágrafos `normal` — mesmo formato de lib/content/local.ts.
+ * Texto de um tópico do artigo (Portable Text). O título do tópico já vira o H2 no site,
+ * por isso aqui só existem parágrafo, subtítulo menor (H3), citação, listas, links e imagens.
+ * A importação grava cada parágrafo original como um bloco `normal`.
  */
 export const blockContent = defineType({
   name: "blockContent",
@@ -14,9 +15,8 @@ export const blockContent = defineType({
       type: "block",
       styles: [
         { title: "Parágrafo", value: "normal" },
-        { title: "Subtítulo (H2)", value: "h2" },
         { title: "Subtítulo menor (H3)", value: "h3" },
-        { title: "Citação", value: "blockquote" },
+        { title: "Citação em destaque", value: "blockquote" },
       ],
       lists: [
         { title: "Lista com marcadores", value: "bullet" },

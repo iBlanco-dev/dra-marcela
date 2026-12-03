@@ -11,8 +11,8 @@
  *   NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET (padrão production),
  *   NEXT_PUBLIC_SANITY_API_VERSION, SANITY_API_WRITE_TOKEN (token com permissão Editor).
  *
- * Idempotente: todos os documentos têm _id determinístico (article.<slug>, area.<slug>,
- * cluster.<n>, author.marcela-verbena, siteSettings) e são gravados com createOrReplace.
+ * Idempotente: todos os documentos têm _id determinístico (article-<slug>, area-<slug>,
+ * cluster-<n>, author-marcela-verbena, siteSettings) e são gravados com createOrReplace.
  * Rodar de novo SOBRESCREVE edições feitas no Studio nesses documentos — use só na
  * migração inicial (ou de propósito para restaurar o conteúdo original).
  * Imagens: o Sanity deduplica assets pelo hash do arquivo, então reenviar não duplica.
@@ -49,7 +49,7 @@ const token = process.env.SANITY_API_WRITE_TOKEN ?? "";
 /** Mesmo conjunto de lib/content/local.ts: áreas que existem mas não aparecem na home. */
 const HOME_HIDDEN_AREAS = new Set(["saude-intestinal-e-inflamacao"]);
 
-const AUTHOR_ID = "author.marcela-verbena";
+const AUTHOR_ID = "author-marcela-verbena";
 const SITE_SETTINGS_ID = "siteSettings";
 
 const IMAGES = {
@@ -89,45 +89,36 @@ type Seed = { areas: SeedArea[]; articles: SeedArticle[] };
 type Doc = { _id: string; _type: string; [key: string]: unknown };
 
 // ---------------------------------------------------------------------------
-// Conversão (mesma forma de sectionsToPortableText em lib/content/local.ts)
+// Conversão: seções do original → tópicos (`articleSection`) do Studio
 // ---------------------------------------------------------------------------
 
 /**
- * Cópia da lógica de lib/content/local.ts#sectionsToPortableText (não dá para importar:
- * aquele módulo usa "server-only"). Cada seção → bloco `h2` + um bloco `normal` por
- * parágrafo, sem marks. Diferença única: as _keys são determinísticas por artigo
- * (k0, k1, …), para que reimportar gere exatamente o mesmo documento.
+ * Cada seção original vira um tópico { heading, content } em que `content` tem um bloco
+ * `normal` por parágrafo, sem marks. O site achata os tópicos de volta em h2 + parágrafos
+ * (lib/sanity/source.ts), no mesmo formato de lib/content/local.ts#sectionsToPortableText.
+ * As _keys são determinísticas por artigo (s0, s0p0, …), para que reimportar gere exatamente
+ * o mesmo documento.
  */
-function sectionsToPortableText(sections: Section[]) {
-  let seq = 0;
-  const k = () => `k${(seq++).toString(36)}`;
-  const blocks: Record<string, unknown>[] = [];
-  for (const s of sections ?? []) {
-    blocks.push({
+function sectionsToTopics(sections: Section[]) {
+  return (sections ?? []).map((s, i) => ({
+    _type: "articleSection",
+    _key: `s${i}`,
+    heading: s.heading,
+    content: (s.body ?? []).map((p, j) => ({
       _type: "block",
-      _key: k(),
-      style: "h2",
+      _key: `s${i}p${j}`,
+      style: "normal",
       markDefs: [],
-      children: [{ _type: "span", _key: k(), text: s.heading, marks: [] }],
-    });
-    for (const p of s.body ?? []) {
-      blocks.push({
-        _type: "block",
-        _key: k(),
-        style: "normal",
-        markDefs: [],
-        children: [{ _type: "span", _key: k(), text: p, marks: [] }],
-      });
-    }
-  }
-  return blocks;
+      children: [{ _type: "span", _key: `s${i}p${j}t`, text: p, marks: [] }],
+    })),
+  }));
 }
 
 const ref = (id: string) => ({ _type: "reference", _ref: id });
 const slugField = (current: string) => ({ _type: "slug", current });
-const articleId = (slug: string) => `article.${slug}`;
-const areaId = (slug: string) => `area.${slug}`;
-const clusterId = (n: number) => `cluster.${n}`;
+const articleId = (slug: string) => `article-${slug}`;
+const areaId = (slug: string) => `area-${slug}`;
+const clusterId = (n: number) => `cluster-${n}`;
 
 /** Remove chaves undefined/null para não gravar campos vazios. */
 function compact<T extends Record<string, unknown>>(obj: T): T {
@@ -279,7 +270,7 @@ function buildArticles(seed: Seed): Doc[] {
       title: a.title,
       slug: slugField(a.slug),
       excerpt: a.excerpt,
-      body: sectionsToPortableText(a.sections),
+      sections: sectionsToTopics(a.sections),
       faq: (a.faq ?? []).map((f, j) => ({ _type: "faqItem", _key: `faq${j}`, question: f.question, answer: f.answer })),
       references: (a.references ?? []).map((r, j) =>
         compact({ _type: "referenceItem", _key: `ref${j}`, label: r.label, url: r.url }),
@@ -350,7 +341,9 @@ async function main() {
     .filter(([, slug]) => slug)
     .map(([n, slug]) => ({ id: clusterId(n), pillar: articleId(slug as string) }));
 
-  const blocks = articles.reduce((sum, a) => sum + ((a.body as unknown[])?.length ?? 0), 0);
+  type Topic = { content: unknown[] };
+  const topics = articles.flatMap((a) => (a.sections as Topic[] | undefined) ?? []);
+  const blocks = topics.reduce((sum, t) => sum + 1 + t.content.length, 0);
   const counts = {
     artigos: articles.length,
     áreas: areas.length,
@@ -358,7 +351,8 @@ async function main() {
     autoras: 1,
     configurações: 1,
     imagens: Object.keys(IMAGES).length,
-    "blocos Portable Text": blocks,
+    tópicos: topics.length,
+    "títulos + parágrafos": blocks,
     "artigos revisados": articles.filter((a) => a.medicalReviewStatus === "revisado").length,
     "artigos pendentes": articles.filter((a) => a.medicalReviewStatus === "pendente").length,
     "refs artigo→pilar": articlePillarPatches.length,

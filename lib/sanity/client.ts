@@ -5,8 +5,11 @@ import { apiVersion, dataset, projectId } from "./env";
  * Client de leitura do site. Criado sob demanda para que importar este módulo nunca
  * quebre quando o Sanity ainda não está configurado (createClient exige projectId).
  *
- * - useCdn: true → API CDN (rápida, eventual consistency de segundos). O site já é
- *   prerenderizado e revalidado por tag via webhook, então o CDN é suficiente.
+ * - useCdn: false → API ao vivo (sempre a versão mais recente). O site já guarda tudo no cache
+ *   do Next ('use cache' + cacheTag) e só consulta o Sanity no build e ao revalidar; com a API
+ *   CDN, a revalidação logo após publicar podia pegar a lista antiga (o CDN levou >20 s para
+ *   atualizar em teste) e a página ficava em cache sem o artigo novo. É a recomendação do
+ *   Sanity para geração estática com revalidação sob demanda.
  * - perspective: "published" → nunca devolve rascunhos.
  * - Sem token: o dataset `production` é público para leitura.
  */
@@ -22,7 +25,7 @@ export function getClient(): SanityClient {
     projectId,
     dataset,
     apiVersion,
-    useCdn: true,
+    useCdn: false,
     perspective: "published",
   });
   return readClient;

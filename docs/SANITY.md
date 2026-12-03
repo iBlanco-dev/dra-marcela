@@ -12,7 +12,8 @@ a usar `lib/sanity/source.ts` automaticamente — nenhuma página precisa mudar.
 | Studio embutido em `/studio` (fora do grupo `(site)`: sem header/footer, `noindex`) | `app/studio/[[...tool]]/` |
 | Configuração do Studio (pt-BR, menu, singleton, Vision só para admin) | `sanity.config.ts`, `sanity/structure.ts` |
 | Schemas: `article`, `area`, `cluster`, `author`, `siteSettings` (+ `seo`, `blockContent`, `faqItem`, `referenceItem`, `imageWithAlt`) | `sanity/schemaTypes/` |
-| Client de leitura (`useCdn: true`, `perspective: "published"`, sem token) | `lib/sanity/client.ts` |
+| Client de leitura (`useCdn: false`, `perspective: "published"`, sem token) | `lib/sanity/client.ts` |
+| Publicação automática pela planilha do Google (`/api/publicar`) | `docs/PUBLICACAO-AUTOMATICA.md` |
 | Consultas GROQ e fonte de conteúdo (mesmo contrato de `lib/content/types.ts`) | `lib/sanity/queries.ts`, `lib/sanity/source.ts` |
 | Helper de imagens `urlFor()` (já com `auto=format`) | `lib/sanity/image.ts` |
 | Importação do conteúdo original | `migration/tools/import-to-sanity.ts` |
@@ -46,8 +47,8 @@ SANITY_REVALIDATE_SECRET=...        # passo 6 (gere com: node -e "console.log(re
 
 Na **Vercel** (Settings → Environment Variables), cadastre `NEXT_PUBLIC_SANITY_PROJECT_ID`,
 `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION` e `SANITY_REVALIDATE_SECRET`
-(Production e Preview). `SANITY_API_WRITE_TOKEN` **não** precisa ir para a Vercel — só é usado
-pelo script de importação na sua máquina. Variáveis `NEXT_PUBLIC_*` entram no build: depois de
+(Production e Preview). `SANITY_API_WRITE_TOKEN` **também** vai para a Vercel: além da importação, é usado pela
+publicação automática (`/api/publicar`), junto com `PUBLISH_API_KEY` (ver `docs/PUBLICACAO-AUTOMATICA.md`). Variáveis `NEXT_PUBLIC_*` entram no build: depois de
 alterá-las, faça um novo deploy.
 
 ### 3. CORS (obrigatório para o Studio em /studio)
@@ -76,11 +77,12 @@ npm run sanity:import       # grava no dataset (lê .env.local)
 
 O script cria, com `_id` determinístico e `createOrReplace` (em transações de 20 documentos):
 
-- `author.marcela-verbena` (dados de `doctor` em `lib/site.ts` + foto `public/images/marcela-portrait.jpg`)
+- `author-marcela-verbena` (dados de `doctor` em `lib/site.ts` + foto `public/images/marcela-portrait.jpg`)
+- (IDs sem ponto de propósito: no Sanity, `_id` com `.` fica privado e o site, que lê sem token, não o enxerga.)
 - `siteSettings` (dados de `clinic`/`site` + logo `relive-logo.jpg` + OG padrão `public/og/og-dra-marcela-verbena.png`)
-- `area.<slug>` × 13 (`order` = posição original; `saude-intestinal-e-inflamacao` com `showOnHome: false`)
-- `cluster.1` … `cluster.10` (nome “Cluster N”; pilar = `pillarSlug` mais frequente do grupo; o 9 fica vazio)
-- `article.<slug>` × 64 — `sections` convertidas para Portable Text exatamente como em
+- `area-<slug>` × 13 (`order` = posição original; `saude-intestinal-e-inflamacao` com `showOnHome: false`)
+- `cluster-1` … `cluster-10` (nome “Cluster N”; pilar = `pillarSlug` mais frequente do grupo; o 9 fica vazio)
+- `article-<slug>` × 64 — `sections` convertidas para Portable Text exatamente como em
   `lib/content/local.ts` (`h2` + parágrafos), `order` = índice original (0–63), refs para área,
   cluster, artigo-pilar e revisora; datas, slugs e `medicalReviewStatus` preservados.
 
@@ -136,6 +138,27 @@ cobrança). O plano Free inclui até 20 usuários. Ela acessa o painel em
 - **Todos os artigos (ordem do site)**, **por data de publicação**, **revisados** e **por área**.
 - **Áreas de atuação**, **Grupos temáticos (clusters)**, **Autoras / revisoras**.
 
+### Editor de artigos (painel de publicação)
+
+Cada artigo abre com três abas no topo:
+
+| Aba | O que faz |
+| --- | --- |
+| **Editar** | Formulário dividido em grupos: *Principal* (título, endereço, resumo), *Tópicos*, *Perguntas frequentes*, *Referências científicas*, *Organização*, *Revisão médica e datas*, *SEO*. |
+| **Prévia** | Mostra o rascunho como vai ficar no site: área, título, resumo, aviso de revisão, sumário, tópicos (com “Resposta rápida” em destaque), FAQ e referências. Botão “Abrir no site” quando já publicado. |
+| **Checklist** | Lista o que falta antes de publicar (vermelho = incompleto; amarelo = sugestão de qualidade/SEO), atualizada enquanto se edita. Regras em `sanity/lib/articleChecks.ts`. |
+
+- **Tópicos** (`sections`, tipo `articleSection`): cada um tem *Título do tópico* (vira o H2 e um item
+  do sumário no site) e *Texto do tópico* (parágrafos, H3, citação, listas, links e imagens com alt).
+  Arrastar reordena. Um tópico chamado “Resposta rápida” vira o card de resumo em destaque.
+  O site achata os tópicos em `h2` + blocos (`lib/sanity/source.ts#topicsToBody`), no mesmo
+  formato da fonte local — o HTML dos 64 artigos importados é idêntico ao da fonte local.
+- **Artigo novo** já começa com o tópico “Resposta rápida” e revisão “Pendente”.
+- **Publicar** preenche a *Data de publicação* com a data de hoje se estiver vazia
+  (`sanity/actions/publishWithDates.ts`).
+- **SEO → Imagem de compartilhamento** vira o og:image do artigo (recortada em 1200×630 respeitando o
+  ponto de foco) e **Esconder do Google** aplica `noindex` e tira o artigo do sitemap.
+
 Validações: slug obrigatório e único; alt obrigatório em toda imagem; “Título para o Google” com
 contador e aviso acima de 60 caracteres; “Descrição para o Google” com contador e aviso acima de
 160 (avisos não bloqueiam a publicação); links do texto aceitam caminhos internos (`/artigos/...`)
@@ -172,10 +195,15 @@ const src = urlFor(image).width(1200).height(630).fit("crop").url();
 - `/studio` é client-only: `Studio.tsx` carrega o Studio com `next/dynamic({ ssr: false })`, então o
   pacote `sanity` nunca roda no servidor nem entra no bundle das páginas do site. A página não lê
   params/cookies/headers e não exporta `dynamic`/`revalidate` (compatível com `cacheComponents`).
-- Leitura sempre com `perspective: "published"` (rascunhos nunca vazam) e via API CDN; o cache do
-  Next (`'use cache'` + `cacheTag` em `lib/content/index.ts`) mais o webhook garantem atualização.
-- Campos `seo.ogImage` e `seo.noindex` existem no Studio, mas ainda **não** fazem parte do contrato
-  `lib/content/types.ts`; para usá-los nas páginas é preciso estendê-lo (e a fonte local).
-- O corpo dos artigos pode conter blocos `image` (com `alt`, `caption` e `asset` expandido com
-  `url`/`dimensions`/`lqip`) e listas/links/H3; o renderizador de Portable Text das páginas precisa
-  tratar esses tipos quando a cliente começar a usá-los (o conteúdo importado só tem `h2` + parágrafos).
+- Leitura sempre com `perspective: "published"` (rascunhos nunca vazam) e pela API **ao vivo**
+  (`useCdn: false`): o cache é o do Next (`'use cache'` + `cacheTag` em `lib/content/index.ts`), e o
+  Sanity só é consultado no build e ao revalidar. Com a API CDN, a revalidação logo após publicar
+  pegava a lista antiga (o CDN levou mais de 20 s em teste) e a página ficava em cache sem o artigo.
+- Artigos: `seo.ogImage` e `seo.noindex` fazem parte do contrato (`ogImage`, `noindex` em
+  `lib/content/types.ts`). Em áreas eles ainda não são usados.
+- Imagens no texto: a consulta expande `asset->{url, metadata{dimensions, lqip}}` e
+  `components/articles/ArticleBody.tsx` as renderiza com `next/image`.
+- As consultas ao Sanity usam `cache: "no-store"` (`lib/sanity/source.ts`): o cache fica só no
+  `'use cache'`. Com o cache de fetch do Next, respostas antigas ficavam em `.next/cache/fetch-cache`
+  e eram reaproveitadas no build seguinte (inclusive na Vercel, que restaura esse cache).
+- Documentos antigos com o campo `body` (corpo único) continuam funcionando: sem `sections`, o site usa `body`.

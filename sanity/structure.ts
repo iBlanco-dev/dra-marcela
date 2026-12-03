@@ -4,7 +4,11 @@ import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { TagIcon } from "@sanity/icons/Tag";
 import { ThListIcon } from "@sanity/icons/ThList";
 import { WarningOutlineIcon } from "@sanity/icons/WarningOutline";
-import type { StructureResolver } from "sanity/structure";
+import { EditIcon } from "@sanity/icons/Edit";
+import { EyeOpenIcon } from "@sanity/icons/EyeOpen";
+import type { DefaultDocumentNodeResolver, StructureResolver } from "sanity/structure";
+import { ArticleChecklist } from "./components/ArticleChecklist";
+import { ArticlePreview } from "./components/ArticlePreview";
 import { SITE_SETTINGS_ID } from "./schemaTypes/siteSettings";
 
 const API_VERSION = "2026-11-01";
@@ -123,3 +127,15 @@ export const structure: StructureResolver = (S) =>
         ),
       S.documentTypeListItem("author").title("Autoras / revisoras"),
     ]);
+
+/** Abas do editor de artigo: Editar (formulário), Prévia e Checklist de publicação. */
+function articleViews(S: Parameters<DefaultDocumentNodeResolver>[0]) {
+  return [
+    S.view.form().title("Editar").icon(EditIcon),
+    S.view.component(ArticlePreview).id("preview").title("Prévia").icon(EyeOpenIcon),
+    S.view.component(ArticleChecklist).id("checklist").title("Checklist").icon(CheckmarkCircleIcon),
+  ];
+}
+
+export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) =>
+  schemaType === "article" ? S.document().views(articleViews(S)) : S.document();

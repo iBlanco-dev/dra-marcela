@@ -4,7 +4,7 @@ import { article } from "./article";
 import { author } from "./author";
 import { blockContent } from "./blockContent";
 import { cluster } from "./cluster";
-import { faqItem, imageWithAlt, referenceItem, seo } from "./objects";
+import { articleSection, faqItem, imageWithAlt, referenceItem, seo } from "./objects";
 import { siteSettings } from "./siteSettings";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -16,6 +16,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
   // Objetos
   blockContent,
+  articleSection,
   seo,
   imageWithAlt,
   faqItem,

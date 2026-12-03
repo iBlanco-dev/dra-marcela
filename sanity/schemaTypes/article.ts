@@ -13,7 +13,10 @@ export const article = defineType({
   type: "document",
   icon: DocumentTextIcon,
   groups: [
-    { name: "content", title: "Conteúdo", default: true },
+    { name: "content", title: "Principal", default: true },
+    { name: "topics", title: "Tópicos" },
+    { name: "faq", title: "Perguntas frequentes" },
+    { name: "references", title: "Referências científicas" },
     { name: "organization", title: "Organização" },
     { name: "review", title: "Revisão médica e datas" },
     { name: "seo", title: "SEO" },
@@ -49,28 +52,58 @@ export const article = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "body",
-      title: "Texto do artigo",
-      type: "blockContent",
-      group: "content",
+      name: "sections",
+      title: "Tópicos do artigo",
+      type: "array",
+      group: ["topics", "content"],
       description:
-        "Use “Subtítulo (H2)” para cada seção e “Subtítulo menor (H3)” para subdivisões. Não use H1 (o título já é o H1).",
+        "Cada tópico tem um título (subtítulo no site e item do sumário) e o texto. Arraste para reordenar. Sugestão: comece com “Resposta rápida” (resumo em 2–4 frases) e use de 4 a 8 tópicos.",
+      of: [{ type: "articleSection" }],
+      validation: (rule) => [
+        rule.required().min(1).error("Adicione pelo menos um tópico."),
+        rule
+          .custom((items?: { heading?: string }[]) => {
+            const seen = new Set<string>();
+            for (const it of items ?? []) {
+              const h = it.heading?.trim().toLowerCase();
+              if (!h) continue;
+              if (seen.has(h)) return `Há dois tópicos com o título “${it.heading}”.`;
+              seen.add(h);
+            }
+            return true;
+          })
+          .warning(),
+      ],
     }),
     defineField({
       name: "faq",
       title: "Perguntas frequentes",
       type: "array",
-      group: "content",
-      description: "Opcional. Aparecem no fim do artigo e podem ser exibidas pelo Google como perguntas e respostas.",
+      group: "faq",
+      description:
+        "Aparecem no fim do artigo e são enviadas ao Google como perguntas e respostas (FAQ). Recomendado: 3 a 6 perguntas reais de pacientes, com respostas curtas e diretas.",
       of: [{ type: "faqItem" }],
+      validation: (rule) =>
+        rule
+          .custom((items?: unknown[]) =>
+            items?.length ? true : "Artigos com perguntas frequentes costumam aparecer melhor no Google.",
+          )
+          .warning(),
     }),
     defineField({
       name: "references",
-      title: "Referências bibliográficas",
+      title: "Referências científicas",
       type: "array",
-      group: "content",
-      description: "Estudos e fontes citados no artigo.",
+      group: "references",
+      description:
+        "Estudos, diretrizes e fontes citados no artigo, na ordem em que devem aparecer. Sempre que possível, inclua o link (PubMed, DOI ou site da sociedade médica).",
       of: [{ type: "referenceItem" }],
+      validation: (rule) =>
+        rule
+          .custom((items?: unknown[]) =>
+            items?.length ? true : "Conteúdo de saúde deve citar fontes — isso pesa na confiança do Google (E-E-A-T).",
+          )
+          .warning(),
     }),
 
     // ---------- Organização ----------
@@ -174,7 +207,8 @@ export const article = defineType({
       type: "date",
       group: "review",
       options: { dateFormat: "DD/MM/YYYY" },
-      description: "Data exibida no artigo e informada ao Google.",
+      description:
+        "Data exibida no artigo e informada ao Google. Se ficar vazia, é preenchida automaticamente com a data de hoje ao clicar em “Publicar”.",
     }),
     defineField({
       name: "dateModified",
@@ -208,6 +242,10 @@ export const article = defineType({
       description: "Nota interna sobre o objetivo do artigo. Não aparece no site.",
     }),
   ],
+  initialValue: () => ({
+    medicalReviewStatus: "pendente",
+    sections: [{ _type: "articleSection", _key: "resposta-rapida", heading: "Resposta rápida" }],
+  }),
   orderings: [
     {
       title: "Ordem editorial",

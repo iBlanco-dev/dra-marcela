@@ -50,6 +50,7 @@ function toSummary(a: SeedArticle): ArticleSummary {
     datePublished: (a.datePublished as string | undefined) ?? null,
     dateModified: (a.dateModified as string | undefined) ?? null,
     medicalReviewStatus: a.medicalReviewStatus === "revisado" ? "revisado" : "pendente",
+    noindex: false,
   };
 }
 
@@ -62,6 +63,7 @@ function toArticle(a: SeedArticle): Article {
     metaDescription: (a.metaDescription as string | undefined) ?? null,
     seoIntent: (a.seoIntent as string | undefined) ?? null,
     medicalConditionName: (a.medicalConditionName as string | undefined) ?? null,
+    ogImage: null,
     body: sectionsToPortableText(a.sections as { heading: string; body: string[] }[]),
     faq: (a.faq as Article["faq"] | undefined) ?? [],
     references: (a.references as Article["references"] | undefined) ?? [],
@@ -81,7 +83,7 @@ export const local = {
     }));
   },
   async getArticleSummaries(): Promise<ArticleSummary[]> {
-    return articles.map(({ slug, title, excerpt, areaSlug, cluster, pillarSlug, datePublished, dateModified, medicalReviewStatus }) => ({
+    return articles.map(({ slug, title, excerpt, areaSlug, cluster, pillarSlug, datePublished, dateModified, medicalReviewStatus, noindex }) => ({
       slug,
       title,
       excerpt,
@@ -91,6 +93,7 @@ export const local = {
       datePublished,
       dateModified,
       medicalReviewStatus,
+      noindex,
     }));
   },
   async getArticle(slug: string): Promise<Article | null> {

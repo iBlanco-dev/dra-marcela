@@ -1,8 +1,8 @@
 import { defineField, defineType, type StringRule } from "sanity";
 import { withCharCount } from "../components/CharCountInput";
+import { META_DESCRIPTION_MAX, SEO_TITLE_MAX, topicText } from "../lib/text";
 
-export const SEO_TITLE_MAX = 60;
-export const META_DESCRIPTION_MAX = 160;
+export { META_DESCRIPTION_MAX, SEO_TITLE_MAX, topicText };
 
 /** Alt obrigatório quando há imagem. */
 export const requiredAlt = (rule: StringRule) =>
@@ -88,7 +88,13 @@ export const faqItem = defineType({
       name: "question",
       title: "Pergunta",
       type: "string",
-      validation: (rule) => rule.required(),
+      description: "Escreva como a paciente perguntaria. Ex.: “Menopausa engorda?”",
+      validation: (rule) => [
+        rule.required().error("Escreva a pergunta."),
+        rule
+          .custom((q?: string) => (!q || q.trim().endsWith("?") ? true : "Termine a pergunta com “?”."))
+          .warning(),
+      ],
     }),
     defineField({
       name: "answer",
@@ -124,4 +130,45 @@ export const referenceItem = defineType({
     }),
   ],
   preview: { select: { title: "label", subtitle: "url" } },
+});
+
+type PortableBlock = { _type?: string; children?: { text?: string }[] };
+
+/**
+ * Tópico do artigo: título (vira H2 e item do sumário no site) + texto.
+ * Um tópico chamado “Resposta rápida” vira um card de destaque no topo do artigo.
+ */
+export const articleSection = defineType({
+  name: "articleSection",
+  title: "Tópico",
+  type: "object",
+  fields: [
+    defineField({
+      name: "heading",
+      title: "Título do tópico",
+      type: "string",
+      description:
+        "Vira um subtítulo (H2) no site e um item do sumário “Neste artigo”. Dica: um primeiro tópico chamado “Resposta rápida” aparece como resumo em destaque — e ajuda o Google a exibir o artigo como resposta direta.",
+      validation: (rule) => rule.required().error("Dê um título ao tópico."),
+    }),
+    defineField({
+      name: "content",
+      title: "Texto do tópico",
+      type: "blockContent",
+      description: "Parágrafos, listas, subtítulos menores (H3), citações, links e imagens.",
+      validation: (rule) => rule.required().min(1).error("Escreva o texto do tópico."),
+    }),
+  ],
+  preview: {
+    select: { title: "heading", content: "content" },
+    prepare({ title, content }: { title?: string; content?: PortableBlock[] }) {
+      const text = topicText(content);
+      const words = text ? text.split(/\s+/).length : 0;
+      const excerpt = text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text;
+      return {
+        title: title || "Tópico sem título",
+        subtitle: words ? `${words} palavras · ${excerpt}` : "Sem texto ainda",
+      };
+    },
+  },
 });

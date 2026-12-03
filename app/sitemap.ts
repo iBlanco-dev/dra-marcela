@@ -68,12 +68,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Artigos-pilar (referenciados por `pillarSlug` de outros artigos) recebem prioridade maior.
   const pillarSlugs = new Set(articles.map((a) => a.pillarSlug).filter(Boolean));
 
-  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: absoluteUrl(`/artigos/${article.slug}`),
-    lastModified: toDate(article.dateModified ?? article.datePublished),
-    changeFrequency: "monthly",
-    priority: pillarSlugs.has(article.slug) ? 0.8 : 0.7,
-  }));
+  const articleEntries: MetadataRoute.Sitemap = articles
+    .filter((article) => !article.noindex)
+    .map((article) => ({
+      url: absoluteUrl(`/artigos/${article.slug}`),
+      lastModified: toDate(article.dateModified ?? article.datePublished),
+      changeFrequency: "monthly",
+      priority: pillarSlugs.has(article.slug) ? 0.8 : 0.7,
+    }));
 
   return [...statics, ...areaEntries, ...articleEntries];
 }
