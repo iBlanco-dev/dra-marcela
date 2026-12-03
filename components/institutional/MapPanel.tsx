@@ -15,7 +15,7 @@ export function MapPanel({ children, title = "Mapa Relive Med Clinic" }: { child
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
-      <div className="glass relative z-[1] mx-3 -mt-40 mb-3 rounded-[1.5rem] p-7 text-forest shadow-[0_30px_60px_-30px_rgba(10,30,20,0.5)] md:absolute md:bottom-6 md:left-6 md:m-0 md:w-[25rem] md:p-9">
+      <div className="glass relative z-[1] bg-paper mx-3 -mt-40 mb-3 rounded-[1.5rem] p-7 text-forest shadow-[0_30px_60px_-30px_rgba(10,30,20,0.5)] md:absolute md:bottom-6 md:left-6 md:m-0 md:w-[25rem] md:p-9">
         {children}
       </div>
     </div>
