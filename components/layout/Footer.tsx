@@ -3,7 +3,6 @@ import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { WhatsAppGlyph } from "@/components/layout/WhatsAppGlyph";
-import { ButtonLink } from "@/components/ui/Button";
 import { clinic, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
@@ -25,52 +24,21 @@ const fullAddress = `${clinic.address.street}, ${clinic.address.neighborhood}, $
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${clinic.name}, ${fullAddress}`)}`;
 
 /**
- * Rodapé v2: grande painel verde-floresta com orbes, chamada gigante, cartões de contato,
+ * Rodapé v2: painel #332f2c com orbes, cartões de contato,
  * colunas de navegação, aviso médico, documentos e assinatura gigante (via CSS, fora do texto).
- * Mantém todo o texto e links do rodapé anterior.
+ * A chamada de agendamento fica no CTA acima (CtaBand); o rodapé traz só marca, links e contato.
  */
 export function Footer() {
   return (
     <footer className="mt-24 md:mt-36">
-      <div className="panel-bleed bleed-full section-dark footer-panel relative isolate">
+      {/* Único bloco escuro do site (.section-ink = #332f2c, texto claro). */}
+      <div className="panel-bleed bleed-full section-ink footer-panel relative isolate">
         <div aria-hidden="true" className="orb orb-clay -right-40 -top-40 h-[34rem] w-[34rem] opacity-35" />
         <div aria-hidden="true" className="orb orb-sage -left-48 top-1/3 h-[30rem] w-[30rem] opacity-20" />
 
-        <div className="container-editorial relative z-[2] pt-20 md:pt-28">
-          {/* Chamada principal */}
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p data-reveal="fade" className="tag tag-dark tag-dot">
-                Próximo passo
-              </p>
-              <p data-reveal className="display-xl mt-7 max-w-[14ch] text-balance text-cream">
-                Vamos conversar sobre o seu <em className="font-accent text-clay-soft">corpo</em>?
-              </p>
-              <p
-                data-reveal
-                style={{ ["--d" as string]: "120ms" }}
-                className="mt-7 max-w-md text-base leading-relaxed text-cream/70"
-              >
-                Atendimento presencial na {clinic.name}, em Campinas. O agendamento é feito pela equipe da clínica, via
-                WhatsApp.
-              </p>
-            </div>
-            <div
-              data-reveal
-              style={{ ["--d" as string]: "200ms" }}
-              className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
-            >
-              <ButtonLink href="/agendar" variant="clay">
-                Agende sua avaliação
-              </ButtonLink>
-              <ButtonLink href={whatsappUrl()} variant="ghost-light" external>
-                WhatsApp
-              </ButtonLink>
-            </div>
-          </div>
-
+        <div className="container-editorial relative z-[2] pt-12 md:pt-16">
           {/* Bento: marca + navegação + atendimento + contato */}
-          <div className="bento mt-16 md:mt-24">
+          <div className="bento">
             <div className="glass-dark rounded-[1.75rem] p-7 md:col-span-6 md:p-9 lg:col-span-2">
               <div className="flex items-center gap-3">
                 <BrandMark tone="light" />
