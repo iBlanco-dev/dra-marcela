@@ -40,7 +40,7 @@ const chapters: Chapter[] = [
   },
   {
     title: "Evolução da visão clínica",
-    tone: "sage",
+    tone: "blush",
     body: "A prática clínica levou Marcela a integrar áreas antes tratadas de forma isolada: metabolismo, hormônios, sono, composição corporal, recuperação, comportamento e ambiente.",
   },
   {
@@ -50,17 +50,17 @@ const chapters: Chapter[] = [
   },
   {
     title: "Construção da Responsividade Biológica™",
-    tone: "blush",
+    tone: "paper",
     body: "A pergunta que orientou toda a trajetória — o que determina a capacidade do organismo de responder? — deu origem a uma estrutura conceitual autoral que hoje organiza sua leitura clínica.",
   },
   {
     title: "Atuação atual",
-    tone: "paper",
+    tone: "blush",
     body: "Realiza atendimentos presenciais na Relive Med Clinic, em Campinas, com foco em avaliação médica individualizada, saúde metabólica, composição corporal, saúde hormonal e longevidade.",
   },
   {
     title: "Visão de futuro",
-    tone: "sage",
+    tone: "paper",
     body: "Ampliar a Responsividade Biológica™ como referência de linguagem em saúde, longevidade e recuperação funcional.",
   },
   {

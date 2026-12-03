@@ -11,25 +11,27 @@
 :root {
   --radius: 1rem;
 
-  /* Paleta neutra (minimalista, tons quentes discretos — sem verde/terracota).
-     Os nomes v2 foram mantidos para não reescrever componentes. */
-  --cream: #fcfaf6;                    /* fundo marfim */
-  --paper: oklch(99.4% 0.003 85);      /* cards */
-  --moss: oklch(31% 0.008 60);         /* grafite quente (primário) */
-  --forest: oklch(21% 0.006 60);       /* quase preto quente */
-  --clay: oklch(47% 0.035 70);          /* bronze-taupe discreto (acento; AA com texto claro) */
-  --clay-soft: oklch(90% 0.02 78);     /* champanhe claro */
-  --sage: oklch(76% 0.012 70);         /* cinza areia */
-  --sage-soft: oklch(93% 0.009 75);    /* areia */
-  --blush: oklch(92.5% 0.012 60);      /* nude */
-  --mist: oklch(95.2% 0.006 80);       /* névoa */
+  /* Paleta "cappuccino" (03/12/2026): base branca + areia #ebe7e1, texto café, acento cappuccino.
+     Sóbria e minimalista, mas com mais vida que a neutra anterior. Os nomes v2 foram mantidos
+     para não reescrever componentes. Os painéis .section-dark/.section-moss invertem estes tokens
+     (ficam claros) — ver app/v2.css "Superfícies". */
+  --cream: #ffffff;                    /* fundo da página / texto sobre escuro */
+  --paper: #ffffff;                    /* cards */
+  --moss: #4a3f38;                     /* café médio (primário, cards escuros) */
+  --forest: #2a2421;                   /* café escuro (texto) */
+  --clay: #86705f;                     /* cappuccino (acento; 4.6:1 com branco = AA) */
+  --clay-soft: #d6c6b8;                /* cappuccino claro (acento sobre escuro) */
+  --sage: #c9bfb4;                     /* areia média (cards) */
+  --sage-soft: #ebe7e1;                /* areia (painéis alternados) */
+  --blush: #e2d8cc;                    /* latte (painéis de destaque: conceito, CTA) */
+  --mist: #f6f3ef;                     /* névoa (fundos sutis, chips) */
 
   /* Nomes legados → nova paleta */
   --bone: var(--cream);
   --sand: var(--mist);
   --champagne: var(--sage-soft);
   --graphite: var(--forest);
-  --olive: oklch(48% 0.014 75);
+  --olive: #6b625b;
   --cocoa: var(--moss);
   --gold: var(--clay);
 
@@ -44,13 +46,13 @@
   --secondary: var(--sage-soft);
   --secondary-foreground: var(--forest);
   --muted: var(--mist);
-  --muted-foreground: oklch(43% 0.01 60);
+  --muted-foreground: #6b625b;
   --accent: var(--clay);
   --accent-foreground: var(--cream);
   --destructive: oklch(55% 0.2 27);
   --destructive-foreground: var(--cream);
-  --border: oklch(88% 0.008 75);
-  --input: oklch(88% 0.008 75);
+  --border: #e3ded6;
+  --input: #e3ded6;
   --ring: var(--clay);
 }
 

@@ -95,12 +95,55 @@
     background: var(--clay);
     color: var(--cream);
   }
-  .section-dark {
+  /* Painéis "escuros" agora são CLAROS: invertem os tokens por dentro, então o markup existente
+     (text-cream, bg-cream/10, tag-dark, btn-light, ghost-light…) passa a render escuro-sobre-areia
+     sem reescrever componentes. --forest vira o fundo e --cream vira o texto. */
+  .section-dark,
+  .section-moss {
+    --cream: #2a2421;
+    --forest: #ebe7e1;
+    --clay-soft: var(--clay);
+    --sage: #6b625b;
+    /* Aliases legados (botões em motion.css) precisam ser redeclarados para herdar a inversão. */
+    --bone: var(--cream);
+    --graphite: var(--forest);
     background: var(--forest);
     color: var(--cream);
   }
   .section-moss {
-    background: var(--moss);
+    background: var(--blush);
+  }
+  /* Superfícies que continuam com as cores "normais" mesmo dentro de um painel invertido:
+     cards claros e escuros, fundos explícitos, vidro claro e o rodapé (.section-ink, único bloco
+     escuro do site). bg-cream fica de fora de propósito: dentro do painel ele vira o "botão escuro". */
+  .section-ink,
+  .card-moss,
+  .card-clay,
+  .card-soft,
+  .card-sage,
+  .card-blush,
+  .glass,
+  .bg-paper,
+  .bg-forest,
+  .inst-clay-deep,
+  .btn-clay,
+  .bg-white,
+  .bg-moss,
+  .bg-clay,
+  .bg-clay-soft,
+  .bg-sage,
+  .bg-sage-soft,
+  .bg-blush,
+  .bg-mist {
+    --cream: #ffffff;
+    --forest: #2a2421;
+    --clay-soft: #d6c6b8;
+    --sage: #c9bfb4;
+    --bone: var(--cream);
+    --graphite: var(--forest);
+  }
+  .section-ink {
+    background: #332f2c;
     color: var(--cream);
   }
   /* Bloco "flutuante" com cantos grandes, sangrando quase até a borda da tela. */
@@ -291,85 +334,68 @@
     }
   }
 
-  /* Avaliação: 12 dimensões em órbita (md+) / grade de pílulas (mobile) */
-  .home-orbit__center {
-    display: none;
-  }
-  .home-orbit__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-  .home-orbit__pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 100%;
-    border-radius: 999px;
-    background: var(--paper);
-    padding: 0.45rem 1rem 0.45rem 0.45rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--forest);
-    /* Mobile: o rótulo pode quebrar (ex.: "Composição corporal" em 2 colunas estreitas). */
-    min-height: 2.9rem;
-    border-radius: 1.4rem;
-    line-height: 1.2;
-    box-shadow: 0 14px 30px -20px color-mix(in oklab, var(--forest) 45%, transparent);
+  /* Avaliação: lista editorial das 12 dimensões.
+     Entrada (com .is-in do RevealObserver, atraso --d): o filete se desenha da esquerda, o número
+     sobe por trás de uma máscara e o rótulo desliza. Usa `translate`/`scale` para a entrada e
+     `transform` para o hover, para que o hover não herde o atraso escalonado. */
+  .eval-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: color-mix(in oklab, var(--forest) 15%, transparent);
+    transform-origin: 0 50%;
     transition:
-      transform 0.5s var(--ease-out-expo),
-      background 0.3s,
-      color 0.3s;
+      scale 1.3s var(--ease-out-expo) var(--d, 0ms),
+      background-color 0.4s ease;
   }
-  .home-orbit__num {
-    flex-shrink: 0;
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 999px;
-    background: var(--sage-soft);
-    color: var(--moss);
-    font-size: 0.72rem;
-    font-variant-numeric: tabular-nums;
+  .eval-row__num {
+    color: oklch(48% 0.035 75);
+    transition:
+      translate 1s var(--ease-out-expo) calc(var(--d, 0ms) + 120ms),
+      color 0.3s ease;
   }
-  .home-orbit__pill:hover {
-    background: var(--forest);
-    color: var(--cream);
-    transform: scale(1.06);
+  .eval-row__label {
+    transition:
+      translate 1s var(--ease-out-expo) calc(var(--d, 0ms) + 200ms),
+      opacity 0.9s var(--ease-out-expo) calc(var(--d, 0ms) + 200ms),
+      transform 0.5s var(--ease-out-expo);
   }
-  .home-orbit__pill:hover .home-orbit__num {
-    background: var(--clay);
-    color: var(--cream);
+  html.js .eval-row:not(.is-in)::before {
+    scale: 0 1;
   }
-  @media (min-width: 768px) {
-    .home-orbit {
-      aspect-ratio: 1;
+  html.js .eval-row:not(.is-in) .eval-row__num {
+    translate: 0 110%;
+  }
+  html.js .eval-row:not(.is-in) .eval-row__label {
+    translate: -14px 0;
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .eval-row:hover::before {
+      background-color: color-mix(in oklab, var(--forest) 45%, transparent);
     }
-    .home-orbit__center {
-      position: absolute;
-      inset: 27%;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      background: color-mix(in oklab, var(--paper) 55%, transparent);
+    .eval-row:hover .eval-row__num {
+      color: var(--forest);
     }
-    .home-orbit__list {
-      display: block;
-      position: absolute;
-      inset: 0;
+    .eval-row:hover .eval-row__label {
+      transform: translateX(6px);
     }
-    .home-orbit__list > li {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      transform: translate(-50%, -50%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .eval-row::before,
+    html.js .eval-row:not(.is-in)::before,
+    html.js .eval-row .eval-row__num,
+    html.js .eval-row:not(.is-in) .eval-row__num,
+    html.js .eval-row .eval-row__label,
+    html.js .eval-row:not(.is-in) .eval-row__label {
+      transition: none;
+      scale: none;
+      translate: none;
+      opacity: 1;
     }
-    .home-orbit__pill {
-      width: auto;
-      min-height: 0;
-      border-radius: 999px;
-      white-space: nowrap;
+    .eval-row:hover .eval-row__label {
+      transform: none;
     }
   }
 
@@ -391,35 +417,11 @@
   .home-map:hover iframe {
     filter: none;
   }
-
-  /* Letreiro do pensamento: 2ª linha no sentido inverso */
-  .home-thoughts__row--reverse .marquee__track {
-    animation-direction: reverse;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero__ring {
     animation: none;
-  }
-  .home-orbit__pill:hover {
-    transform: none;
-  }
-  /* Sem movimento: as frases quebram em linhas e a cópia do loop some (todas ficam legíveis). */
-  .home-thoughts__row {
-    mask-image: none;
-  }
-  .home-thoughts__row .marquee__track {
-    animation: none;
-    flex-wrap: wrap;
-    row-gap: 1rem;
-    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
-  }
-  .home-thoughts__row .marquee__track[aria-hidden] {
-    display: none;
-  }
-  .home-thoughts__row .marquee__track > span {
-    white-space: normal;
   }
 }
 /* --- fim Agente Home v2 --- */
@@ -796,7 +798,7 @@
 @layer components {
   /* Terracota profunda: permite texto pequeno em creme com contraste AA. */
   .inst-clay-deep {
-    background: oklch(50% 0.035 75);
+    background: #6f5a4c; /* cappuccino profundo: texto branco pequeno em AA */
     color: var(--cream);
   }
 
@@ -1170,9 +1172,10 @@ details > summary:focus-visible {
 }
 /* --- fim Agente Conteúdo v2 --- */
 
-/* Paleta neutra: em blocos escuros, o acento bronze vira champanhe claro (legível). Fora de @layer
+/* Em blocos escuros (cards/fundos escuros; os painéis .section-* agora são claros), o acento cappuccino
+   vira cappuccino claro (legível). Fora de @layer
    para vencer os utilitários. */
-:is(.section-dark, .section-moss, .card-moss, .card-clay, .bg-forest, .bg-moss, .bg-graphite) :is(.text-clay, .text-gold, .text-gold-deep) {
+:is(.section-ink, .card-moss, .card-clay, .inst-clay-deep, .bg-forest, .bg-moss, .bg-graphite) :is(.text-clay, .text-gold, .text-gold-deep) {
   color: var(--clay-soft);
 }
 
@@ -1256,15 +1259,15 @@ details > summary:focus-visible {
   padding-top: 1.5rem;
 }
 #conteudo:has([data-hero-top]) .crumbs-root ol {
-  background: color-mix(in oklab, var(--paper) 14%, transparent);
+  background: color-mix(in oklab, var(--paper) 72%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  color: color-mix(in oklab, var(--cream) 80%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cream) 14%, transparent);
+  color: var(--muted-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--forest) 8%, transparent);
 }
 #conteudo:has([data-hero-top]) .crumbs-root ol a:hover {
-  color: var(--cream);
-  background: color-mix(in oklab, var(--cream) 12%, transparent);
+  color: var(--forest);
+  background: color-mix(in oklab, var(--forest) 8%, transparent);
 }
 /* Hero de topo em tom claro (artigos/áreas): breadcrumb em vidro claro com texto escuro. */
 #conteudo:has(:is(.tone-cream, .tone-sage, .tone-blush, .tone-clay, .page-hero--light)[data-hero-top]) .crumbs-root ol {
@@ -1283,23 +1286,6 @@ details > summary:focus-visible {
   backdrop-filter: blur(16px) saturate(1.2);
 }
 
-
-/* 12 dimensões: telas bem estreitas (≤400px) — rótulos de uma palavra longa ("Comportamento") cabem. */
-@media (max-width: 400px) {
-  .home-orbit__list {
-    gap: 0.5rem;
-  }
-  .home-orbit__pill {
-    gap: 0.45rem;
-    padding-right: 0.7rem;
-    font-size: 0.84rem;
-  }
-  .home-orbit__num {
-    width: 1.75rem;
-    height: 1.75rem;
-    font-size: 0.75rem;
-  }
-}
 
 /* ---------- ScrollRow: linha rolável com indicação (components/ui/ScrollRow.tsx) ---------- */
 @media (max-width: 767px) {
