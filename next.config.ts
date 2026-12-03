@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Só afeta `next dev`: permite abrir o servidor de desenvolvimento por IP da rede local
+  // (celular etc.). Sem isso o JS não hidrata e as seções com [data-reveal] ficam em branco.
+  allowedDevOrigins: ["192.168.*.*"],
   // Desativado de propósito: sem ele, slugs novos ou inexistentes renderizam por completo na
   // primeira visita (status 404 real, HTML completo para o Googlebot). Ver docs/PLANO.md.
   partialPrefetching: false,
