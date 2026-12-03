@@ -7,7 +7,7 @@ import { ScrollRow } from "@/components/ui/ScrollRow";
 
 /**
  * Biblioteca /artigos (v2): painel escuro com a busca num grande campo de vidro + filtros em pílula,
- * destaque em bento e grade bento de tamanhos variados.
+ * destaque em bento e grade de 2 colunas (1 no celular).
  *
  * Os cards chegam já renderizados pelo servidor (`card`), então o HTML inicial contém a lista
  * completa (SEO); busca e filtro só escolhem quais são exibidos. `hero` e `featured` também são
@@ -24,21 +24,6 @@ export type LibraryFilter = { slug: string; title: string; count: number };
 /** Valor do filtro para artigos sem área (tema transversal). */
 const NO_AREA = "__rb";
 
-/**
- * Ritmo do bento (6 colunas no lg): 4+2 · 2+2+2 · 3+3 · 2+4 → ciclo de 9 cards.
- * No md (6 colunas também) tudo fica em 3+3, exceto os cards largos (6).
- */
-const SPANS = [
-  "md:col-span-6 lg:col-span-4",
-  "md:col-span-3 lg:col-span-2",
-  "md:col-span-3 lg:col-span-2",
-  "md:col-span-3 lg:col-span-2",
-  "md:col-span-3 lg:col-span-2",
-  "md:col-span-3 lg:col-span-3",
-  "md:col-span-3 lg:col-span-3",
-  "md:col-span-3 lg:col-span-2",
-  "md:col-span-3 lg:col-span-4",
-];
 
 export function ArticleLibrary({
   items,
@@ -163,9 +148,9 @@ export function ArticleLibrary({
           </p>
         </div>
         {grid.length > 0 ? (
-          <ul className="bento mt-8">
-            {grid.map((it, i) => (
-              <li key={it.slug} className={`${SPANS[i % SPANS.length]} library-item`}>
+          <ul className="mt-8 grid gap-[clamp(0.75rem,1.4vw,1.25rem)] md:grid-cols-2">
+            {grid.map((it) => (
+              <li key={it.slug} className="library-item">
                 {it.card}
               </li>
             ))}

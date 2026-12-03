@@ -10,7 +10,8 @@ import { areaTheme, TONE_INK } from "@/components/areas/theme";
  *
  * - `variant="soft"` (padrão): card claro arredondado com "capa" no tom + composição da área.
  * - `variant="tone"`: o card inteiro no tom da área (para tiles de destaque em bento grids).
- * - `visual={false}`: sem capa (listas densas).
+ * - `visual` (padrão `false`): capa no tom da área. Desligada em todo o site: os posts não têm
+ *   imagem própria e a capa era só um placeholder.
  *
  * Container queries: em células largas (≥ 42rem) a capa vai para a esquerda e o título cresce,
  * então a mesma marcação serve para todos os tamanhos do bento. Marcação enxuta: /artigos tem 64.
@@ -22,7 +23,7 @@ export function ArticleCard({
   showCta = false,
   minutes,
   index,
-  visual = true,
+  visual = false,
   variant = "soft",
   className = "",
 }: {
