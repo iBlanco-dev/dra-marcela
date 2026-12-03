@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // Desativado de propósito: sem ele, slugs novos ou inexistentes renderizam por completo na
   // primeira visita (status 404 real, HTML completo para o Googlebot). Ver docs/PLANO.md.
   partialPrefetching: false,
+  // Painel (/painel): imagens enviadas pelas Server Actions. O navegador reduz antes de enviar
+  // (components/painel/image-upload.ts); 4 MB fica abaixo do limite das funções da Vercel (4,5 MB).
+  experimental: {
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   // URLs do site original não usam barra final.
   trailingSlash: false,
   images: {

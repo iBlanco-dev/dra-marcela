@@ -190,3 +190,25 @@
     height: 1px;
   }
 }
+
+/* Painel: listas dentro do editor de texto (components/painel/RichTextEditor.tsx). */
+.pte .pte-li::before {
+  position: absolute;
+  left: 0.6rem;
+  color: var(--clay);
+}
+.pte .pte-li[data-list="bullet"]::before {
+  content: "•";
+}
+.pte .pte-li[data-list="number"] {
+  counter-increment: pte-n;
+}
+.pte .pte-li[data-list="number"]::before {
+  content: counter(pte-n) ".";
+  left: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.pte :not(.pte-li[data-list="number"]) + .pte-li[data-list="number"],
+.pte .pte-li[data-list="number"]:first-child {
+  counter-reset: pte-n;
+}

@@ -75,7 +75,18 @@ Layout v2 (banner/menu arredondados, bento; Bricolage Grotesque + Geist + Instru
   contrato `lib/content/types.ts` (as páginas usam `lib/site.ts`). Ligar quando a cliente quiser editar isso.
 - Webhook usa `revalidateTag(tag, "max")` (stale-while-revalidate): a 1ª visita após publicar ainda vê a
   versão antiga. Trocar para `{ expire: 0 }` se quiserem atualização imediata.
-- Sanity ainda não configurado: seguir `docs/SANITY.md` (login, projeto, `.env.local`, importação, webhook).
+- Sanity configurado (02/12/2026): projeto `ugmntz5c`, dataset `production` público, conteúdo importado. Falta: webhook, CORS do domínio, env na Vercel, convite da cliente (`docs/SANITY.md` §3, §6, §7).
+- Publicação automática (02/12/2026): planilha Google → `POST /api/publicar` → Sanity (publicado, revisão
+  "pendente", topo da lista). Ver `docs/PUBLICACAO-AUTOMATICA.md`. Na Vercel: `PUBLISH_API_KEY` e
+  `SANITY_API_WRITE_TOKEN`. Artigos no Studio são estruturados em tópicos (`sections`), não `body`.
+  Site lê o Sanity com `useCdn: false` (o CDN atrasava >20 s e a revalidação pegava dado velho).
+- **Painel próprio `/painel`** (03/12/2026): a cliente achou o Studio confuso.
+  - O painel é a interface oficial de edição; o Studio fica só para manutenção. Ver `docs/PAINEL.md`.
+  - Login próprio (e-mail/senha, usuários `panel.user.*` privados no Sanity); todos com acesso total.
+  - Rascunho/publicado no mesmo modelo do Studio; prévia real via `components/articles/ArticleView.tsx` (extraído da página
+    de artigo, HTML idêntico nos 64 artigos).
+  - Na Vercel: `PANEL_SESSION_SECRET`. Primeiro usuário: `npm run painel:usuario -- --email … --nome "…"`.
+  - `@portabletext/editor` não suporta SSR (carregado com `next/dynamic` `ssr:false`).
 
 ## Comparação futura com o código-fonte original
 Quando o código do Lovable chegar: colocar em `migration/lovable-src/`, seguir `docs/PLANO.md` §7 e
