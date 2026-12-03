@@ -21,9 +21,7 @@ import { areaTheme } from "@/components/areas/theme";
 import { ButtonLink } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { ImageSlot } from "@/components/ui/ImageSlot";
-import { Marquee } from "@/components/ui/Marquee";
 import { ResponseCurve } from "@/components/ui/ResponseCurve";
-import { SwipeDeck } from "@/components/ui/SwipeDeck";
 import {
   consultationSteps,
   evaluationItems,
@@ -37,13 +35,13 @@ const d = (ms: number): CSSProperties => ({ ["--d" as string]: `${ms}ms` });
 const idx = (i: number): CSSProperties => ({ ["--i" as string]: i });
 
 /* -------------------------------------------------------------------------- */
-/* Um novo olhar + O que mudou no seu corpo? (bento de sintomas)               */
+/* Um novo olhar + O que mudou no seu corpo? (lista compacta de sintomas)      */
 /* -------------------------------------------------------------------------- */
-const symptomTiles = {
-  metabolismo: { Icon: Scale, card: "card-sage", span: "md:col-span-3 md:row-span-2", big: true },
-  musculo: { Icon: Dumbbell, card: "card-blush", span: "md:col-span-3", big: false },
-  hormonios: { Icon: Flower2, card: "card-moss", span: "md:col-span-3", big: false },
-  energia: { Icon: BatteryLow, card: "card-soft", span: "md:col-span-2", big: false },
+const symptomIcons = {
+  metabolismo: Scale,
+  musculo: Dumbbell,
+  hormonios: Flower2,
+  energia: BatteryLow,
 } as const;
 
 export function NewLookSection() {
@@ -78,109 +76,83 @@ export function NewLookSection() {
 }
 
 export function SymptomsSection() {
-  const [metabolismo, musculo, hormonios, energia] = symptomGroups;
-  const tile = (g: (typeof symptomGroups)[number], i: number) => {
-    const t = symptomTiles[g.key];
-    const dark = t.card === "card-moss";
-    return (
-      <li
-        key={g.key}
-        style={idx(i)}
-        className={`${t.card} ${t.span} lift flex flex-col justify-between gap-8 p-7 md:p-9`}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <h3 className={t.big ? "display-md" : "text-2xl"}>{g.title}</h3>
-          <span
-            aria-hidden="true"
-            className={`deck-icon grid h-12 w-12 shrink-0 place-items-center rounded-full ${dark ? "bg-cream/10 text-clay-soft" : "bg-forest/[0.06] text-moss"}`}
-          >
-            <t.Icon size={22} strokeWidth={1.6} />
-          </span>
-        </div>
-        <ul className={t.big ? "space-y-3" : "flex flex-wrap gap-2"}>
-          {g.items.map((s, j) =>
-            t.big ? (
-              <li key={s} style={{ ["--j" as string]: j }} className="deck-item flex items-center gap-3 font-display text-xl tracking-[-0.02em] md:text-3xl">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-clay" />
-                {s}
-              </li>
-            ) : (
-              <li
-                key={s}
-                style={{ ["--j" as string]: j }}
-                className={`deck-item rounded-full px-4 py-2 text-sm font-medium ${dark ? "bg-cream/10 text-cream" : "bg-paper/70 text-forest"}`}
-              >
-                {s}
-              </li>
-            ),
-          )}
-        </ul>
-      </li>
-    );
-  };
-
   return (
     <section aria-labelledby="sintomas-title" className="container-editorial mt-24 md:mt-32">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p data-reveal="fade" className="tag tag-dot">
-            Sintomas que se acumulam
-          </p>
-          <h2 id="sintomas-title" data-reveal style={d(80)} className="display-xl mt-6 text-balance">
-            O que mudou no seu <em className="text-clay">corpo</em>?
-          </h2>
-        </div>
-        <p data-reveal style={d(160)} className="max-w-md text-base leading-relaxed text-muted-foreground">
-          Sinais que parecem isolados costumam caminhar juntos. Reconhecer quais deles fazem parte da sua rotina já é um
-          ponto de partida para a consulta.
-        </p>
-      </div>
-
-      <SwipeDeck count={6} label="Navegar pelos sinais" className="bento mt-12 md:mt-16">
-        {tile(metabolismo, 0)}
-        {tile(musculo, 1)}
-        {tile(hormonios, 2)}
-        {tile(energia, 3)}
-        <li style={idx(4)} className="md:col-span-2">
-          <ImageSlot
-            id="home-novo-olhar"
-            tone="sage"
-            aspect="4/5"
-            className="h-full md:aspect-auto! md:min-h-full"
-            sizes="(min-width: 768px) 33vw, 100vw"
-            suggestion="Mulher de 45–55 anos, de perfil junto a uma janela ampla, luz natural lateral da manhã, roupa clara; olhar pensativo, sem pose."
-            alt="Mulher de perfil junto à janela, em luz natural da manhã, em um momento de reflexão sobre a própria saúde"
-          />
-        </li>
-        <li style={idx(5)} className="md:col-span-2">
-          <Link
-            href="/agendar"
-            className="card-clay group flex h-full min-h-[16rem] flex-col justify-between gap-8 p-7 md:p-9"
-          >
-            <span className="font-display text-2xl leading-tight tracking-[-0.03em] text-balance md:text-3xl">
-              Reconhece algum destes sinais?
-            </span>
-            <span className="flex items-center justify-between gap-4 text-sm font-medium">
-              Agendar uma avaliação
-              <span aria-hidden="true" className="arrow-dot bg-cream! text-forest!">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <p data-reveal="fade" className="tag tag-dot">
+              Sintomas que se acumulam
+            </p>
+            <h2 id="sintomas-title" data-reveal style={d(80)} className="display-xl mt-6 text-balance">
+              O que mudou no seu <em className="text-clay">corpo</em>?
+            </h2>
+            <p data-reveal style={d(160)} className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
+              Sinais que parecem isolados costumam caminhar juntos. Reconhecer quais deles fazem parte da sua rotina já é
+              um ponto de partida para a consulta.
+            </p>
+            <Link
+              href="/agendar"
+              data-reveal
+              style={d(220)}
+              className="card-clay group mt-8 flex max-w-md items-center justify-between gap-6 px-6 py-5"
+            >
+              <span className="font-display text-xl leading-tight tracking-[-0.03em] text-balance">
+                Reconhece algum destes sinais?
+                <span className="mt-1 block font-sans text-sm font-medium tracking-normal text-cream/80">
+                  Agendar uma avaliação
+                </span>
+              </span>
+              <span aria-hidden="true" className="arrow-dot shrink-0 bg-cream! text-forest!">
                 <ArrowUpRight size={16} />
               </span>
-            </span>
-          </Link>
-        </li>
-      </SwipeDeck>
+            </Link>
+          </div>
+        </div>
+
+        <ul className="card-soft divide-y divide-forest/10 px-5 md:px-8 lg:col-span-7">
+          {symptomGroups.map((g, i) => {
+            const Icon = symptomIcons[g.key];
+            return (
+              <li
+                key={g.key}
+                data-reveal
+                style={d(120 + i * 80)}
+                className="grid gap-4 py-6 sm:grid-cols-[13rem_1fr] sm:items-start md:py-7"
+              >
+                <h3 className="flex items-center gap-3 text-lg leading-tight">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-forest/[0.06] text-moss"
+                  >
+                    <Icon size={18} strokeWidth={1.6} />
+                  </span>
+                  {g.title}
+                </h3>
+                <ul className="flex flex-wrap gap-2 sm:pt-1.5">
+                  {g.items.map((s) => (
+                    <li key={s} className="rounded-full bg-mist px-3.5 py-1.5 text-sm text-forest">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Responsividade Biológica™ — afirmação fixa + verbos em cards empilhados      */
+/* Responsividade Biológica™ — afirmação + verbos em grade compacta             */
 /* -------------------------------------------------------------------------- */
 const verbIcons = [Activity, Waypoints, RefreshCcw, Layers, Scale, Footprints];
 const verbCards = [
   "bg-paper text-forest",
-  "bg-sage-soft text-forest",
-  "bg-blush text-forest",
+  "bg-mist text-forest",
+  "bg-moss text-cream",
   "bg-clay-soft text-forest",
   "bg-sage text-forest",
   "bg-clay text-cream",
@@ -192,58 +164,57 @@ export function ConceptSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <span className="orb orb-clay -left-[10%] top-[30%] h-[26rem] w-[26rem] opacity-40" />
       </div>
-      <div className="container-editorial grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+      <div className="container-editorial grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="lg:col-span-6">
-          <div className="lg:sticky lg:top-28">
-            <p data-reveal="fade" className="tag tag-dark tag-dot">
-              Conceito autoral
-            </p>
-            <h2 id="conceito-title" data-reveal style={d(80)} className="display-xl mt-6 text-balance">
-              Um corpo saudável é um corpo capaz de <em className="text-clay-soft">responder</em>.
-            </h2>
-            <p data-reveal style={d(160)} className="mt-8 max-w-xl text-lg leading-relaxed text-cream/75">
-              A <strong className="font-medium text-cream">Responsividade Biológica™</strong> é a capacidade do organismo
-              de responder aos desafios da vida, adaptar-se a eles, recuperar-se após eles e encontrar o caminho de volta
-              ao equilíbrio.
-            </p>
-            <ResponseCurve tone="light" className="mt-10 w-full max-w-xl opacity-80" />
-            <div data-reveal style={d(220)} className="mt-8">
-              <ButtonLink href="/responsividade-biologica" variant="light">
-                Entenda o conceito completo
-              </ButtonLink>
-            </div>
+          <p data-reveal="fade" className="tag tag-dark tag-dot">
+            Conceito autoral
+          </p>
+          <h2 id="conceito-title" data-reveal style={d(80)} className="display-lg mt-5 text-balance">
+            Um corpo saudável é um corpo capaz de <em className="text-clay-soft">responder</em>.
+          </h2>
+          <p data-reveal style={d(160)} className="mt-5 max-w-xl leading-relaxed text-cream/75 md:text-lg">
+            A <strong className="font-medium text-cream">Responsividade Biológica™</strong> é a capacidade do organismo
+            de responder aos desafios da vida, adaptar-se a eles, recuperar-se após eles e encontrar o caminho de volta
+            ao equilíbrio.
+          </p>
+          <ResponseCurve tone="light" className="mt-6 w-full max-w-md opacity-80" />
+          <div data-reveal style={d(220)} className="mt-6">
+            <ButtonLink href="/responsividade-biologica" variant="light">
+              Entenda o conceito completo
+            </ButtonLink>
           </div>
         </div>
 
         <div className="lg:col-span-6">
-          <ol aria-label="O que a Responsividade Biológica™ descreve" className="home-stack">
+          <ol aria-label="O que a Responsividade Biológica™ descreve" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {responsivenessVerbs.map((v, i) => {
               const Icon = verbIcons[i];
               return (
                 <li
                   key={v}
-                  style={idx(i)}
-                  className={`stack-card flex min-h-[13rem] flex-col justify-between gap-10 rounded-[1.75rem] p-7 shadow-[0_-20px_50px_-30px_rgba(0,0,0,0.55)] md:min-h-[15rem] md:p-9 ${verbCards[i]}`}
+                  data-reveal
+                  style={d(120 + i * 60)}
+                  className={`flex min-h-[8.5rem] flex-col justify-between gap-5 rounded-[1.25rem] p-4 md:p-5 ${verbCards[i]}`}
                 >
                   <span className="flex items-center justify-between">
-                    <span aria-hidden="true" className="text-sm font-medium opacity-90">
-                      {pad2(i)} / {pad2(responsivenessVerbs.length - 1)}
+                    <span aria-hidden="true" className="text-xs font-medium opacity-90">
+                      {pad2(i)}
                     </span>
-                    <span aria-hidden="true" className="relative grid h-12 w-12 place-items-center">
+                    <span aria-hidden="true" className="relative grid h-9 w-9 place-items-center">
                       <span
                         className="ring absolute inset-0"
-                        style={{ ["--p" as string]: Math.round(((i + 1) / responsivenessVerbs.length) * 100), ["--w" as string]: "3px" }}
+                        style={{ ["--p" as string]: Math.round(((i + 1) / responsivenessVerbs.length) * 100), ["--w" as string]: "2px" }}
                       />
-                      <Icon size={18} strokeWidth={1.6} />
+                      <Icon size={15} strokeWidth={1.6} />
                     </span>
                   </span>
-                  <span className="display-lg block">{v}</span>
+                  <span className="block font-display text-xl leading-tight tracking-[-0.03em] md:text-[1.3rem] xl:text-2xl">{v}</span>
                 </li>
               );
             })}
           </ol>
 
-          <p className="mt-10 flex gap-3 rounded-[1.25rem] bg-cream/[0.07] p-5 text-sm leading-relaxed text-cream/70">
+          <p className="mt-5 flex gap-3 rounded-[1.25rem] bg-cream/[0.07] p-4 text-xs leading-relaxed text-cream/70">
             <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-clay-soft" />
             A Responsividade Biológica™ é uma estrutura conceitual autoral de organização clínica e educação em saúde. Não
             representa uma especialidade médica, um diagnóstico oficial, um exame validado ou garantia de resultado.
@@ -255,18 +226,9 @@ export function ConceptSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Avaliação — 12 dimensões em órbita (painel sálvia)                          */
+/* Avaliação — 12 dimensões em lista editorial de 2 colunas (painel sálvia)     */
 /* -------------------------------------------------------------------------- */
-function orbitPos(i: number, total: number, r = 38): CSSProperties {
-  const a = (i / total) * Math.PI * 2 - Math.PI / 2;
-  return {
-    ["--x" as string]: `${(50 + r * Math.cos(a)).toFixed(2)}%`,
-    ["--y" as string]: `${(50 + r * Math.sin(a)).toFixed(2)}%`,
-  };
-}
-
 export function EvaluationSection() {
-  const total = evaluationItems.length;
   return (
     <section aria-labelledby="avaliacao-title" className="panel-bleed relative isolate mt-6 bg-sage-soft md:mt-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -289,27 +251,33 @@ export function EvaluationSection() {
           </p>
         </div>
 
-        <div data-reveal="fade" className="lg:col-span-7">
-          <div className="home-orbit relative mx-auto w-full max-w-[640px]">
-            <div aria-hidden="true" className="home-orbit__center">
-              <span className="ring absolute inset-0" style={{ ["--p" as string]: 100, ["--w" as string]: "1.5px" }} />
-              <span className="ring absolute inset-[18%] opacity-60" style={{ ["--p" as string]: 100, ["--w" as string]: "1px" }} />
-              <span className="relative text-center">
-                <span className="block font-display text-[clamp(2rem,4.4vw,3rem)] tracking-[-0.05em] text-forest">12 dimensões</span>
-                <span className="mt-1 block font-accent text-2xl italic text-moss">uma só pessoa</span>
-              </span>
-            </div>
-            <ol className="home-orbit__list" aria-label="O que é considerado na avaliação">
-              {evaluationItems.map((item, i) => (
-                <li key={item} style={orbitPos(i, total)}>
-                  <span className="home-orbit__pill">
-                    <span className="home-orbit__num">{pad2(i)}</span>
-                    {item}
+        <div className="lg:col-span-7">
+          {/* 01–06 na 1ª coluna, 07–12 na 2ª; filete (animado, .eval-row::before) no topo de cada
+              item e borda fixa na base de cada coluna. Animação em app/v2.css (.eval-row). */}
+          <ol
+            aria-label="O que é considerado na avaliação"
+            className="grid sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-6 sm:gap-x-10 sm:[&>li:nth-child(6)]:border-b"
+          >
+            {evaluationItems.map((item, i) => (
+              <li
+                key={item}
+                data-reveal="fade"
+                style={d(80 + i * 50)}
+                className="eval-row relative flex items-center gap-4 border-forest/15 py-3.5 last:border-b md:py-4"
+              >
+                <span aria-hidden="true" className="block w-9 shrink-0 overflow-hidden">
+                  <span className="eval-row__num block font-display text-2xl tabular-nums tracking-[-0.04em]">
+                    {pad2(i)}
                   </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+                </span>
+                <span className="eval-row__label text-lg leading-snug text-forest">{item}</span>
+              </li>
+            ))}
+          </ol>
+          <p data-reveal style={d(720)} className="mt-6 flex flex-wrap items-baseline gap-x-3 text-forest">
+            <span className="font-display text-2xl tracking-[-0.04em]">12 dimensões</span>
+            <span className="font-accent text-2xl italic text-moss">uma só pessoa</span>
+          </p>
         </div>
       </div>
     </section>
@@ -324,28 +292,16 @@ const stepCards = ["card-soft", "card-sage", "card-blush", "card-moss"];
 export function ConsultationSection() {
   return (
     <section aria-labelledby="consulta-title" className="container-editorial mt-24 md:mt-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <p data-reveal="fade" className="tag tag-dot">
-            Primeira consulta
-          </p>
-          <h2 id="consulta-title" data-reveal style={d(80)} className="display-lg mt-6 text-balance">
-            Como funciona a <em className="text-clay">primeira</em> consulta
-          </h2>
-          <p data-reveal style={d(160)} className="lead mt-6 max-w-xl">
-            Um encontro pensado para compreender o contexto antes de qualquer conduta.
-          </p>
-        </div>
-        <div data-reveal="mask" className="lg:col-span-5">
-          <ImageSlot
-            id="home-consultorio"
-            tone="blush"
-            aspect="16/10"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            suggestion="Mesa do consultório na Relive: caderno aberto, caneta e exames impressos; duas cadeiras frente a frente; luz natural suave da janela, lente 35 mm, sem pessoas."
-            alt="Mesa do consultório da Relive Med Clinic preparada para uma consulta, com caderno, exames e duas cadeiras frente a frente"
-          />
-        </div>
+      <div className="max-w-3xl">
+        <p data-reveal="fade" className="tag tag-dot">
+          Primeira consulta
+        </p>
+        <h2 id="consulta-title" data-reveal style={d(80)} className="display-lg mt-6 text-balance">
+          Como funciona a <em className="text-clay">primeira</em> consulta
+        </h2>
+        <p data-reveal style={d(160)} className="lead mt-6 max-w-xl">
+          Um encontro pensado para compreender o contexto antes de qualquer conduta.
+        </p>
       </div>
 
       <ol data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -408,10 +364,10 @@ const featuredAreas: Record<string, { tone: "sage" | "clay" | "blush"; suggestio
 };
 
 const railTones = [
-  { card: "bg-paper", panel: "bg-sage-soft text-moss" },
-  { card: "bg-sage-soft", panel: "bg-moss text-sage" },
-  { card: "bg-blush", panel: "bg-paper text-clay" },
-  { card: "bg-paper", panel: "bg-clay-soft text-moss" },
+  { card: "bg-sage-soft", panel: "bg-paper text-clay" },
+  { card: "bg-blush", panel: "bg-moss text-sage" },
+  { card: "bg-clay-soft", panel: "bg-paper text-clay" },
+  { card: "bg-sage-soft", panel: "bg-clay-soft text-moss" },
   { card: "bg-moss text-cream", panel: "bg-forest text-clay-soft" },
 ];
 
@@ -492,14 +448,14 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
   return (
     <section aria-labelledby="sobre-title" className="mt-24 bg-mist md:mt-32">
       {/* Largura total: foto encostada na borda esquerda, texto alinhado ao container à direita. */}
-      <div className="grid lg:grid-cols-2">
-        <div data-reveal="mask" className="relative min-h-[26rem] overflow-hidden bg-moss [--mask-bg:var(--mist)] sm:min-h-[34rem] lg:min-h-full">
+      <div className="grid lg:grid-cols-[5fr_7fr]">
+        <div data-reveal="mask" className="relative min-h-[17rem] overflow-hidden bg-moss [--mask-bg:var(--mist)] sm:min-h-[22rem] lg:min-h-full">
           <Image
             src="/images/marcela-office.jpg"
             alt="Dra. Marcela Verbena estudando no consultório da Relive Med Clinic"
             width={1080}
             height={1920}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 42vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
           />
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest/60 to-transparent" />
@@ -509,14 +465,14 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
           </span>
         </div>
 
-        <div className="flex flex-col justify-center px-[clamp(1.25rem,3vw,2.5rem)] py-16 md:py-24 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] xl:pl-24">
+        <div className="flex flex-col justify-center px-[clamp(1.25rem,3vw,2.5rem)] py-10 md:py-14 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] xl:pl-16">
           <p data-reveal="fade" className="tag tag-dot self-start">
             Conheça a Dra. Marcela
           </p>
-          <h2 id="sobre-title" data-reveal style={d(80)} className="display-md mt-6 max-w-[18ch] text-balance md:text-[2.8rem]">
+          <h2 id="sobre-title" data-reveal style={d(80)} className="display-md mt-5 max-w-[24ch] text-balance md:text-[2.4rem]">
             Uma médica com uma pergunta que orientou toda a sua <em className="text-clay">trajetória</em>.
           </h2>
-          <div className="mt-7 max-w-[58ch] space-y-4 text-base leading-relaxed text-muted-foreground">
+          <div className="mt-5 max-w-[72ch] space-y-3 text-[0.95rem] leading-relaxed text-muted-foreground">
             <p data-reveal style={d(150)}>
               A Dra. Marcela Verbena é médica, formada em 2005 pela Universidade Metropolitana de Santos — UNIMES,
               fundadora e diretora médica da Relive Med Clinic.
@@ -530,22 +486,22 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
               recuperação, saúde hormonal, sono, músculos, inflamação, comportamento e estilo de vida.
             </p>
           </div>
-          <div className="mt-8">
+          <div className="mt-6">
             <ButtonLink href="/sobre">Conheça minha história</ButtonLink>
           </div>
 
-          <dl data-stagger className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4">
+          <dl data-stagger className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
             {[
-              { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", card: "card-sage", dur: 1800 },
+              { to: 2005, label: "Ano de formação em Medicina", text: "Formada em Medicina pela UNIMES", card: "card-soft", dur: 1800 },
               { to: areaCount, label: "Áreas de interesse clínico", text: "Áreas de interesse clínico", card: "card-clay", dur: 1600 },
               { to: articleCount, label: "Artigos publicados", text: "Artigos de educação em saúde", card: "card-moss", dur: 1600 },
             ].map((f, i) => (
-              <div key={f.label} style={idx(i)} className={`${f.card} flex min-h-[9.5rem] flex-col justify-between p-5`}>
+              <div key={f.label} style={idx(i)} className={`${f.card} flex flex-col justify-between p-3 sm:p-4`}>
                 <dt className="sr-only">{f.label}</dt>
-                <dd className="font-display text-4xl tracking-[-0.05em] md:text-[2.6rem]">
+                <dd className="font-display text-2xl tracking-[-0.05em] sm:text-3xl">
                   <CountUp to={f.to} duration={f.dur} />
                 </dd>
-                <dd className={`mt-3 text-sm leading-snug ${f.card === "card-sage" ? "text-forest/75" : "text-cream/90"}`}>
+                <dd className={`mt-1.5 text-xs leading-snug sm:text-sm ${f.card === "card-soft" ? "text-forest/75" : "text-cream/90"}`}>
                   {f.text}
                 </dd>
               </div>
@@ -561,38 +517,50 @@ export function AboutSection({ areaCount, articleCount }: { areaCount: number; a
 /* Meu pensamento — painel escuro com frases em letreiro                       */
 /* -------------------------------------------------------------------------- */
 export function ThoughtsSection() {
-  const rows = [thoughts.slice(0, 4), thoughts.slice(4)];
-  const sep = <span aria-hidden="true" className="mx-6 inline-block h-3 w-3 rounded-full bg-clay md:mx-10 md:h-4 md:w-4" />;
   return (
-    <section aria-labelledby="pensamento-title" className="home-thoughts panel-bleed section-dark relative isolate mt-24 md:mt-32">
+    <section aria-labelledby="pensamento-title" className="panel-bleed section-dark relative isolate mt-24 md:mt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <span className="orb orb-sage -bottom-[30%] right-[10%] h-[30rem] w-[30rem] opacity-30" />
       </div>
-      <div className="container-editorial pb-10 pt-20 md:pt-28">
-        <p data-reveal="fade" className="tag tag-dark tag-dot">
-          Meu pensamento
-        </p>
-        <h2 id="pensamento-title" data-reveal style={d(80)} className="display-lg mt-6 max-w-3xl text-balance">
-          Ideias que orientam a forma como eu escuto, avalio e <em className="text-clay-soft">acompanho</em>.
-        </h2>
-      </div>
-      <div className="space-y-4 pb-20 md:space-y-6 md:pb-28">
-        {rows.map((row, r) => (
-          <Marquee
-            key={r}
-            duration={r ? 60 : 52}
-            className={r ? "home-thoughts__row home-thoughts__row--reverse" : "home-thoughts__row"}
-            separator={sep}
-            items={row.map((t, i) => (
-              <span
-                key={t}
-                className={`font-display text-4xl tracking-[-0.045em] md:text-7xl ${(i + r) % 2 ? "text-sage" : "text-cream"}`}
-              >
-                {t}
-              </span>
-            ))}
+      <div className="container-editorial grid gap-10 py-14 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div data-reveal="mask" className="relative overflow-hidden rounded-[1.75rem] [--mask-bg:var(--forest)] lg:col-span-4">
+          <Image
+            src="/images/marcela-stool.png"
+            alt="Retrato da Dra. Marcela Verbena, de terno claro, sentada em um banco alto"
+            width={1086}
+            height={1448}
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            className="aspect-[4/3] h-auto w-full object-cover object-[50%_18%] lg:aspect-[3/4]"
           />
-        ))}
+        </div>
+
+        <div className="lg:col-span-8">
+          <p data-reveal="fade" className="tag tag-dark tag-dot">
+            Meu pensamento
+          </p>
+          <h2 id="pensamento-title" data-reveal style={d(80)} className="display-md mt-5 max-w-3xl text-balance md:text-[2.6rem]">
+            Ideias que orientam a forma como eu escuto, avalio e <em className="text-clay-soft">acompanho</em>.
+          </h2>
+          <ul className="mt-7 grid gap-x-8 sm:grid-cols-2">
+            {thoughts.map((t, i) => (
+              <li
+                key={t}
+                data-reveal
+                style={d(160 + i * 60)}
+                className="flex gap-4 border-t border-cream/15 py-3.5 md:py-4"
+              >
+                <span aria-hidden="true" className="mt-1 shrink-0 text-xs tabular-nums text-clay-soft">
+                  {pad2(i)}
+                </span>
+                <span
+                  className={`font-display text-lg leading-snug tracking-[-0.03em] text-balance md:text-[1.35rem] ${i % 2 ? "text-sage" : "text-cream"}`}
+                >
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -4,8 +4,8 @@ import { ButtonLink } from "./Button";
 import { whatsappUrl } from "@/lib/site";
 
 /**
- * CTA final unificado (v2): grande painel verde-musgo quase sangrando na tela, com orbes,
- * anéis decorativos (sem dados), título gigante e botões terracota + vidro.
+ * CTA final unificado (v2): painel compacto verde-musgo quase sangrando na tela, com orbes,
+ * anéis decorativos (sem dados), título e botões terracota + vidro.
  */
 export function CtaBand({
   eyebrow = "Solicite uma avaliação",
@@ -23,7 +23,7 @@ export function CtaBand({
   showWhatsapp?: boolean;
 }) {
   return (
-    <section className="mt-24 md:mt-36">
+    <section className="mt-20 md:mt-28">
       <div className="cta-band panel-bleed section-moss relative isolate">
         <div aria-hidden="true" className="orb orb-clay -bottom-40 -right-24 h-[32rem] w-[32rem] opacity-50" />
         <div aria-hidden="true" className="orb orb-sage -left-40 -top-40 h-[28rem] w-[28rem] opacity-25" />
@@ -36,22 +36,22 @@ export function CtaBand({
           <span className="absolute inset-[36%] rounded-full bg-cream/[0.05]" />
         </div>
 
-        <div className="container-editorial relative z-[2] py-20 md:py-28 lg:py-32">
-          <div className="max-w-4xl">
+        <div className="container-editorial relative z-[2] py-14 md:py-16 lg:py-20">
+          <div className="max-w-3xl">
             <p data-reveal="fade" className="tag tag-dark tag-dot">
               {eyebrow}
             </p>
-            <h2 data-reveal className="display-xl mt-7 text-balance text-cream">
+            <h2 data-reveal className="display-lg mt-5 text-balance text-cream">
               {title}
             </h2>
             <p
               data-reveal
               style={{ ["--d" as string]: "120ms" }}
-              className="lead mt-7 max-w-2xl text-pretty text-cream/75"
+              className="mt-5 max-w-2xl text-pretty leading-relaxed text-cream/75 md:text-lg"
             >
               {lead}
             </p>
-            <div data-reveal style={{ ["--d" as string]: "220ms" }} className="mt-10 flex flex-wrap gap-3">
+            <div data-reveal style={{ ["--d" as string]: "220ms" }} className="mt-7 flex flex-wrap gap-3">
               <ButtonLink href={primaryHref} variant="clay">
                 {primaryLabel}
               </ButtonLink>
